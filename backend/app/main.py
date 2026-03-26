@@ -1,4 +1,4 @@
-"""FastAPI application: RegBuddy Layer 1 (510(k), classifications, guidance, retrieval)."""
+"""FastAPI application: RegBuddy Layer 2 (510(k), classifications, guidance, retrieval)."""
 
 from fastapi import FastAPI
 
@@ -10,8 +10,8 @@ setup_logging()
 get_settings()
 
 app = FastAPI(
-    title="RegBuddy Layer 1",
+    title="RegBuddy Layer 2",
     version="0.1.0",
-    description="FDA 510(k) regulatory data API: metadata, ETL, and retrieval endpoints.",
+    description="FDA 510(k) regulatory data API (Layer 2): metadata, ETL, and retrieval endpoints.",
 )
 app.include_router(api_router)

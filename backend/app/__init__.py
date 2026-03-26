@@ -1,1 +1,1 @@
-"""RegBuddy Layer 1 API and services."""
+"""RegBuddy Layer 2 API and services."""

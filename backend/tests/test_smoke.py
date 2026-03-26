@@ -4,4 +4,4 @@
 def test_fastapi_app_metadata() -> None:
     from app.main import app
 
-    assert app.title == "RegBuddy Layer 1"
+    assert app.title == "RegBuddy Layer 2"

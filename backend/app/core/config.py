@@ -5,6 +5,8 @@ from functools import lru_cache
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from app.schemas.regulatory_features import DEFAULT_EXTRACTOR_VERSION
+
 
 class Settings(BaseSettings):
     """Runtime settings: database, logging, S3-compatible storage, openFDA API key."""
@@ -32,6 +34,9 @@ class Settings(BaseSettings):
 
     #: Comma-separated seed URLs for guidance discovery (optional; defaults used in ETL).
     guidance_seed_urls: str | None = Field(default=None, alias="GUIDANCE_SEED_URLS")
+
+    #: Must match rows written by ``etl.extract_features`` so ``/device-match`` can load them.
+    extractor_version: str = Field(default=DEFAULT_EXTRACTOR_VERSION, alias="EXTRACTOR_VERSION")
 
 
 @lru_cache
