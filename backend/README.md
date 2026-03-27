@@ -2,6 +2,12 @@
 
 PostgreSQL + FastAPI + Alembic + S3-compatible storage. Layer 2 includes **openFDA ingestion** (510(k) metadata + classifications), **510(k) summary PDF fetch/parse**, **seed-driven FDA guidance ingestion**, and **retrieval APIs** (including heuristic device match via `pg_trgm`).
 
+## Product roadmap
+
+**North star, layer-by-layer status, Neo4j vs Postgres, Airflow vs cron, AI approaches, and founder checklist questions** are documented in the repo (version-controlled):
+
+**[../docs/PRODUCT_ROADMAP.md](../docs/PRODUCT_ROADMAP.md)**
+
 ## Prerequisites
 
 - Python **3.11+**
