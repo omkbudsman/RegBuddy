@@ -40,10 +40,13 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 - `GET /health` — liveness + DB check
 - `GET /k510/{k_number}` — 510(k) row + optional parsed summary sections
 - `GET /product-code/{product_code}` — product classification
-- `POST /device-match` — body: `intended_use`, `device_description`; returns ranked product codes, similar 510(k)s, guidance (requires data in DB + `pg_trgm`; blends with stored Layer 2 features when present)
+- `POST /device-match` — body: `intended_use`, `device_description`, optional `top_k` (1–25, default 10), optional `include_query_features`. Returns ranked **product code** matches (classification strength), **similar 510(k)** rows (predicate *candidates* vs your text—not FDA’s legal predicate), and **guidance** by title. Each hit includes structured `score_components`, optional `feature_overlap` when `regulatory_features` exist, `confidence_tier`, and `meta` (`extractor_version`, `feature_schema_version`, `query_feature_fingerprint`). Requires DB + `pg_trgm`; blends with stored Layer 2 features when `EXTRACTOR_VERSION` aligns with `etl.extract_features`.
 - `GET /k510/{k_number}/features` — stored deterministic features for a 510(k) (after `etl.extract_features`)
 - `GET /guidance/{guidance_id}/features` — stored features for guidance
-- `POST /device/features` — extract features from user text (optional `persist` to save a `device_submission` row)
+- `POST /device/features` — extract features from user text (optional `persist`; optional `submission_entity_id` for `regulatory_features.entity_id`, e.g. intake UUID)
+- `POST /device-match/from-intake` — same as `/device-match` using **`combined_text`** from **`POST /intakes`** uploads (`tenant_id`, `intake_id`); optional `persist_query_features` stores features with `entity_id=intake_id`
+- `POST /device/evidence-gaps` — **L4** deterministic gap suggestions (`rules_version`, citations); runs internal L3 for context (see **[../docs/L4_EVIDENCE_GAP.md](../docs/L4_EVIDENCE_GAP.md)**)
+- `POST /intakes` (form: `tenant_id`) — create intake; `POST /intakes/{id}/documents` (form `tenant_id` + file) — upload PDF/DOCX (**requires `S3_*`**); `GET /intakes/{id}?tenant_id=` — status
 - OpenAPI: `http://127.0.0.1:8000/docs`
 
 ## ETL (recommended order)
@@ -104,6 +107,11 @@ Optional: `OPENFDA_API_KEY` for higher openFDA rate limits.
 | `GUIDANCE_SEED_URLS` | Optional comma-separated seed URLs for guidance discovery |
 | `LOG_LEVEL` | Logging level |
 | `EXTRACTOR_VERSION` | Layer 2 extractor version; must match `etl.extract_features` for `/device-match` to use stored features |
+| `DEVICE_MATCH_FEATURE_BLEND` | Weight in `(1-w)*text + w*feature_overlap` when stored features exist (default `0.35`) |
+| `DEVICE_MATCH_PC_BOOST` | Score boost when a classification’s product code is in query `likely_product_codes` (default `0.08`) |
+| `INTAKE_MAX_UPLOAD_BYTES` | Max size per intake upload (default ~15 MiB) |
+| `INTAKE_ALLOWED_MIME_TYPES` | Comma-separated MIME allowlist for uploads |
+| `INTAKE_S3_KEY_PREFIX` | S3 key segment for user uploads (default `user-intake`; separates from FDA ETL keys) |
 
 ## Tests
 
@@ -121,7 +129,7 @@ Integration tests (`test_health.py`, `test_device_match.py`, `test_features_api.
 | DB | `app/db/` |
 | Models | `app/models/` |
 | API routes | `app/api/routes/` |
-| Services | `app/services/` (including `guidance_*`, `feature_extractors`, `regulatory_feature_service`) |
+| Services | `app/services/` (including `guidance_*`, `feature_extractors`, `regulatory_feature_service`, `intake_service`, `evidence_gap/`) |
 | Parsers | `parsers/` |
 | ETL | `etl/` |
 
@@ -130,3 +138,5 @@ Integration tests (`test_health.py`, `test_device_match.py`, `test_features_api.
 - Hardening FDA HTML selectors when site templates change (mitigate with tests + narrow seeds).
 - UI, LLM reasoning layers, approval prediction (out of scope for Layer 2).
 - MAUDE, recalls, De Novo, PMA, QMS (out of product scope).
+
+**L3 indexes:** `k510_records.device_name` and `guidance_documents.title` already have GIN `pg_trgm` indexes from the initial migration; `003_pc_trgm` adds GIN indexes on `product_classifications.device_name` and `generic_name` for faster product-code retrieval at scale.

@@ -10,6 +10,104 @@ Backend and tooling for **SaMD-focused FDA 510(k) regulatory intelligence**: ing
 
 That document is the long-lived reference for what we are building and why.
 
+## Retrieval: pg_trgm now, semantic search later (recorded decision)
+
+**Current approach:** Device and document matching use **PostgreSQL `pg_trgm`** (lexical fuzzy similarity on names and titles), combined with **deterministic Layer 2 feature overlap** where stored features exist. This keeps one datastore, strong explainability, and lower operational surface while the core product is built.
+
+**Deliberate deferral:** We are **not** adopting **FAISS**, **pgvector**, or other **embedding / ANN** retrieval in the near-term path. Those remain **optional future enhancements** when the backbone is complete and the team can justify the extra pipeline (embeddings, versioning, re-indexing, evaluation).
+
+**When and where to add semantic search:** Introduce it **after** the foundational wedge is credible—stable **L1–L2** data and features, and a solid **L3 + L4** story (match, evidence gaps, report with citations)—not as a prerequisite for the twin. When added, it primarily strengthens **Layer 3 retrieval** (similar 510(k)s, guidance, and related corpus search) and fits the **Horizon C** direction in the roadmap (hybrid retrieval, expanded corpora). It **augments** retrieval; it does **not** replace structured signals, rule-based gaps, or citation-backed outputs.
+
+## North-star product: execution and differentiation (reference)
+
+This section records what a **mature, defensible RegBuddy** should look like—not a commitment to build everything at once, but a checklist for **execution** and **differentiation** as the product hardens. Implementation still follows **[docs/PRODUCT_ROADMAP.md](docs/PRODUCT_ROADMAP.md)** and the phased backend work in **[backend/README.md](backend/README.md)**.
+
+**Wedge and proof**
+
+- **One workflow, end-to-end** for the initial buyer (for example: SaMD 510(k) predicate and evidence-gap narrative with **citations**), rather than many shallow features.
+- **Named, measurable outcomes** with design partners and pilots: time saved, fewer revision loops, or clearer readiness—backed by a **small, curated eval set** and transparent scoring.
+
+**Trust as the product**
+
+- Strong outputs are **grounded in sources** (guidance, 510(k) text, structured features) with **versioning** (extractor and schema) so results are auditable.
+- **Human-in-the-loop** by default: review, override, and export for regulatory leads—not a black-box “approval predictor.”
+- **Red-teaming**: ambiguous devices, misleading phrasing, and plausible-but-wrong answers are treated as **product risks** to test and mitigate.
+
+**Distribution and credibility**
+
+- **Channels that repeat**: regulatory consultants, freelancers, and RA leads who run many similar submissions.
+- **Credibility content** grounded in **public** FDA artifacts (how predicates are read, what guidance implies), not generic AI hype.
+- **Design partners and pilot customers** who co-own **metrics and feedback** so the product tightens around real submission pain.
+
+**Moat over time (earned, not claimed)**
+
+- **High-signal proprietary labels** where possible (e.g. structured notes on deficiencies, checklists, curated examples)—quality over volume.
+- **Workflow data** with consent: what users change, dismiss, or accept improves rules, ranking, and UX without pretending the model is infallible.
+- **Depth in one vertical** (e.g. a SaMD subclass) until the product is clearly best-in-class there before spreading wide.
+
+**Engineering fit for regulated buyers**
+
+- Production-grade **security, tenancy, observability, and CI** (including database-backed tests) as the surface area grows.
+- **Reliability and latency** where demos and daily use matter; operational maturity before exotic ML stacks.
+- **Semantic / vector retrieval** only when **measured** need justifies it (see retrieval decision above).
+
+**How this ships**
+
+- Build the **full product** iteratively: ship the wedge, prove it with **test partners and pilots**, expand layers and corpora as trust and evidence accumulate. The code and roadmap evolve together; this list is the **bar** for what “done enough to scale” should mean when you look back from a serious commercial product.
+
+**Wedge packaging: app + API (reference)**
+
+- **API as the spine** — Keep match, features, and future gap/report logic behind **stable JSON endpoints** (see **[backend/README.md](backend/README.md)**). That supports scripting, tests, partners who embed, and long-term composition. **API-only** is usually too thin for regulatory buyers who will not self-serve through OpenAPI alone.
+- **Thin product surface for pilots** — A **narrow UI or wizard** (**paste and/or upload** → see ranked codes / similar 510(k)s / guidance, later gaps + citations) is what closes “is this real?” in minutes. The same backend powers the UI; avoid a large app before the wedge is proven. Upload intake is specified below as **MVP**.
+- **Export** — A **PDF or structured document** the RA lead can attach to a review or filing package is often what makes the product feel “real”; plan it as part of the wedge, not an afterthought.
+- **Who touches what** — **Pilot users:** mostly **app + export**. **Engineering and integrations:** **API**. **Consultant channel:** often starts like pilots; some later want **API or bulk** workflows.
+
+## Document upload intake (MVP; planned—not implemented yet)
+
+Regulatory teams rarely keep everything in two paste boxes. The product should accept **uploaded files** (e.g. PDF, DOCX) as part of the **MVP wedge**, not only as a later enterprise feature.
+
+**Which “layer” is this?**
+
+- **Not L1.** L1 is **FDA-side reference data** (510(k) metadata, guidance, public corpora you ingest operationally).
+- **Intake (user submission capture)** — the same bucket the roadmap calls **“Intake + report”**: how the **customer’s** device narrative enters the system. Upload is an **intake** capability that **feeds** existing **L2** feature extraction and **L3** match (and later **L4** gap/report), after files are turned into **normalized text**.
+- Architecturally: **parse → text → same `extract_from_text` / device-match pipeline** as today, so scoring and explainability stay one code path.
+
+**When to build it (inside MVP)**
+
+- **Include in MVP scope**, but **sequence** it so you do not fork business logic:
+  1. **Text path** (paste + API) is stable and trusted enough to demo.
+  2. **Upload path** reuses that path: extract text from PDF/DOCX, optional simple section tags, then call the **same** backend flow.
+  3. **Hardening**: file size limits, allowed MIME types, **scanned PDF / OCR** policy (explicit “needs OCR” or deferred), **malware scanning** for production, retention and **tenant isolation** when auth exists, and **provenance** (filename, hash, storage URI) aligned with patterns already used for **source documents** in the backend ETL.
+- **Defer** fancy structure (auto-map DHF vs IFU vs risk file) until the plain “upload → extract → match/gap” loop works for pilots.
+
+**API / product shape (for later implementation)**
+
+- **Multipart upload** or **pre-signed object upload** → server-side text extraction → **single combined text** (or ordered sections) passed to match/features endpoints (or a dedicated **`POST /submission/intake`** that returns an `intake_id` and normalized text for follow-on calls).
+- **UI:** upload alongside paste; show **which sources** were parsed and **extraction warnings** (empty PDF, encryption, scan-only).
+
+## Layer 4 — evidence gaps (planned; rule-based grounding)
+
+**L4** is the **grounding / rule-maker** layer: **deterministic rules** over structured **Layer 2** signals (and optional **Layer 3** context) produce **evidence-gap** findings with **stable rule ids**, a **versioned rule pack**, and **citations** to guidance or extracted evidence—not opaque scores and not “magic” generative answers. That matches **Trust as the product** above (auditable, human-in-the-loop review). A future **export** (PDF or structured report) should bundle **L3 match results + L4 gaps + versions** for the wedge. Product layer map and sequencing: **[docs/PRODUCT_ROADMAP.md](docs/PRODUCT_ROADMAP.md)**. L4 API, **L4+L3 coupling**, and citation expectations: **[docs/L4_EVIDENCE_GAP.md](docs/L4_EVIDENCE_GAP.md)**.
+
+## Authentication and tenancy (where it lives; planned)
+
+**Not an L1–L6 layer** — authentication is a **cross-cutting API concern**.
+
+- **Code placement:** FastAPI **dependencies** (e.g. extend **[backend/app/api/deps.py](backend/app/api/deps.py)** or add `backend/app/api/auth.py`) that validate **JWT**, **session**, or **API key** (provider is a product choice) and expose **`CurrentUser` / `TenantContext`** to routes.
+- **Protect first:** Any operation on **user-owned** data: **intake** create/upload, **`device-match` from intake**, **evidence-gap** analysis on private text, saved submissions (future). Enforce **tenant isolation** in queries using **`tenant_id` / `org_id`** resolved from the token—not trust client-supplied tenant strings once auth exists.
+- **Pilot bridge:** Early pilots may pass an explicit `tenant_id` until auth ships; then **auth replaces** that with resolved tenant claims and rejects mismatches.
+- **Public FDA reference reads:** Policy decision whether **`GET /k510/...`**, product codes, and similar **L1-style** reads stay open for internal tools, require an **API key**, or sit behind the same auth as the app.
+- **Later:** Rate limiting, **audit logs** (who accessed which intake/submission), OAuth/OIDC (Auth0, Cognito, Clerk, etc.), SSO/SCIM for enterprise—same era as production-grade KMS, malware scanning, and formal compliance programs.
+
+## MVP limitations and follow-ups (address before scaling)
+
+These are **known gaps** to track—not reasons to stop shipping pilots, but items to resolve as the product hardens.
+
+1. **L4 citations v1** — Guidance rows in the database support **ids and titles**; **paragraph-level** anchors (“this rule cites this section”) stay thin until chunked text or section ids exist. The first slice intentionally ships with **guidance_id + title** and **static** policy citations; tightening citations is a **planned iteration**, not a failure.
+2. **L4 + L3 coupling** — `POST /device/evidence-gaps` **always runs an internal L3 pass** for context (see **[docs/L4_EVIDENCE_GAP.md](docs/L4_EVIDENCE_GAP.md)**). That trades a bit of **cost/idempotency** for a **simple client contract**; revisit caching or optional client-supplied L3 JSON only if profiling says so.
+3. **`device_submission` `entity_id`** — Intake-aligned persistence uses **`entity_id = intake_id`** (UUID) when calling **`POST /device-match/from-intake`** with `persist_query_features` or when **`POST /device/features`** sets **`submission_entity_id`**. Ad-hoc persists without an intake still use a generated `device_*` id unless you pass **`submission_entity_id`** explicitly.
+4. **S3: FDA vs user objects** — Intake blobs use a configurable prefix (**`INTAKE_S3_KEY_PREFIX`**, default `user-intake`) under the same bucket as ETL. **Lifecycle and retention** policies for user uploads should **differ** from immutable FDA ingestion objects when you move to production ops (legal hold, deletion on tenant offboarding).
+
 ## Backend (API, ETL, database)
 
 All implementation details, environment variables, and commands:

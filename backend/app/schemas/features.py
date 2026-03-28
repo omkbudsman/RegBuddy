@@ -35,7 +35,13 @@ class DeviceFeaturesRequest(BaseModel):
     extractor_version: str = Field(default=DEFAULT_EXTRACTOR_VERSION, max_length=32)
     persist: bool = Field(
         default=False,
-        description="If true, store under a generated device_submission id (optional).",
+        description="If true, store under submission_entity_id or a generated id.",
+    )
+    submission_entity_id: str | None = Field(
+        default=None,
+        max_length=512,
+        description="When persist=true, use as regulatory_features.entity_id (e.g. intake UUID). "
+        "If omitted, a generated device_* id is used.",
     )
 
 

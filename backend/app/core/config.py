@@ -38,6 +38,24 @@ class Settings(BaseSettings):
     #: Must match rows written by ``etl.extract_features`` so ``/device-match`` can load them.
     extractor_version: str = Field(default=DEFAULT_EXTRACTOR_VERSION, alias="EXTRACTOR_VERSION")
 
+    #: Weight for Layer 2 feature overlap when blending with text similarity in ``/device-match``.
+    device_match_feature_blend: float = Field(default=0.35, alias="DEVICE_MATCH_FEATURE_BLEND", ge=0.0, le=1.0)
+
+    #: Added to product code text score when code appears in query ``likely_product_codes``.
+    device_match_pc_boost: float = Field(default=0.08, alias="DEVICE_MATCH_PC_BOOST", ge=0.0, le=1.0)
+
+    #: Max bytes per uploaded intake document (default 15 MiB).
+    intake_max_upload_bytes: int = Field(default=15_728_640, alias="INTAKE_MAX_UPLOAD_BYTES", ge=1024)
+
+    #: Comma-separated MIME types allowed for intake uploads.
+    intake_allowed_mime_types: str = Field(
+        default="application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        alias="INTAKE_ALLOWED_MIME_TYPES",
+    )
+
+    #: S3 key prefix segment for user intake objects (under ``S3_KEY_PREFIX``). Keeps FDA ETL keys separate.
+    intake_s3_key_prefix: str = Field(default="user-intake", alias="INTAKE_S3_KEY_PREFIX")
+
 
 @lru_cache
 def get_settings() -> Settings:

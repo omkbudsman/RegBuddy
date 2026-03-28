@@ -103,7 +103,7 @@ def post_device_features(
     ev = body.extractor_version
     entity_id: str | None = None
     if body.persist:
-        entity_id = f"device_{uuid.uuid4().hex[:16]}"
+        entity_id = (body.submission_entity_id or "").strip() or f"device_{uuid.uuid4().hex[:16]}"
         upsert_regulatory_features(
             db,
             entity_type=EntityType.device_submission,
