@@ -1,0 +1,32 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: regbuddy
+      POSTGRES_PASSWORD: regbuddy
+      POSTGRES_DB: regbuddy
+    ports:
+      - "5432:5432"
+    volumes:
+      - regbuddy_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U regbuddy -d regbuddy"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minio
+      MINIO_ROOT_PASSWORD: minio_secret_change_me
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - regbuddy_minio:/data
+
+volumes:
+  regbuddy_pg:
+  regbuddy_minio:
