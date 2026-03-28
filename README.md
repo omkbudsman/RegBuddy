@@ -10,6 +10,29 @@ Backend and tooling for **SaMD-focused FDA 510(k) regulatory intelligence**: ing
 
 That document is the long-lived reference for what we are building and why.
 
+## Core bet: one expensive moment (not “AI for FDA”)
+
+**Condensed message:** Broad “AI for FDA” positioning produces **demos, not revenue.** RegBuddy wins only by owning **one specific, expensive moment**: the **final internal check before a SaMD team locks a 510(k)**—when pressure, spend, and time are real and people are asking whether the **predicate strategy** is strong enough, **software evidence** is complete, and **avoidable deficiencies** are lurking. FDA’s 510(k) path is built around **substantial equivalence** and **review that routinely includes deficiencies**; that is the workflow choke point we serve—not vague early ideation, and not “predict approval.”
+
+**Product sentence:** *We help SaMD teams catch weak predicates and missing software evidence before 510(k) submission.*
+
+**Goals for the product (to hit the core of that bet)**
+
+- **Anchor on pre-submission readiness** — Optimize for the **lock-the-file** window (predicate + software + gap panic), not generic exploration; defer full submission authoring as a later surface area.
+- **Ship three jobs, citation-backed** — (1) **likely product codes / predicate candidates**, (2) **software- and risk-relevant evidence gaps**, (3) **likely reviewer concern areas** before submit—each tied to **sources** (510(k), guidance, structured signals), not opaque scores.
+- **Sell outcomes buyers pay for** — Fewer **avoidable** blind spots, **faster** readiness triage, **less** wasted first-pass consultant time—backed by evals pilots can feel, not slideware.
+- **Meet the indispensable bar** — Generic scores, vague guidance blurbs, or obvious tips **without** source-backed rationale keep us a **nice tool**, not a must-use. Target: *answer faster and more consistently than junior first-pass triage, with citations.*
+- **Explicit non-positioning** — Do **not** sell **approval likelihood** or a black-box “FDA twin” that promises outcomes we cannot prove. Readiness, gaps, and predicate **strength of argument** only.
+
+**Goals for the company (same story, execution)**
+
+- **Segment ruthlessly** — SaMD / software-heavy 510(k)s first; say no to “every device” until the wedge is undeniable.
+- **Revenue over cleverness** — Prioritize **paid pilots and repeatable ACV** over feature breadth; one sharp workflow beats ten shallow endpoints.
+- **Trust as the moat** — Versioned extractors, rule packs, and eval sets are **company assets**, not only engineering detail.
+- **Partner with the expensive moment** — Target RA leads, regulatory consultants, and submission managers **at submission crunch**, not only innovation teams shopping for free trials.
+
+The capabilities in **Product goals** below are how we **grow** after the core bet lands—they should not dilute the moment above.
+
 ## Product goals (what the wedge becomes)
 
 These are the **goals of the project** as the product matures—from the first credible wedge to a fuller regulatory copilot. They are **sequenced ambitions**, not a promise to ship everything at once; implementation order follows **[docs/PRODUCT_ROADMAP.md](docs/PRODUCT_ROADMAP.md)** and **[backend/README.md](backend/README.md)**.
