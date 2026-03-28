@@ -10,6 +10,20 @@ Backend and tooling for **SaMD-focused FDA 510(k) regulatory intelligence**: ing
 
 That document is the long-lived reference for what we are building and why.
 
+## Product goals (what the wedge becomes)
+
+These are the **goals of the project** as the product matures—from the first credible wedge to a fuller regulatory copilot. They are **sequenced ambitions**, not a promise to ship everything at once; implementation order follows **[docs/PRODUCT_ROADMAP.md](docs/PRODUCT_ROADMAP.md)** and **[backend/README.md](backend/README.md)**.
+
+- **Predicate matching** — Similar devices, product codes, and guidance grounded in public FDA data and structured signals.
+- **Evidence-gap analysis** — Deterministic, citation-backed gap suggestions (Layer 4), not opaque scores.
+- **Submission work-product acceleration** — Faster assembly of the **artifacts** RA teams need (memos, gap lists, exports), without claiming to replace judgment.
+- **Regulatory team workflow replacement** — For **specific pre-submission tasks** only (e.g. predicate shortlist, gap review, intake), not full QMS or “the whole submission.”
+- **Predicate intelligence** — Deeper comparators, provenance, and explainability around predicate choice over time.
+- **Reusable evidence maps** — Structured links between device narrative, standards, guidance, and prior art that teams can reuse across projects.
+- **Submission drafting support** — Assisted drafting **with** citations and human review—not unsupervised generative filings.
+- **Internal collaboration / review workflow** — Comments, approvals, and audit-friendly handoffs inside the product surface.
+- **Eventually integrations** — e.g. eQMS, PLM, document stores, and consultant tooling—**after** the core wedge is proven.
+
 ## Retrieval: pg_trgm now, semantic search later (recorded decision)
 
 **Current approach:** Device and document matching use **PostgreSQL `pg_trgm`** (lexical fuzzy similarity on names and titles), combined with **deterministic Layer 2 feature overlap** where stored features exist. This keeps one datastore, strong explainability, and lower operational surface while the core product is built.
