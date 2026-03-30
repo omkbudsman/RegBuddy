@@ -14,4 +14,4 @@ class EvidenceGapContext:
 
     query_payload: FeaturePayload
     l3: DeviceMatchResponse | None = None
-    rules_version: str = "1.0.0"
+    rules_version: str = "1.0.1"

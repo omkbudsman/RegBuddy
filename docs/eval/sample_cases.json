@@ -1,0 +1,27 @@
+[
+  {
+    "id": "case_network_no_cyber_mention",
+    "intended_use": "Remote monitoring of cardiac rhythm for adults.",
+    "device_description": "Cloud-connected mobile application with embedded software that receives wireless data from a patch sensor.",
+    "expect": {
+      "expect_network_signals": true,
+      "expect_software_mentioned": true
+    }
+  },
+  {
+    "id": "case_standards_iec62304",
+    "intended_use": "Radiology workflow software.",
+    "device_description": "We follow IEC 62304 for software lifecycle and ISO 14971 for risk management.",
+    "expect": {
+      "expect_standards_extracted": true
+    }
+  },
+  {
+    "id": "case_ai_ml_phrasing",
+    "intended_use": "Triage support for imaging.",
+    "device_description": "Machine learning algorithm classifies findings; locked model with updates per change protocol.",
+    "expect": {
+      "expect_ai_ml": true
+    }
+  }
+]

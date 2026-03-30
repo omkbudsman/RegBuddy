@@ -11,6 +11,7 @@ from app.services.evidence_gap.context import EvidenceGapContext
 from app.services.evidence_gap.rules import (
     rule_ai_ml_documentation,
     rule_network_cyber_testing,
+    rule_software_verification_when_software,
     rule_standards_consideration,
 )
 
@@ -61,3 +62,28 @@ def test_rule_standards_when_empty() -> None:
     ctx = EvidenceGapContext(query_payload=p)
     gaps = rule_standards_consideration(ctx)
     assert gaps and gaps[0].gap_id == "L4-STD-001"
+
+
+def test_rule_software_verification_when_no_signal() -> None:
+    p = FeaturePayload(
+        software_function_types=["software_mentioned"],
+        validation_testing=ValidationTestingSignals(software_verification=False),
+    )
+    ctx = EvidenceGapContext(query_payload=p)
+    gaps = rule_software_verification_when_software(ctx)
+    assert gaps and gaps[0].gap_id == "L4-SWVER-001"
+
+
+def test_rule_no_software_verification_gap_when_flag() -> None:
+    p = FeaturePayload(
+        software_function_types=["software_mentioned"],
+        validation_testing=ValidationTestingSignals(software_verification=True),
+    )
+    ctx = EvidenceGapContext(query_payload=p)
+    assert rule_software_verification_when_software(ctx) == []
+
+
+def test_rule_no_software_verification_without_software_types() -> None:
+    p = FeaturePayload(validation_testing=ValidationTestingSignals(software_verification=False))
+    ctx = EvidenceGapContext(query_payload=p)
+    assert rule_software_verification_when_software(ctx) == []

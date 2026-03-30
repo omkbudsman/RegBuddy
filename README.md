@@ -31,6 +31,36 @@ That document is the long-lived reference for what we are building and why.
 - **Trust as the moat** — Versioned extractors, rule packs, and eval sets are **company assets**, not only engineering detail.
 - **Partner with the expensive moment** — Target RA leads, regulatory consultants, and submission managers **at submission crunch**, not only innovation teams shopping for free trials.
 
+## Gates: trust, then data, then money (sequencing)
+
+Work is intentionally **gated** so the company does not optimize for revenue before the product is **defensible** or before **customer data** is handled responsibly.
+
+| Gate | Priority | What “good” looks like |
+|------|----------|------------------------|
+| **1 — Trust** | First | Citation-backed outputs, versioned extractors/rules, honest limits, small **eval** set—partners can argue the product in a room. **Limits (what we do not claim):** [docs/LIMITS_AND_POSITIONING.md](docs/LIMITS_AND_POSITIONING.md). |
+| **2 — Customer data** | Second | Auth (`AUTH_MODE` / JWT), tenancy, audit (`api_audit_events`), retention/deletion—see **[docs/S3_DATA_LIFECYCLE.md](docs/S3_DATA_LIFECYCLE.md)** and **[backend/README.md](backend/README.md)**. |
+| **3 — Money** | Third | Paid pilots and packaging **after** the above—**pilot UI** at `/pilot` (bundled static app), **ZIP export** on intakes, pricing tied to **measured** value. |
+
+**How this relates to “layers” (L1–L6):** Layer work is **not** the same as these gates. For example, **Layer 4** (evidence-gap rules) can ship in v1 and still need **Phase A trust** work (richer citations, more rules with tests, **reviewer-concern** proxies that stay citation-backed). **Trust** is **cross-cutting**; **L4** is one of the main places **defensibility** is proven or lost. See **[docs/PRODUCT_ROADMAP.md](docs/PRODUCT_ROADMAP.md)** for the updated layer map and sequencing notes.
+
+**Phased execution of the trust → data → money gates** is spelled out in the **Trust-first roadmap** plan (e.g. `.cursor/plans/trust-first_roadmap_5d292a8a.plan.md` in Cursor project plans).
+
+### Layers L5, L6, and subsequent work (what comes after L3–L4)
+
+**L5 — Readiness scoring** aggregates signals from **L2–L4** into a **small set of interpretable readiness dimensions** (e.g. software documentation vs predicate story vs cyber evidence), still **traceable** to underlying gaps and matches—not a single opaque “score.” It belongs **after** the **trust** gate has real substance: otherwise “readiness” sounds like FDA judgment. **Risk:** shipping L5 too early produces a headline number without defensible decomposition.
+
+**L6 — Reviewer-question / deficiency patterns** frames **themes** (“what kinds of questions show up in this class of device?”) from **guidance + priors**, **not** “we predict your deficiency letter.” It is **data-hungry** (e.g. structured **AI request letters** or deficiency corpora if prioritized). It typically **lags** L5 unless you fund ingestion/labeling in parallel.
+
+**After L6 (horizons, not a strict stack):** **workflow / collaboration** (review, sign-off—needs the **data** gate for real customer docs); **export and packaging** (bridges to the **money** gate—can start thin early); **integrations** (eQMS, PLM, DMS) **after** you know who pays and what to sync; **semantic / hybrid retrieval** **after** lexical + rules are **measured** (augments L3/L4); **LLM “last mile”** only with retrieval, schema, and human review—**not** before the trust baseline.
+
+| Gate | Typical layer emphasis |
+|------|-------------------------|
+| **Trust** | Deepen **L3/L4**, eval, limits doc; **design L5** so it never outruns evidence. |
+| **Data** | Platform for intakes/orgs; prerequisite for serious workflow and pilots. |
+| **Money** | UI + export + pilots; **L5** can be a paid differentiator **if** decomposable and eval’d. |
+
+**L6** often **lags** unless the **corpus** investment is explicit. **Gates** and **layers** stay orthogonal: you deepen **L4** under the trust gate while **L5** waits for trustworthy inputs.
+
 The capabilities in **Product goals** below are how we **grow** after the core bet lands—they should not dilute the moment above.
 
 ## Product goals (what the wedge becomes)

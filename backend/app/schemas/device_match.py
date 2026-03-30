@@ -82,6 +82,10 @@ class ScoredProductCode(BaseModel):
     feature_overlap: FeatureOverlapDetail | None = None
     has_stored_features: bool = False
     confidence_tier: ConfidenceTier | None = None
+    classification_candidate_assessment: str | None = Field(
+        default=None,
+        description="Human-readable L3 candidate rationale for product code (not a regulatory determination).",
+    )
 
 
 class ScoredK510(BaseModel):
@@ -96,6 +100,10 @@ class ScoredK510(BaseModel):
     feature_overlap: FeatureOverlapDetail | None = None
     has_stored_features: bool = False
     confidence_tier: ConfidenceTier | None = None
+    predicate_candidate_assessment: str | None = Field(
+        default=None,
+        description="Human-readable L3 candidate rationale (not FDA legal predicate).",
+    )
 
 
 class ScoredGuidance(BaseModel):

@@ -1,0 +1,87 @@
+"""ZIP export of L3 + L4 for an intake (pilot / money gate)."""
+
+from __future__ import annotations
+
+import io
+import json
+import zipfile
+from datetime import datetime, timezone
+
+from sqlalchemy.orm import Session
+
+from app.core.config import get_settings
+from app.schemas.device_match import DeviceMatchRequest
+from app.schemas.regulatory_features import EntityType
+from app.services.device_match import match_device
+from app.services.evidence_gap import analyze_evidence_gaps
+from app.services.feature_extractors.pipeline import extract_from_text
+from app.services.intake_service import get_combined_text
+from app.services.regulatory_feature_service import get_latest_features
+
+
+def build_intake_export_zip(db: Session, *, tenant_id: str, intake_id: str) -> bytes:
+    """Return a ZIP with match, gaps, optional stored features, and meta (versions)."""
+    text = get_combined_text(db, intake_id, tenant_id)
+    if text is None:
+        raise ValueError("intake_not_found")
+    if not text.strip():
+        raise ValueError("no_text")
+
+    settings = get_settings()
+    match = match_device(
+        db,
+        DeviceMatchRequest(
+            intended_use="",
+            device_description=text,
+            top_k=10,
+            include_query_features=True,
+        ),
+    )
+    gaps = analyze_evidence_gaps(
+        db,
+        intended_use="",
+        device_description="",
+        tenant_id=tenant_id,
+        intake_id=intake_id,
+        match_top_k=5,
+    )
+
+    fp, ev = get_latest_features(
+        db,
+        entity_type=EntityType.device_submission,
+        entity_id=intake_id.strip(),
+        extractor_version=settings.extractor_version,
+    )
+    stored_payload = None
+    if fp is not None:
+        stored_payload = {
+            "extractor_version": settings.extractor_version,
+            "features": fp.model_dump(mode="json"),
+            "evidence_items": ev,
+        }
+
+    _, evidence = extract_from_text(text, db=db, include_product_codes=True)
+    l2_on_the_fly = {
+        "extractor_version": settings.extractor_version,
+        "evidence_item_count": len(evidence),
+    }
+
+    meta = {
+        "exported_at": datetime.now(tz=timezone.utc).isoformat(),
+        "intake_id": intake_id,
+        "tenant_id": tenant_id,
+        "extractor_version": settings.extractor_version,
+        "rules_version": gaps.rules_version,
+        "feature_schema_version": match.meta.feature_schema_version,
+    }
+
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("meta.json", json.dumps(meta, indent=2))
+        zf.writestr("device_match.json", json.dumps(match.model_dump(), indent=2, default=str))
+        zf.writestr("evidence_gaps.json", json.dumps(gaps.model_dump(), indent=2, default=str))
+        zf.writestr("layer2_fresh_extract_summary.json", json.dumps(l2_on_the_fly, indent=2))
+        if stored_payload is not None:
+            zf.writestr("regulatory_features_stored.json", json.dumps(stored_payload, indent=2, default=str))
+    buf.seek(0)
+    return buf.read()

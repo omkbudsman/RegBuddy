@@ -2,6 +2,8 @@
 
 from functools import lru_cache
 
+from typing import Literal
+
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -55,6 +57,13 @@ class Settings(BaseSettings):
 
     #: S3 key prefix segment for user intake objects (under ``S3_KEY_PREFIX``). Keeps FDA ETL keys separate.
     intake_s3_key_prefix: str = Field(default="user-intake", alias="INTAKE_S3_KEY_PREFIX")
+
+    #: ``disabled`` = tenant_id from client (legacy); ``jwt`` = require ``Authorization: Bearer`` with ``tenant_id`` claim.
+    auth_mode: Literal["disabled", "jwt"] = Field(default="disabled", alias="AUTH_MODE")
+
+    #: HS256 secret for JWT signing (required when ``AUTH_MODE=jwt``).
+    jwt_secret: str = Field(default="", alias="JWT_SECRET")
+    jwt_algorithm: str = Field(default="HS256", alias="JWT_ALGORITHM")
 
 
 @lru_cache

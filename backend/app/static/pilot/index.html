@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RegBuddy pilot</title>
+  <link rel="stylesheet" href="/pilot/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>RegBuddy pilot</h1>
+    <p class="muted">Paste → match → gaps → export (uses the same API as your integrations).</p>
+  </header>
+
+  <section class="card">
+    <h2>Connection</h2>
+    <label>API base URL</label>
+    <input type="url" id="apiBase" value="http://127.0.0.1:8000" autocomplete="off" />
+    <label>Auth</label>
+    <select id="authMode">
+      <option value="disabled">AUTH_MODE=disabled (send tenant_id in forms)</option>
+      <option value="jwt">JWT (Authorization: Bearer …)</option>
+    </select>
+    <label>Tenant ID <span class="hint">(when auth disabled)</span></label>
+    <input type="text" id="tenantId" placeholder="e.g. pilot-org-1" />
+    <label>JWT token <span class="hint">(when JWT)</span></label>
+    <input type="password" id="jwtToken" placeholder="Bearer token" autocomplete="off" />
+    <p class="hint">OpenAPI: <a id="docsLink" href="/docs" target="_blank" rel="noopener">/docs</a></p>
+  </section>
+
+  <section class="card">
+    <h2>1 — Intake</h2>
+    <button type="button" id="btnCreateIntake">Create intake</button>
+    <span id="intakeStatus" class="muted"></span>
+    <label>Intake ID</label>
+    <input type="text" id="intakeId" readonly placeholder="Create an intake first" />
+    <label>Upload PDF or DOCX</label>
+    <input type="file" id="fileInput" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+    <button type="button" id="btnUpload" disabled>Upload</button>
+  </section>
+
+  <section class="card">
+    <h2>2 — Free text (optional)</h2>
+    <label>Intended use</label>
+    <textarea id="intendedUse" rows="3" placeholder="Short intended use"></textarea>
+    <label>Device description</label>
+    <textarea id="deviceDesc" rows="5" placeholder="Or paste device description here for match/gaps without intake"></textarea>
+  </section>
+
+  <section class="card">
+    <h2>3 — Run</h2>
+    <div class="row">
+      <button type="button" id="btnMatch">POST /device-match</button>
+      <button type="button" id="btnMatchIntake" disabled>POST /device-match/from-intake</button>
+      <button type="button" id="btnGaps">POST /device/evidence-gaps</button>
+      <button type="button" id="btnGapsIntake" disabled>POST evidence-gaps (intake)</button>
+    </div>
+    <div class="row">
+      <button type="button" id="btnExport" disabled>GET export ZIP</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Output</h2>
+    <pre id="out"></pre>
+  </section>
+
+  <script src="/pilot/app.js"></script>
+</body>
+</html>

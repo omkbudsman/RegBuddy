@@ -7,7 +7,7 @@ from typing import Any
 from app.schemas.evidence_gap import EvidenceGap, GapCitation
 from app.services.evidence_gap.context import EvidenceGapContext
 
-RULES_VERSION = "1.0.0"
+RULES_VERSION = "1.0.1"
 
 
 def _static_citation(rule_id: str, title: str, snippet: str) -> GapCitation:
@@ -113,6 +113,37 @@ def rule_standards_consideration(ctx: EvidenceGapContext) -> list[EvidenceGap]:
     ]
 
 
+def rule_software_verification_when_software(ctx: EvidenceGapContext) -> list[EvidenceGap]:
+    """SaMD-style text without an explicit software verification testing signal."""
+    sw = ctx.query_payload.software_function_types
+    vt = ctx.query_payload.validation_testing
+    if "software_mentioned" not in sw and "ai_ml_related" not in sw:
+        return []
+    if vt.software_verification:
+        return []
+    return [
+        EvidenceGap(
+            gap_id="L4-SWVER-001",
+            category="software_lifecycle",
+            severity="informational",
+            title="Software verification evidence",
+            rationale=(
+                "Software-related wording was detected, but no explicit software verification or unit-test "
+                "signal was extracted from the text. Submissions typically describe verification activities "
+                "appropriate to risk class."
+            ),
+            citations=[
+                _static_citation(
+                    "L4-SWVER-001",
+                    "Software verification and validation",
+                    "Ensure software verification and validation (including testing) are described consistently "
+                    "with IEC 62304 expectations and risk controls.",
+                )
+            ],
+        )
+    ]
+
+
 def rule_human_factors_if_ui(ctx: EvidenceGapContext) -> list[EvidenceGap]:
     sw = ctx.query_payload.software_function_types
     hf = ctx.query_payload.human_factors
@@ -169,6 +200,7 @@ ALL_RULES: list[Any] = [
     rule_network_cyber_testing,
     rule_ai_ml_documentation,
     rule_standards_consideration,
+    rule_software_verification_when_software,
     rule_human_factors_if_ui,
     rule_clinical_when_claimed,
 ]

@@ -32,29 +32,33 @@ All three directions agree on the **wedge**: **SaMD + 510(k)**, **evidence gaps 
 
 ## Map: product “layers” vs current codebase
 
-| Layer | Meaning | RegBuddy today (approx.) |
-|-------|---------|----------------------------|
+| Layer / surface | Meaning | RegBuddy today (approx.) |
+|-----------------|---------|----------------------------|
 | **L1 FDA data store** | Metadata, summaries, classifications, guidance, S3, provenance | **Largely implemented** |
 | **L2 features** | Section splitters, regulatory signals, standards, AI/ML, network, etc. | **Implemented** (`regulatory_features`, extractors, `extract_features`) |
-| **L3 predicate / match** | Product codes, similar 510(k)s, rationale | **Partial** (`POST /device-match`; predicate “strength” not yet a first-class product object) |
-| **L4 evidence-gap engine** | Rules → missing evidence, required tests | **Not implemented** as dedicated engine + API |
-| **L5 readiness scoring** | Readiness index, gap categories | **Not implemented** (building blocks exist) |
-| **L6 reviewer-question prediction** | Likely questions / deficiency patterns | **Not implemented**; strongest with **AI letter** dataset |
-| **Intake + report** | Structured form, exports | **Minimal** (`POST /device/features`; no full wizard/report) |
-| **Explainability + eval** | Citations, harness | **Partial** (evidence JSON; improve structured API responses) |
+| **L3 predicate / match** | Product codes, similar 510(k)s, guidance; structured scores | **Implemented** (`POST /device-match`, structured scores + overlap, `POST /device-match/from-intake`). **Predicate “brief” / strength narrative** as a first-class product object still **evolving** |
+| **L4 evidence-gap engine** | Rules → missing evidence, citations | **v1 implemented** (`POST /device/evidence-gaps`, versioned rule pack, internal L3 for context). **Citation depth** (paragraph anchors), **richer SaMD rules**, and **reviewer-concern proxies** (deterministic, cited) are **ongoing** |
+| **L5 readiness scoring** | Readiness index, gap categories | **Not implemented** (building blocks: L3 + L4 outputs) |
+| **L6 reviewer-question prediction** | Likely questions / deficiency patterns | **Not implemented**; strongest with **AI request letter** dataset if prioritized later |
+| **Intake + user artifacts** | Uploads, combined text, tenant-scoped intakes | **MVP implemented** (`POST /intakes`, PDF/DOCX → S3; **auth** still **planned**—see root README). **Wizard UI** + **export report** still **thin / planned** |
+| **Explainability + eval** | Citations, reproducibility, falsifiable claims | **Partial** — structured L3/L4 APIs; **curated eval set** and **public limits doc** still needed for full **trust** gate |
 
-**Bottom line:** Past “filing cabinet” on **L1–L2**, early **L3**. The **sellable wedge** (**L3 + L4 + report + citations**) still needs focused work.
+**Bottom line:** The repo is past “filing cabinet” on **L1–L2** with a **functional L3 + L4 API** wedge and **intake**. The **updated vision** (see root README: **core bet**, **gates**, **product goals**) is to deepen **trust** (eval, citations, predicate narrative), then **customer data** (auth, audit, lifecycle), then **money** (UI, export, pilots)—not to chase “more layers” for their own sake.
+
+### Sequencing gates (trust → data → money) vs layers
+
+**Gates are not layers.** **Trust** is cross-cutting: it shows up in **honest L4 citations**, **L3 explainability**, **versioning**, and **eval**. **Layer 4** remains the main **product** place where evidence-gap claims are made; **deepening L4** (rules, citations, tests) is a primary **Phase A** activity under the **trust** gate. **Layer 5/6** and **integrations** stay **later** unless a clear buyer pulls them forward.
 
 ---
 
 ## Synthesized next steps (minimize wasted build)
 
-1. **Commit the wedge:** predicate retrieval + **evidence-gap rules** + **report with citations** before expanding corpora or graph DBs.
-2. **AI request letters:** either **prioritize ingestion + labeling** or **defer** and use guidance + 510(k) text as a weaker proxy.
-3. **Defer Neo4j / Airflow** until a **proven** need (see sections below); ship on Postgres first.
-4. **Structured intake** before heavy document-only parsing.
-5. **Structured API responses** for match/gap (scores + evidence IDs), not only string rationales.
-6. **Small eval set** early—otherwise claims are not falsifiable.
+1. **Trust gate (first):** small **eval** set + **limits** doc; deepen **L4** (rules + citation shape) and **L3** (predicate brief / strength narrative)—see root README **Gates** and **Core bet**.
+2. **Data gate:** **auth**, **tenancy**, **audit**, **S3 lifecycle** for user vs FDA objects—before treating customer uploads as production-grade.
+3. **Money gate:** **thin UI**, **export** (report bundle), pilot packaging tied to **measured** outcomes.
+4. **AI request letters:** either **prioritize ingestion + labeling** or **defer** and use guidance + 510(k) text as a weaker proxy.
+5. **Defer Neo4j / Airflow** until a **proven** need (see sections below); ship on Postgres first.
+6. **Intake** MVP exists; **expand** only as needed (sectioning, OCR policy)—after trust + data foundations.
 
 ---
 

@@ -1,13 +1,15 @@
 """Heuristic device matching."""
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy.orm import Session
 
-from app.api.deps import get_db
-from app.core.config import get_settings
+from app.api.deps import client_ip, get_db, get_settings_dep, get_tenant_principal, resolve_intake_tenant_id
+from app.core.config import Settings
 from app.schemas.device_match import DeviceMatchRequest, DeviceMatchResponse
 from app.schemas.intake import DeviceMatchFromIntakeRequest
 from app.schemas.regulatory_features import EntityType
+from app.services.audit_log import record_audit
+from app.services.auth_jwt import TenantPrincipal
 from app.services.device_match import match_device
 from app.services.feature_extractors.pipeline import extract_from_text
 from app.services.intake_service import get_combined_text
@@ -41,8 +43,11 @@ def device_match(
     summary="L3 match using normalized text from a tenant intake",
 )
 def device_match_from_intake(
+    request: Request,
     body: DeviceMatchFromIntakeRequest,
     db: Session = Depends(get_db),
+    settings: Settings = Depends(get_settings_dep),
+    principal: TenantPrincipal | None = Depends(get_tenant_principal),
 ) -> DeviceMatchResponse:
     """
     Loads ``combined_text`` for ``(tenant_id, intake_id)`` and runs the same pipeline as
@@ -51,7 +56,8 @@ def device_match_from_intake(
     When ``persist_query_features`` is true, stores Layer 2 features under
     ``entity_type=device_submission`` and ``entity_id=intake_id`` (aligned with intake UUID).
     """
-    text = get_combined_text(db, body.intake_id, body.tenant_id)
+    tid = resolve_intake_tenant_id(settings, principal, body.tenant_id)
+    text = get_combined_text(db, body.intake_id, tid)
     if text is None:
         raise HTTPException(status_code=404, detail="Intake not found for tenant")
     if not text.strip():
@@ -59,13 +65,13 @@ def device_match_from_intake(
             status_code=400,
             detail="Intake has no extracted text yet; upload at least one parseable document.",
         )
-    settings = get_settings()
     req = DeviceMatchRequest(
         intended_use="",
         device_description=text,
         top_k=body.top_k,
         include_query_features=body.include_query_features,
     )
+    out = match_device(db, req)
     if body.persist_query_features:
         payload, evidence = extract_from_text(text, db=db, include_product_codes=True)
         upsert_regulatory_features(
@@ -76,5 +82,16 @@ def device_match_from_intake(
             evidence=list(evidence),
             extractor_version=settings.extractor_version,
         )
-        db.commit()
-    return match_device(db, req)
+    record_audit(
+        db,
+        tenant_id=tid,
+        action="device_match.from_intake",
+        resource_type="intake",
+        resource_id=body.intake_id.strip(),
+        actor_sub=principal.subject if principal else None,
+        path=str(request.url.path),
+        client_ip=client_ip(request),
+        detail={"persist_query_features": body.persist_query_features},
+    )
+    db.commit()
+    return out

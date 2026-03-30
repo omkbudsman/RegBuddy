@@ -6,12 +6,14 @@ import hashlib
 import uuid
 from typing import BinaryIO
 
-from sqlalchemy import func, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from app.core.config import Settings, get_settings
 from app.models.device_intake import DeviceIntake
 from app.models.intake_document import IntakeDocument
+from app.models.regulatory_feature import RegulatoryFeature
+from app.schemas.regulatory_features import EntityType
 from app.schemas.intake import IntakeDetailResponse, IntakeDocumentInfo
 from app.storage.s3 import get_storage
 from parsers.docx_text import extract_text_from_docx
@@ -173,6 +175,35 @@ def intake_detail(db: Session, intake_id: str, tenant_id: str) -> IntakeDetailRe
             for d in docs
         ],
     )
+
+
+def purge_intake(db: Session, tenant_id: str, intake_id: str) -> bool:
+    """Delete S3 objects, regulatory_features for submission, and intake row (cascades documents)."""
+    intake = get_intake_for_tenant(db, intake_id, tenant_id)
+    if intake is None:
+        return False
+
+    settings = get_settings()
+    docs = (
+        db.execute(select(IntakeDocument).where(IntakeDocument.intake_id == intake.id))
+        .scalars()
+        .all()
+    )
+    keys = [d.storage_key for d in docs]
+    if settings.s3_access_key or settings.s3_endpoint_url:
+        storage = get_storage(settings)
+        base = settings.intake_s3_key_prefix.strip().strip("/")
+        extra = storage.list_logical_keys_under_prefix(f"{base}/{tenant_id}/{intake_id}/")
+        storage.delete_keys(sorted(set(keys + extra)))
+
+    db.execute(
+        delete(RegulatoryFeature).where(
+            RegulatoryFeature.entity_type == EntityType.device_submission.value,
+            RegulatoryFeature.entity_id == intake.id,
+        )
+    )
+    db.delete(intake)
+    return True
 
 
 def read_upload_stream(stream: BinaryIO, *, max_bytes: int) -> bytes:

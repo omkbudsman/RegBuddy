@@ -28,6 +28,10 @@ from app.schemas.regulatory_features import (
     FeaturePayload,
 )
 from app.services.feature_extractors.pipeline import extract_from_text
+from app.services.predicate_assessment import (
+    k510_predicate_candidate_assessment,
+    product_code_classification_candidate_assessment,
+)
 from app.services.feature_overlap import (
     boolean_signal_keys,
     overlap_score_detail,
@@ -225,6 +229,15 @@ def match_device(db: Session, body: DeviceMatchRequest) -> DeviceMatchResponse:
         boost = pc_boost_default if pc in likely_pc else 0.0
         final = round(min(1.0, base + boost), 4)
         tier = confidence_tier(final, sim, None)
+        pc_components = MatchScoreComponents(
+            trgm=sim,
+            keyword_overlap=ov,
+            text_composite=base,
+            feature_overlap=None,
+            feature_blend_weight=None,
+            product_code_boost=boost if boost > 0.0 else None,
+            final=final,
+        )
         product_codes.append(
             ScoredProductCode(
                 product_code=pc,
@@ -232,18 +245,16 @@ def match_device(db: Session, body: DeviceMatchRequest) -> DeviceMatchResponse:
                 device_name=dn,
                 generic_name=gn,
                 rationale=_rationale_product_code(sim, ov, boost, final),
-                score_components=MatchScoreComponents(
-                    trgm=sim,
-                    keyword_overlap=ov,
-                    text_composite=base,
-                    feature_overlap=None,
-                    feature_blend_weight=None,
-                    product_code_boost=boost if boost > 0.0 else None,
-                    final=final,
-                ),
+                score_components=pc_components,
                 feature_overlap=None,
                 has_stored_features=False,
                 confidence_tier=tier,
+                classification_candidate_assessment=product_code_classification_candidate_assessment(
+                    product_code=pc,
+                    device_name=dn,
+                    tier=tier,
+                    components=pc_components,
+                ),
             )
         )
 
@@ -315,6 +326,14 @@ def match_device(db: Session, body: DeviceMatchRequest) -> DeviceMatchResponse:
                 feature_overlap=fo_detail,
                 has_stored_features=stored is not None,
                 confidence_tier=tier,
+                predicate_candidate_assessment=k510_predicate_candidate_assessment(
+                    k_number=kn,
+                    device_name=dn,
+                    tier=tier,
+                    components=components,
+                    has_stored_features=stored is not None,
+                    fo_detail=fo_detail,
+                ),
             )
         )
 

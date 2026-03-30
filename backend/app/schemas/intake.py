@@ -29,7 +29,11 @@ class IntakeDetailResponse(BaseModel):
 
 
 class DeviceMatchFromIntakeRequest(BaseModel):
-    tenant_id: str = Field(..., min_length=1, max_length=256)
+    tenant_id: str | None = Field(
+        default=None,
+        max_length=256,
+        description="Required when AUTH_MODE=disabled; omitted or must match token when AUTH_MODE=jwt.",
+    )
     intake_id: str = Field(..., min_length=1, max_length=36)
     top_k: int = Field(default=10, ge=1, le=25)
     include_query_features: bool = False

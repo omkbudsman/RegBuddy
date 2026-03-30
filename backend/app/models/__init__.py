@@ -1,5 +1,6 @@
 """ORM models."""
 
+from app.models.audit_event import AuditEvent
 from app.models.device_intake import DeviceIntake
 from app.models.guidance_document import GuidanceDocument
 from app.models.intake_document import IntakeDocument
@@ -10,6 +11,7 @@ from app.models.regulatory_feature import RegulatoryFeature
 from app.models.source_document import SourceDocument
 
 __all__ = [
+    "AuditEvent",
     "DeviceIntake",
     "GuidanceDocument",
     "IntakeDocument",
