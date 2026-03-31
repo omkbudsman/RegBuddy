@@ -23,9 +23,16 @@ Clients may still call `/device-match` separately for UI; L4 does not require pa
 
 See OpenAPI models `EvidenceGap`, `GapCitation`, `EvidenceGapsResponse`. Each gap includes `citations` with `source_type` in `guidance | static | feature_evidence`.
 
+Anchor-capable citations include:
+
+- `chunk_id`
+- `start_char`, `end_char`
+- `anchor_mode` (`exact_phrase` | `section_match` | `rule_static`)
+- `anchor_confidence`
+
 ## MVP citation honesty
 
-v1 often uses **`guidance_id` + title** from the top L3 guidance hit, or **static** citations (policy-oriented text without a paragraph anchor). **Paragraph-level** anchors require chunked storage or section ids in a later iteration—not a failure mode for the first slice.
+v1 prefers anchored citations when chunked text exists (guidance / intake / summary entities). If no suitable chunk is available, fallback is explicit (`anchor_mode=rule_static`) with lower confidence.
 
 ## Rule versioning
 

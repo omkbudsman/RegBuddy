@@ -17,6 +17,7 @@ from app.models import (  # noqa: F401
     ProductClassification,
     RegulatoryFeature,
     SourceDocument,
+    TextChunk,
 )
 
 config = context.config

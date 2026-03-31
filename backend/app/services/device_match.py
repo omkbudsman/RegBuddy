@@ -48,6 +48,7 @@ _TIER_HIGH_FINAL = 0.55
 _TIER_HIGH_MIN_SUPPORT = 0.22
 _TIER_MEDIUM_FINAL = 0.32
 _TIER_MEDIUM_MIN_SUPPORT = 0.12
+_CANDIDATE_QUERY_LIMIT = 15
 
 
 def _combine_query(body: DeviceMatchRequest) -> str:
@@ -62,6 +63,34 @@ def _token_overlap(query: str, candidate: str | None) -> float:
     if not q_tokens:
         return 0.0
     return len(q_tokens & c_tokens) / len(q_tokens)
+
+
+def _matched_terms(query: str, candidate: str | None, *, limit: int = 12) -> list[str]:
+    if not candidate:
+        return []
+    q_tokens = {t for t in re.findall(r"[A-Za-z0-9]+", query.lower()) if len(t) > 2}
+    c_tokens = {t for t in re.findall(r"[A-Za-z0-9]+", candidate.lower()) if len(t) > 2}
+    return sorted(list(q_tokens & c_tokens))[:limit]
+
+
+def _penalty_reasons(
+    *,
+    trigram: float,
+    keyword_overlap: float,
+    has_stored_features: bool,
+    has_pc_boost: bool = False,
+    include_no_stored: bool = True,
+) -> list[str]:
+    penalties: list[str] = []
+    if keyword_overlap < 0.08:
+        penalties.append("low_keyword_overlap")
+    if trigram < 0.08:
+        penalties.append("low_trigram_similarity")
+    if include_no_stored and not has_stored_features:
+        penalties.append("no_stored_features")
+    if not has_pc_boost:
+        penalties.append("no_feature_product_code_boost")
+    return penalties
 
 
 def blend_text_similarity(trgm: float, keyword_overlap: float) -> float:
@@ -172,6 +201,96 @@ def _meta(settings: Settings, fingerprint: str | None) -> MatchMeta:
     )
 
 
+def _feature_blended_components(
+    *,
+    db: Session,
+    entity_type: EntityType,
+    entity_id: str,
+    query: str,
+    candidate_text: str | None,
+    trigram: float,
+    base_text_score: float,
+    query_payload: FeaturePayload,
+    feature_blend: float,
+    extractor_version: str,
+) -> tuple[
+    float,
+    str,
+    MatchScoreComponents,
+    FeatureOverlapDetail | None,
+    Literal["high", "medium", "low"] | None,
+    list[str],
+    bool,
+]:
+    """Return normalized scoring/explainability fields for k510/guidance rows."""
+    ov = _token_overlap(query, candidate_text or "")
+    stored = _load_pair_features(
+        db, entity_type, entity_id, extractor_version=extractor_version
+    )
+    if stored is not None:
+        fo, matched, missing, std_ix = overlap_score_detail(query_payload, stored)
+        final = round((1.0 - feature_blend) * base_text_score + feature_blend * fo, 4)
+        fo_detail: FeatureOverlapDetail | None = FeatureOverlapDetail(
+            matched_keys=matched,
+            missing_keys=missing,
+            standards_intersection=std_ix,
+        )
+        rationale = _rationale_k510_or_guidance(
+            trigram,
+            ov,
+            base_text_score,
+            feature_overlap=fo,
+            matched=matched,
+            missing=missing,
+            final=final,
+        )
+        tier = confidence_tier(final, trigram, fo)
+        components = MatchScoreComponents(
+            trgm=trigram,
+            keyword_overlap=ov,
+            text_composite=base_text_score,
+            feature_overlap=fo,
+            feature_blend_weight=feature_blend,
+            product_code_boost=None,
+            final=final,
+        )
+        penalties = _penalty_reasons(
+            trigram=trigram,
+            keyword_overlap=ov,
+            has_stored_features=True,
+            has_pc_boost=True,
+        )
+        return final, rationale, components, fo_detail, tier, penalties, True
+
+    final = base_text_score
+    rationale = _rationale_k510_or_guidance(
+        trigram,
+        ov,
+        base_text_score,
+        feature_overlap=None,
+        matched=None,
+        missing=None,
+        final=final,
+    )
+    tier = confidence_tier(final, trigram, None)
+    components = MatchScoreComponents(
+        trgm=trigram,
+        keyword_overlap=ov,
+        text_composite=base_text_score,
+        feature_overlap=None,
+        feature_blend_weight=None,
+        product_code_boost=None,
+        final=final,
+    )
+    penalties = _penalty_reasons(
+        trigram=trigram,
+        keyword_overlap=ov,
+        has_stored_features=False,
+        has_pc_boost=True,
+    )
+    return final, rationale, components, None, tier, penalties, False
+
+
 def match_device(db: Session, body: DeviceMatchRequest) -> DeviceMatchResponse:
     """Return ranked product codes, 510(k) rows, and guidance using similarity + keyword + features."""
     settings = get_settings()
@@ -216,10 +335,10 @@ def match_device(db: Session, body: DeviceMatchRequest) -> DeviceMatchResponse:
         FROM product_classifications
         WHERE COALESCE(device_name, '') || COALESCE(generic_name, '') <> ''
         ORDER BY sim DESC
-        LIMIT 15
+        LIMIT :limit
         """
     )
-    for row in db.execute(pc_sql, {"q": q}).mappings():
+    for row in db.execute(pc_sql, {"q": q, "limit": _CANDIDATE_QUERY_LIMIT}).mappings():
         dn = row["device_name"]
         gn = row["generic_name"]
         sim = float(row["sim"] or 0.0)
@@ -229,6 +348,14 @@ def match_device(db: Session, body: DeviceMatchRequest) -> DeviceMatchResponse:
         boost = pc_boost_default if pc in likely_pc else 0.0
         final = round(min(1.0, base + boost), 4)
         tier = confidence_tier(final, sim, None)
+        matched_terms = _matched_terms(q, f"{dn or ''} {gn or ''}")
+        penalties = _penalty_reasons(
+            trigram=sim,
+            keyword_overlap=ov,
+            has_stored_features=False,
+            has_pc_boost=boost > 0.0,
+            include_no_stored=False,
+        )
         pc_components = MatchScoreComponents(
             trgm=sim,
             keyword_overlap=ov,
@@ -249,6 +376,9 @@ def match_device(db: Session, body: DeviceMatchRequest) -> DeviceMatchResponse:
                 feature_overlap=None,
                 has_stored_features=False,
                 confidence_tier=tier,
+                matched_terms=matched_terms,
+                penalty_reasons=penalties,
+                candidate_basis="classification_text_similarity",
                 classification_candidate_assessment=product_code_classification_candidate_assessment(
                     product_code=pc,
                     device_name=dn,
@@ -265,55 +395,28 @@ def match_device(db: Session, body: DeviceMatchRequest) -> DeviceMatchResponse:
         FROM k510_records
         WHERE device_name IS NOT NULL AND device_name <> ''
         ORDER BY sim DESC
-        LIMIT 15
+        LIMIT :limit
         """
     )
-    for row in db.execute(k_sql, {"q": q}).mappings():
+    for row in db.execute(k_sql, {"q": q, "limit": _CANDIDATE_QUERY_LIMIT}).mappings():
         dn = row["device_name"]
         sim = float(row["sim"] or 0.0)
-        ov = _token_overlap(q, dn or "")
-        base = blend_text_similarity(sim, ov)
+        base = blend_text_similarity(sim, _token_overlap(q, dn or ""))
         kn = row["k_number"]
-        stored = _load_pair_features(
-            db, EntityType.k510, kn, extractor_version=extractor_version
+        final, rationale, components, fo_detail, tier, penalties, has_stored_features = (
+            _feature_blended_components(
+                db=db,
+                entity_type=EntityType.k510,
+                entity_id=kn,
+                query=q,
+                candidate_text=dn,
+                trigram=sim,
+                base_text_score=base,
+                query_payload=query_payload,
+                feature_blend=feature_blend,
+                extractor_version=extractor_version,
+            )
         )
-        fo_detail: FeatureOverlapDetail | None = None
-        if stored is not None:
-            fo, matched, missing, std_ix = overlap_score_detail(query_payload, stored)
-            final = round((1.0 - feature_blend) * base + feature_blend * fo, 4)
-            fo_detail = FeatureOverlapDetail(
-                matched_keys=matched,
-                missing_keys=missing,
-                standards_intersection=std_ix,
-            )
-            rationale = _rationale_k510_or_guidance(
-                sim, ov, base, feature_overlap=fo, matched=matched, missing=missing, final=final
-            )
-            tier = confidence_tier(final, sim, fo)
-            components = MatchScoreComponents(
-                trgm=sim,
-                keyword_overlap=ov,
-                text_composite=base,
-                feature_overlap=fo,
-                feature_blend_weight=feature_blend,
-                product_code_boost=None,
-                final=final,
-            )
-        else:
-            final = base
-            rationale = _rationale_k510_or_guidance(
-                sim, ov, base, feature_overlap=None, matched=None, missing=None, final=final
-            )
-            tier = confidence_tier(final, sim, None)
-            components = MatchScoreComponents(
-                trgm=sim,
-                keyword_overlap=ov,
-                text_composite=base,
-                feature_overlap=None,
-                feature_blend_weight=None,
-                product_code_boost=None,
-                final=final,
-            )
 
         k510_rows.append(
             ScoredK510(
@@ -324,14 +427,17 @@ def match_device(db: Session, body: DeviceMatchRequest) -> DeviceMatchResponse:
                 rationale=rationale,
                 score_components=components,
                 feature_overlap=fo_detail,
-                has_stored_features=stored is not None,
+                has_stored_features=has_stored_features,
                 confidence_tier=tier,
+                matched_terms=_matched_terms(q, dn),
+                penalty_reasons=penalties,
+                candidate_basis="k510_device_name_similarity",
                 predicate_candidate_assessment=k510_predicate_candidate_assessment(
                     k_number=kn,
                     device_name=dn,
                     tier=tier,
                     components=components,
-                    has_stored_features=stored is not None,
+                    has_stored_features=has_stored_features,
                     fo_detail=fo_detail,
                 ),
             )
@@ -344,55 +450,28 @@ def match_device(db: Session, body: DeviceMatchRequest) -> DeviceMatchResponse:
         FROM guidance_documents
         WHERE title IS NOT NULL AND title <> ''
         ORDER BY sim DESC
-        LIMIT 15
+        LIMIT :limit
         """
     )
-    for row in db.execute(g_sql, {"q": q}).mappings():
+    for row in db.execute(g_sql, {"q": q, "limit": _CANDIDATE_QUERY_LIMIT}).mappings():
         title = row["title"]
         sim = float(row["sim"] or 0.0)
-        ov = _token_overlap(q, title or "")
-        base = blend_text_similarity(sim, ov)
+        base = blend_text_similarity(sim, _token_overlap(q, title or ""))
         gid = row["guidance_id"]
-        stored = _load_pair_features(
-            db, EntityType.guidance, gid, extractor_version=extractor_version
+        final, rationale, components, fo_detail, tier, penalties, has_stored_features = (
+            _feature_blended_components(
+                db=db,
+                entity_type=EntityType.guidance,
+                entity_id=gid,
+                query=q,
+                candidate_text=title,
+                trigram=sim,
+                base_text_score=base,
+                query_payload=query_payload,
+                feature_blend=feature_blend,
+                extractor_version=extractor_version,
+            )
         )
-        fo_detail = None
-        if stored is not None:
-            fo, matched, missing, std_ix = overlap_score_detail(query_payload, stored)
-            final = round((1.0 - feature_blend) * base + feature_blend * fo, 4)
-            fo_detail = FeatureOverlapDetail(
-                matched_keys=matched,
-                missing_keys=missing,
-                standards_intersection=std_ix,
-            )
-            rationale = _rationale_k510_or_guidance(
-                sim, ov, base, feature_overlap=fo, matched=matched, missing=missing, final=final
-            )
-            tier = confidence_tier(final, sim, fo)
-            components = MatchScoreComponents(
-                trgm=sim,
-                keyword_overlap=ov,
-                text_composite=base,
-                feature_overlap=fo,
-                feature_blend_weight=feature_blend,
-                product_code_boost=None,
-                final=final,
-            )
-        else:
-            final = base
-            rationale = _rationale_k510_or_guidance(
-                sim, ov, base, feature_overlap=None, matched=None, missing=None, final=final
-            )
-            tier = confidence_tier(final, sim, None)
-            components = MatchScoreComponents(
-                trgm=sim,
-                keyword_overlap=ov,
-                text_composite=base,
-                feature_overlap=None,
-                feature_blend_weight=None,
-                product_code_boost=None,
-                final=final,
-            )
 
         guidance_rows.append(
             ScoredGuidance(
@@ -402,8 +481,11 @@ def match_device(db: Session, body: DeviceMatchRequest) -> DeviceMatchResponse:
                 rationale=rationale,
                 score_components=components,
                 feature_overlap=fo_detail,
-                has_stored_features=stored is not None,
+                has_stored_features=has_stored_features,
                 confidence_tier=tier,
+                matched_terms=_matched_terms(q, title),
+                penalty_reasons=penalties,
+                candidate_basis="guidance_title_similarity",
             )
         )
 

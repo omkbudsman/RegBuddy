@@ -9,6 +9,7 @@ from app.models.k510_summary_section import K510SummarySection
 from app.models.product_classification import ProductClassification
 from app.models.regulatory_feature import RegulatoryFeature
 from app.models.source_document import SourceDocument
+from app.models.text_chunk import TextChunk
 
 __all__ = [
     "AuditEvent",
@@ -20,4 +21,5 @@ __all__ = [
     "ProductClassification",
     "RegulatoryFeature",
     "SourceDocument",
+    "TextChunk",
 ]

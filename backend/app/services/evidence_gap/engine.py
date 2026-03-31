@@ -44,7 +44,14 @@ def analyze_evidence_gaps(
             include_query_features=False,
         ),
     )
-    ctx = EvidenceGapContext(query_payload=query_payload, l3=l3, rules_version=RULES_VERSION)
+    ctx = EvidenceGapContext(
+        query_payload=query_payload,
+        db=db,
+        l3=l3,
+        rules_version=RULES_VERSION,
+        intake_id=intake_id,
+        tenant_id=tenant_id,
+    )
     gaps = []
     for rule_fn in ALL_RULES:
         gaps.extend(rule_fn(ctx))

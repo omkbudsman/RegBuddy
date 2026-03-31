@@ -12,6 +12,7 @@ from sqlalchemy.orm import Session
 
 from app.models.guidance_document import GuidanceDocument
 from app.models.source_document import SourceDocument
+from app.services.chunking import build_chunks_for_sections, replace_entity_chunks
 from app.services.guidance_detail import GuidanceDetailExtract
 from app.services.guidance_relevance import compute_software_relevance_score, derive_topic_tags
 from app.storage.s3 import S3ObjectStorage
@@ -156,5 +157,19 @@ def ingest_one_guidance(
         },
     )
     db.execute(ins)
+
+    chunks = build_chunks_for_sections(
+        [
+            ("title", detail.title or ""),
+            ("full_text", full_text),
+        ]
+    )
+    replace_entity_chunks(
+        db,
+        entity_type="guidance",
+        entity_id=gid,
+        source_document_id=sd.id,
+        chunks=chunks,
+    )
     logger.info("ingested guidance %s (score=%s)", gid, relevance)
     return gid

@@ -8,6 +8,10 @@ Backend and tooling for **SaMD-focused FDA 510(k) regulatory intelligence**: ing
 
 **[docs/PRODUCT_ROADMAP.md](docs/PRODUCT_ROADMAP.md)**
 
+Investor-facing readiness snapshot:
+
+**[docs/INVESTOR_RAG_DASHBOARD.md](docs/INVESTOR_RAG_DASHBOARD.md)**
+
 That document is the long-lived reference for what we are building and why.
 
 ## Core bet: one expensive moment (not “AI for FDA”)

@@ -45,6 +45,13 @@ def build_intake_export_zip(db: Session, *, tenant_id: str, intake_id: str) -> b
         intake_id=intake_id,
         match_top_k=5,
     )
+    total_citations = sum(len(g.citations) for g in gaps.gaps)
+    anchored_citations = 0
+    for g in gaps.gaps:
+        for c in g.citations:
+            if c.chunk_id:
+                anchored_citations += 1
+    anchor_coverage = round((anchored_citations / total_citations), 4) if total_citations else 0.0
 
     fp, ev = get_latest_features(
         db,
@@ -73,6 +80,10 @@ def build_intake_export_zip(db: Session, *, tenant_id: str, intake_id: str) -> b
         "extractor_version": settings.extractor_version,
         "rules_version": gaps.rules_version,
         "feature_schema_version": match.meta.feature_schema_version,
+        "gaps_count": len(gaps.gaps),
+        "total_citations": total_citations,
+        "anchored_citations": anchored_citations,
+        "anchor_coverage": anchor_coverage,
     }
 
     buf = io.BytesIO()

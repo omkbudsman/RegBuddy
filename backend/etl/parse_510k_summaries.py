@@ -14,6 +14,7 @@ from app.db.session import SessionLocal
 from app.models.k510_record import K510Record
 from app.models.k510_summary_section import K510SummarySection
 from app.models.source_document import SourceDocument
+from app.services.chunking import build_chunks_for_sections, replace_entity_chunks
 from app.storage.s3 import get_storage
 from etl.common import ensure_bucket, s3_key_from_uri
 from parsers.k510_summary_sections import parse_k510_summary_sections
@@ -84,6 +85,28 @@ def parse_one(db: Session, row: K510Record, storage: object, bucket: str) -> Non
         },
     )
     db.execute(ins)
+
+    chunks = build_chunks_for_sections(
+        [
+            ("intended_use_text", sections.intended_use_text or ""),
+            ("device_description_text", sections.device_description_text or ""),
+            ("predicate_comparison_text", sections.predicate_comparison_text or ""),
+            ("software_text", sections.software_text or ""),
+            ("performance_testing_text", sections.performance_testing_text or ""),
+            ("risk_text", sections.risk_text or ""),
+            ("cybersecurity_text", sections.cybersecurity_text or ""),
+            ("human_factors_text", sections.human_factors_text or ""),
+            ("substantial_equivalence_text", sections.substantial_equivalence_text or ""),
+            ("full_text", text),
+        ]
+    )
+    replace_entity_chunks(
+        db,
+        entity_type="k510_summary",
+        entity_id=row.k_number,
+        source_document_id=sd.id,
+        chunks=chunks,
+    )
     sd.parse_status = "ok"
     sd.fetched_at = datetime.now().astimezone()
     logger.info("parsed summary for %s", row.k_number)

@@ -23,6 +23,12 @@ pytest tests/test_eval_sample_cases.py -q
 
 For full **L3** end-to-end checks (pg_trgm), use integration tests with Postgres (`RUN_INTEGRATION_TESTS=1`).
 
+## Phase A trust thresholds (minimum)
+
+- **L3 determinism:** identical request + unchanged DB should yield identical structured explainability fields (`score_components`, `candidate_basis`, `matched_terms`, `penalty_reasons`).
+- **L4 anchor fidelity:** when chunked source exists, at least one citation per applicable gap should carry anchor metadata (`chunk_id`, offsets, `anchor_mode != rule_static`).
+- **Rule efficiency:** prefer merged/generalized rules; adding rules without measurable precision/coverage gain is treated as regression debt.
+
 ## Relationship to versions
 
 - Feature extraction: **`EXTRACTOR_VERSION`** / schema in API meta.

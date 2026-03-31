@@ -82,6 +82,9 @@ class ScoredProductCode(BaseModel):
     feature_overlap: FeatureOverlapDetail | None = None
     has_stored_features: bool = False
     confidence_tier: ConfidenceTier | None = None
+    matched_terms: list[str] = Field(default_factory=list)
+    penalty_reasons: list[str] = Field(default_factory=list)
+    candidate_basis: str | None = Field(default=None, description="Deterministic basis label for ranking path.")
     classification_candidate_assessment: str | None = Field(
         default=None,
         description="Human-readable L3 candidate rationale for product code (not a regulatory determination).",
@@ -100,6 +103,9 @@ class ScoredK510(BaseModel):
     feature_overlap: FeatureOverlapDetail | None = None
     has_stored_features: bool = False
     confidence_tier: ConfidenceTier | None = None
+    matched_terms: list[str] = Field(default_factory=list)
+    penalty_reasons: list[str] = Field(default_factory=list)
+    candidate_basis: str | None = Field(default=None, description="Deterministic basis label for ranking path.")
     predicate_candidate_assessment: str | None = Field(
         default=None,
         description="Human-readable L3 candidate rationale (not FDA legal predicate).",
@@ -117,6 +123,9 @@ class ScoredGuidance(BaseModel):
     feature_overlap: FeatureOverlapDetail | None = None
     has_stored_features: bool = False
     confidence_tier: ConfidenceTier | None = None
+    matched_terms: list[str] = Field(default_factory=list)
+    penalty_reasons: list[str] = Field(default_factory=list)
+    candidate_basis: str | None = Field(default=None, description="Deterministic basis label for ranking path.")
 
 
 class QueryFeaturesSummary(BaseModel):

@@ -16,6 +16,16 @@ class GapCitation(BaseModel):
     title: str | None = None
     snippet: str | None = None
     rule_id: str = ""
+    source_document_id: int | None = None
+    chunk_id: str | None = None
+    start_char: int | None = None
+    end_char: int | None = None
+    anchor_text: str | None = None
+    anchor_confidence: float | None = Field(default=None, ge=0.0, le=1.0)
+    anchor_mode: str | None = Field(
+        default=None,
+        description="exact_phrase | section_match | rule_static",
+    )
 
 
 class EvidenceGap(BaseModel):

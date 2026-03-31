@@ -64,6 +64,8 @@ class Settings(BaseSettings):
     #: HS256 secret for JWT signing (required when ``AUTH_MODE=jwt``).
     jwt_secret: str = Field(default="", alias="JWT_SECRET")
     jwt_algorithm: str = Field(default="HS256", alias="JWT_ALGORITHM")
+    deployment_env: Literal["dev", "pilot", "prod"] = Field(default="dev", alias="DEPLOYMENT_ENV")
+    cors_allow_origins: str = Field(default="*", alias="CORS_ALLOW_ORIGINS")
 
 
 @lru_cache

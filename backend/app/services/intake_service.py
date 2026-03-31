@@ -13,6 +13,8 @@ from app.core.config import Settings, get_settings
 from app.models.device_intake import DeviceIntake
 from app.models.intake_document import IntakeDocument
 from app.models.regulatory_feature import RegulatoryFeature
+from app.models.text_chunk import TextChunk
+from app.services.chunking import build_chunks_for_sections, replace_entity_chunks
 from app.schemas.regulatory_features import EntityType
 from app.schemas.intake import IntakeDetailResponse, IntakeDocumentInfo
 from app.storage.s3 import get_storage
@@ -134,6 +136,16 @@ def add_document_from_upload(
     )
     db.add(row)
     db.flush()
+
+    combined = intake.combined_text or ""
+    chunks = build_chunks_for_sections([("combined_text", combined)])
+    replace_entity_chunks(
+        db,
+        entity_type="device_intake",
+        entity_id=intake.id,
+        source_document_id=None,
+        chunks=chunks,
+    )
     return row
 
 
@@ -200,6 +212,12 @@ def purge_intake(db: Session, tenant_id: str, intake_id: str) -> bool:
         delete(RegulatoryFeature).where(
             RegulatoryFeature.entity_type == EntityType.device_submission.value,
             RegulatoryFeature.entity_id == intake.id,
+        )
+    )
+    db.execute(
+        delete(TextChunk).where(
+            TextChunk.entity_type == "device_intake",
+            TextChunk.entity_id == intake.id,
         )
     )
     db.delete(intake)
