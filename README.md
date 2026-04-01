@@ -12,6 +12,10 @@ Investor-facing readiness snapshot:
 
 **[docs/INVESTOR_RAG_DASHBOARD.md](docs/INVESTOR_RAG_DASHBOARD.md)**
 
+**Trust evaluation** (metrics, vetting protocol, corpus splits, Excel template) lives in **[docs/eval/README.md](docs/eval/README.md)**. CI runs `pytest` on the backend on each push/PR (see `.github/workflows/ci.yml`).
+
+**Trust gate (Phase A) — what is *not* complete yet, and why:** The repo has the **instrumentation** (L4 `meta.anchor_fidelity`, tests, vetting workbook + study rules, leave-one-out ablation script, CI) and **methodology** docs, but **investor-grade “Green”** on the [Trust dashboard](docs/INVESTOR_RAG_DASHBOARD.md) still depends on work that is **not** finished in code alone: (1) a **sized or locked eval corpus** (including messy/edge text) to measure anchor behavior and rules at scale; (2) **numeric thresholds** in [`docs/eval/trust_thresholds.json`](docs/eval/trust_thresholds.json), which require **baseline profiling** on that corpus (values cannot be invented credibly); (3) **human labels** for sufficiency / attribution (ESR, P@k, FAR) and **inter-rater agreement** (kappa)—this is **rater time**, not a missing endpoint; (4) a **policy** on per-rule marginal value (what counts as regression) applied to a **frozen** batch; (5) small **doc polish** (e.g. external-facing L3 explanation examples). See **[docs/INVESTOR_RAG_DASHBOARD.md](docs/INVESTOR_RAG_DASHBOARD.md)** for the live status table.
+
 That document is the long-lived reference for what we are building and why.
 
 ## Core bet: one expensive moment (not “AI for FDA”)
@@ -41,9 +45,11 @@ Work is intentionally **gated** so the company does not optimize for revenue bef
 
 | Gate | Priority | What “good” looks like |
 |------|----------|------------------------|
-| **1 — Trust** | First | Citation-backed outputs, versioned extractors/rules, honest limits, small **eval** set—partners can argue the product in a room. **Limits (what we do not claim):** [docs/LIMITS_AND_POSITIONING.md](docs/LIMITS_AND_POSITIONING.md). |
+| **1 — Trust** | First | Citation-backed outputs, versioned extractors/rules, honest limits, small **eval** set—partners can argue the product in a room. **Limits (what we do not claim):** [docs/LIMITS_AND_POSITIONING.md](docs/LIMITS_AND_POSITIONING.md). **Status:** methodology + tooling are in the repo; **thresholds, corpus scale, and human labels** are still required before claiming Trust is fully “Green” (see [INVESTOR_RAG_DASHBOARD](docs/INVESTOR_RAG_DASHBOARD.md)). |
 | **2 — Customer data** | Second | Auth (`AUTH_MODE` / JWT), tenancy, audit (`api_audit_events`), retention/deletion—see **[docs/S3_DATA_LIFECYCLE.md](docs/S3_DATA_LIFECYCLE.md)** and **[backend/README.md](backend/README.md)**. |
 | **3 — Money** | Third | Paid pilots and packaging **after** the above—**pilot UI** at `/pilot` (bundled static app), **ZIP export** on intakes, pricing tied to **measured** value. |
+
+**Data (B) and Money (C) — why they are not “done”:** **Data** remains **Amber** because production-grade tenancy, audit coverage, lifecycle checks, CORS policy, and cross-tenant tests need **operational runbooks and more integration tests**, not because auth is missing. **Money** stays **Amber** on KPIs and pricing narrative until **pilot-derived evidence** (case studies, measured outcomes) exists—the demo path and export are already **Green**. Details: [INVESTOR_RAG_DASHBOARD.md](docs/INVESTOR_RAG_DASHBOARD.md).
 
 **How this relates to “layers” (L1–L6):** Layer work is **not** the same as these gates. For example, **Layer 4** (evidence-gap rules) can ship in v1 and still need **Phase A trust** work (richer citations, more rules with tests, **reviewer-concern** proxies that stay citation-backed). **Trust** is **cross-cutting**; **L4** is one of the main places **defensibility** is proven or lost. See **[docs/PRODUCT_ROADMAP.md](docs/PRODUCT_ROADMAP.md)** for the updated layer map and sequencing notes.
 

@@ -288,12 +288,17 @@ def rule_predicate_comparison_signal(ctx: EvidenceGapContext) -> list[EvidenceGa
     ]
 
 
-ALL_RULES: list[Any] = [
-    rule_network_cyber_testing,
-    rule_ai_ml_documentation,
-    rule_standards_consideration,
-    rule_software_verification_when_software,
-    rule_human_factors_if_ui,
-    rule_clinical_when_claimed,
-    rule_predicate_comparison_signal,
+# Stable keys for selective execution (ablation / marginal value reports).
+RULE_REGISTRY: list[tuple[str, Any]] = [
+    ("rule_network_cyber_testing", rule_network_cyber_testing),
+    ("rule_ai_ml_documentation", rule_ai_ml_documentation),
+    ("rule_standards_consideration", rule_standards_consideration),
+    ("rule_software_verification_when_software", rule_software_verification_when_software),
+    ("rule_human_factors_if_ui", rule_human_factors_if_ui),
+    ("rule_clinical_when_claimed", rule_clinical_when_claimed),
+    ("rule_predicate_comparison_signal", rule_predicate_comparison_signal),
 ]
+
+ALL_RULES: list[Any] = [fn for _, fn in RULE_REGISTRY]
+
+RULE_KEYS: tuple[str, ...] = tuple(k for k, _ in RULE_REGISTRY)

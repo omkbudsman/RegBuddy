@@ -1,0 +1,12 @@
+{
+  "_comment": "Placeholder thresholds for internal anchor fidelity (automated). Tune after baseline profiling on the locked gate corpus; see docs/eval/README.md.",
+  "internal_anchor_fidelity": {
+    "min_anchor_coverage": null,
+    "min_non_static_anchor_ratio": null,
+    "min_gap_non_static_anchor_rate": null
+  },
+  "human_rubric": {
+    "esr_min_for_green_claim": null,
+    "min_doubly_labeled_pilot_n": 30
+  }
+}

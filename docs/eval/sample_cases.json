@@ -1,6 +1,9 @@
 [
   {
     "id": "case_network_no_cyber_mention",
+    "corpus_version": "eval-1",
+    "split": "dev",
+    "stratification": "network_cyber",
     "intended_use": "Remote monitoring of cardiac rhythm for adults.",
     "device_description": "Cloud-connected mobile application with embedded software that receives wireless data from a patch sensor.",
     "expect": {
@@ -10,6 +13,9 @@
   },
   {
     "id": "case_standards_iec62304",
+    "corpus_version": "eval-1",
+    "split": "dev",
+    "stratification": "standards",
     "intended_use": "Radiology workflow software.",
     "device_description": "We follow IEC 62304 for software lifecycle and ISO 14971 for risk management.",
     "expect": {
@@ -18,6 +24,9 @@
   },
   {
     "id": "case_ai_ml_phrasing",
+    "corpus_version": "eval-1",
+    "split": "dev",
+    "stratification": "ai_ml",
     "intended_use": "Triage support for imaging.",
     "device_description": "Machine learning algorithm classifies findings; locked model with updates per change protocol.",
     "expect": {

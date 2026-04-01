@@ -15,7 +15,7 @@ This document states **what RegBuddy claims and what it does not**, so partners 
 ## Layer 4 — evidence gaps
 
 - Gaps come from a **versioned, deterministic rule pack** over **extracted features** (and optional internal L3 context). They are **recommendations for human review**, not an exhaustive checklist of everything FDA might request.
-- **Citations (v1)** may include **guidance id + title** and **static** policy text. **Paragraph-level** anchors are a **planned** improvement when chunked text or section ids exist—see [L4_EVIDENCE_GAP.md](L4_EVIDENCE_GAP.md).
+- **Citations** may include **guidance id + title**, **static** policy text, and—when chunked text exists—**chunk-level anchors** (`chunk_id`, offsets, `anchor_mode` such as `exact_phrase`, `section_match`, or explicit `rule_static` fallback). Semantic “does this citation support the gap?” requires **human rubric** evaluation; see [docs/eval/README.md](eval/README.md) and [docs/eval/VETTING_STUDY_RULES.md](eval/VETTING_STUDY_RULES.md).
 
 ## Versioning and reproduction
 

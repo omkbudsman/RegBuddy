@@ -8,8 +8,9 @@ from app.core.config import get_settings
 from app.schemas.device_match import DeviceMatchRequest
 from app.schemas.evidence_gap import EvidenceGapsResponse
 from app.services.device_match import match_device
+from app.services.evidence_gap.anchor_metrics import compute_anchor_fidelity
 from app.services.evidence_gap.context import EvidenceGapContext
-from app.services.evidence_gap.rules import ALL_RULES, RULES_VERSION
+from app.services.evidence_gap.rules import RULE_REGISTRY, RULES_VERSION, RULE_KEYS
 from app.services.feature_extractors.pipeline import extract_from_text
 from app.services.intake_service import get_combined_text
 
@@ -22,6 +23,7 @@ def analyze_evidence_gaps(
     tenant_id: str | None,
     intake_id: str | None,
     match_top_k: int,
+    enabled_rule_keys: frozenset[str] | None = None,
 ) -> EvidenceGapsResponse:
     text_parts = [intended_use.strip(), device_description.strip()]
     if intake_id and tenant_id:
@@ -52,9 +54,18 @@ def analyze_evidence_gaps(
         intake_id=intake_id,
         tenant_id=tenant_id,
     )
+    if enabled_rule_keys is not None:
+        unknown = enabled_rule_keys - frozenset(RULE_KEYS)
+        if unknown:
+            raise ValueError(f"unknown_rule_keys:{sorted(unknown)}")
+        rules_to_run = [fn for k, fn in RULE_REGISTRY if k in enabled_rule_keys]
+    else:
+        rules_to_run = [fn for _, fn in RULE_REGISTRY]
+
     gaps = []
-    for rule_fn in ALL_RULES:
+    for rule_fn in rules_to_run:
         gaps.extend(rule_fn(ctx))
+    af = compute_anchor_fidelity(gaps)
     return EvidenceGapsResponse(
         gaps=gaps,
         rules_version=RULES_VERSION,
@@ -62,5 +73,7 @@ def analyze_evidence_gaps(
             "extractor_version": settings.extractor_version,
             "intake_id": intake_id,
             "l3_internal": True,
+            "anchor_fidelity": af.as_dict(),
+            "enabled_rule_keys": sorted(enabled_rule_keys) if enabled_rule_keys is not None else None,
         },
     )

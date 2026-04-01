@@ -45,7 +45,7 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 - `GET /guidance/{guidance_id}/features` — stored features for guidance
 - `POST /device/features` — extract features from user text (optional `persist`; optional `submission_entity_id` for `regulatory_features.entity_id`, e.g. intake UUID)
 - `POST /device-match/from-intake` — same as `/device-match` using **`combined_text`** from **`POST /intakes`** uploads (`tenant_id`, `intake_id`); optional `persist_query_features` stores features with `entity_id=intake_id`. With **`AUTH_MODE=jwt`**, omit `tenant_id` in JSON; tenant comes from the JWT `tenant_id` claim.
-- `POST /device/evidence-gaps` — **L4** deterministic gap suggestions (`rules_version`, citations); citations include anchor fields when chunk data exists (`chunk_id`, offsets, `anchor_mode`, `anchor_confidence`) with explicit static fallback. Runs internal L3 for context (see **[../docs/L4_EVIDENCE_GAP.md](../docs/L4_EVIDENCE_GAP.md)**). With intake + JWT, send `intake_id` only (tenant from token).
+- `POST /device/evidence-gaps` — **L4** deterministic gap suggestions (`rules_version`, citations); `meta.anchor_fidelity` reports internal anchor coverage ratios; citations include anchor fields when chunk data exists (`chunk_id`, offsets, `anchor_mode`, `anchor_confidence`) with explicit static fallback. Runs internal L3 for context (see **[../docs/L4_EVIDENCE_GAP.md](../docs/L4_EVIDENCE_GAP.md)**). With intake + JWT, send `intake_id` only (tenant from token). Internal `analyze_evidence_gaps(..., enabled_rule_keys=...)` supports leave-one-out rule ablation (see scripts below).
 - `POST /intakes` — create intake (form: `tenant_id` when **`AUTH_MODE=disabled`**; with JWT, no `tenant_id` in form). `POST /intakes/{id}/documents` — upload PDF/DOCX (**requires `S3_*`**). `GET /intakes/{id}` — status (`?tenant_id=` when auth disabled). `GET /intakes/{id}/export` — **ZIP** bundle (L3 + L4 + versions + optional stored features). `DELETE /intakes/{id}` — **purge** intake rows, `regulatory_features` for that submission, and **S3 objects** under the intake prefix (does not touch FDA ETL keys). Mutating intake actions write audit rows to **`api_audit_events`** (after migration `005`).
 - **Pilot UI** — static app at **`/pilot`** (create intake → upload → match / gaps / export). **CORS** is wide-open for dev (`*`); tighten for production.
 - OpenAPI: `http://127.0.0.1:8000/docs`
@@ -154,11 +154,18 @@ Integration tests (`test_health.py`, `test_device_match.py`, `test_features_api.
 
 ## Eval sample cases (trust gate)
 
-A small curated JSON set and pytest harness live under **[../docs/eval/](../docs/eval/)**. Run (no Postgres required for these tests):
+Curated corpus, methodology, vetting study rules, and Excel template live under **[../docs/eval/](../docs/eval/)**. Run (no Postgres required for extractor + anchor unit tests):
 
 ```bash
-pytest tests/test_eval_sample_cases.py tests/test_predicate_assessment.py -q
+pytest tests/test_eval_sample_cases.py tests/test_predicate_assessment.py tests/test_anchor_metrics.py -q
 ```
+
+**Scripts** (from `backend/` after `pip install -e ".[dev]"`):
+
+| Script | Purpose |
+|--------|---------|
+| `python scripts/generate_vetting_template.py` | Writes `../docs/eval/vetting_batch_template.xlsx` (human vetting workbook). |
+| `python scripts/l4_marginal_ablation.py` | Leave-one-out L4 rule report (requires `DATABASE_URL` + migrated Postgres). |
 
 See **[../docs/LIMITS_AND_POSITIONING.md](../docs/LIMITS_AND_POSITIONING.md)** for public-facing positioning and layer semantics.
 

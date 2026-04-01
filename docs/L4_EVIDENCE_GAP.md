@@ -38,8 +38,13 @@ v1 prefers anchored citations when chunked text exists (guidance / intake / summ
 
 Bump **`RULES_VERSION`** in `app/services/evidence_gap/rules.py` when rule logic or outputs change materially. Pair with tests per rule.
 
+## Anchor fidelity (automated)
+
+`POST /device/evidence-gaps` includes `meta.anchor_fidelity`: citation counts and ratios for **internal** grounding checks (`anchor_coverage`, `non_static_anchor_ratio`, `gap_non_static_anchor_rate`). Human rubric metrics (ESR, P@k, FAR) are documented under [`docs/eval/README.md`](eval/README.md).
+
 ## Related code
 
 - Engine: `app/services/evidence_gap/engine.py`
 - Rules: `app/services/evidence_gap/rules.py`
+- Anchor metrics: `app/services/evidence_gap/anchor_metrics.py`
 - API: `POST /device/evidence-gaps`
