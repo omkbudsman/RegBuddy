@@ -1,0 +1,30 @@
+Clear steps (follow in order)
+A — Environment
+
+Postgres up, migrations applied (alembic upgrade head).
+Backend env set (DATABASE_URL, etc.), API can start (uvicorn).
+B — Fill the product DB (so citations exist)
+
+Run the ETL sequence your project expects (metadata → classifications → summaries → parse → guidance → extract_features as needed). You don’t need the whole FDA universe at first—enough guidance and 510(k) text for rules to attach something realistic.
+Confirm you can hit GET /health and that key reads work (optional smoke).
+C — Build eval inputs
+
+Use an LLM to draft many short intended_use + device_description pairs (stratify: network, AI/ML, standards, negatives, messy text).
+You edit every draft: fix nonsense, align with strata, remove duplicates, ensure no secrets/PII if you’ll share files.
+Append each approved case to docs/eval/sample_cases.json with id, corpus_version, stratification, split, expect flags (for L2 pytest).
+D — Run the product on those cases
+
+For each case, call POST /device/evidence-gaps with the same intended_use / device_description (e.g. via /docs, script, or curl). Optionally call POST /device-match if you care about L3 for the same run.
+Copy gaps + citations + rules_version, extractor_version, meta.anchor_fidelity into your vetting batch (spreadsheet), one row per gap–citation. Assign review_id, reuse case_id, set one batch_id for this export.
+E — Human study (two raters)
+
+Rater A fills Rater_A; Rater B fills Rater_B without seeing A.
+Reconcile disagreements; Primary adjudicates if needed.
+Save a locked label file (e.g. labels_v1.json) + note batch_id and versions.
+F — Later (not day one)
+
+After you have enough rows, profile metrics and fill docs/eval/trust_thresholds.json with real numbers—not placeholders.
+G — Continuous check
+
+After any extractor or rule pack change, re-run step 8–9 on the locked set or bump corpus version and re-label what changed.
+One line: DB fed by ETL → you curate LLM-drafted cases in JSON → you call evidence-gaps per case → you paste outputs into the sheet → two people score outputs → lock + version.
