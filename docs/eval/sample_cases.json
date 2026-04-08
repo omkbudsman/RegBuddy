@@ -32,5 +32,238 @@
     "expect": {
       "expect_ai_ml": true
     }
+  },
+  {
+    "id": "case_remote_ecg_patch_01",
+    "corpus_version": "eval-1",
+    "split": "dev",
+    "stratification": "network_cloud",
+    "intended_use": "The device is intended for ambulatory collection and review of single-lead electrocardiogram data in adult patients with suspected intermittent arrhythmia. Recorded data are transmitted for clinician review and trend assessment.",
+    "device_description": "The system includes a wearable adhesive ECG patch, a companion mobile application, and a cloud-based review portal. Physiologic data are uploaded from the phone to a remote backend through encrypted network connections and made available to authorized users through web APIs. The software supports event tagging, synchronization, and clinician report generation.",
+    "expect": {
+      "expect_network_signals": true,
+      "expect_software_mentioned": true
+    }
+  },
+  {
+    "id": "case_insulin_dose_advisor_ml_01",
+    "corpus_version": "eval-1",
+    "split": "dev",
+    "stratification": "ai_ml",
+    "intended_use": "The software is intended to provide decision support for insulin dose adjustment using recent glucose values, meal information, and user-entered factors. It is intended for review by the patient and prescribing clinician and does not automatically deliver therapy.",
+    "device_description": "The product is a standalone software medical device that applies a machine learning model to estimate short-term glucose response and recommend dose adjustment ranges. Model inference is performed within the application using current and historical inputs. The software includes configurable alerts, audit logging, and summary views for clinical follow-up.",
+    "expect": {
+      "expect_software_mentioned": true,
+      "expect_ai_ml": true
+    }
+  },
+  {
+    "id": "case_infusion_pump_firmware_software_01",
+    "corpus_version": "eval-1",
+    "split": "dev",
+    "stratification": "software",
+    "intended_use": "The device is intended to deliver programmed volumes of intravenous fluid through a controlled pumping mechanism in hospital and outpatient settings. The user sets infusion parameters prior to therapy initiation.",
+    "device_description": "The device consists of an electromechanical infusion pump with embedded firmware, a touchscreen user interface, and local alarm logic. Software functions include rate control, occlusion detection, event logging, and user authentication. No remote access or cloud service is required for normal operation.",
+    "expect": {
+      "expect_software_mentioned": true
+    }
+  },
+  {
+    "id": "case_ivd_qc_analyzer_standards_01",
+    "corpus_version": "eval-1",
+    "split": "dev",
+    "stratification": "standards",
+    "intended_use": "The analyzer is intended for in vitro diagnostic use to process cartridge-based control materials and patient specimens for quantitative measurement of selected chemistry analytes in clinical laboratories. Results are used as an aid to laboratory assessment and reporting.",
+    "device_description": "The bench-top analyzer uses internal software to control assay sequencing, calibration handling, and result calculation. Development documentation references IEC 62304 for software lifecycle activities and ISO 14971 for risk management. Human factors activities were conducted with reference to IEC 62366.",
+    "expect": {
+      "expect_software_mentioned": true,
+      "expect_standards_extracted": true
+    }
+  },
+  {
+    "id": "case_negative_manual_bp_cuff_01",
+    "corpus_version": "eval-1",
+    "split": "dev",
+    "stratification": "negative_absence",
+    "intended_use": "The device is intended for noninvasive measurement of arterial blood pressure using an inflatable cuff and aneroid gauge in adult patients. It is intended for use by trained healthcare personnel.",
+    "device_description": "The product is a reusable manual sphygmomanometer with cuff, bulb, valve, and mechanical pressure gauge. It contains no embedded electronics, no software-driven functions, and no data transmission features.",
+    "expect": {}
+  },
+  {
+    "id": "case_messy_wound_app_01",
+    "corpus_version": "eval-1",
+    "split": "dev",
+    "stratification": "messy_text",
+    "intended_use": "Software is intended to support wound photo capture, serial measurement, and review of healing progress in clinic or home-care workflows. It is used to organize observations and assist documentation, not to replace clinician judgment.",
+    "device_description": "phone app + backend portal for wound imgs, size est., visit-to-visit compare. images sync when connection is availble and can be reviewed remotly by care teams. software module does rule-based measurements and stores notes; wireless upload over Wi-Fi/cellular is supported but not required at exact moment of capture.",
+    "expect": {
+      "expect_network_signals": true,
+      "expect_software_mentioned": true
+    }
+  },
+  {
+    "id": "case_cloud_pulse_ox_home_01",
+    "corpus_version": "eval-1",
+    "split": "dev",
+    "stratification": "network_cloud",
+    "intended_use": "The device is intended to collect pulse rate and oxygen saturation measurements from adults in the home environment and make those measurements available to healthcare personnel for review. It may be used for longitudinal monitoring between routine visits.",
+    "device_description": "The system includes a fingertip sensor, a smartphone software application, and a hosted clinician dashboard. Measurements are transferred from the sensor to the phone via Bluetooth and then synchronized to a cloud service over internet connections. The dashboard provides trend graphs, alert queues, and integration endpoints for downstream systems.",
+    "expect": {
+      "expect_network_signals": true,
+      "expect_software_mentioned": true
+    }
+  },
+  {
+    "id": "case_radiology_triage_ml_01",
+    "corpus_version": "eval-1",
+    "split": "dev",
+    "stratification": "ai_ml",
+    "intended_use": "The software is intended to analyze chest imaging studies and prioritize worklist presentation of cases with findings suggestive of urgent abnormality. It is intended as a workflow aid and not as the sole basis for diagnosis.",
+    "device_description": "The product is server-based medical image analysis software that uses a trained deep learning algorithm to generate a case-level priority score from image inputs. Inference results are presented in the review workstation and can be forwarded through existing networked imaging infrastructure. The application maintains logs and configurable thresholds for deployment.",
+    "expect": {
+      "expect_network_signals": true,
+      "expect_software_mentioned": true,
+      "expect_ai_ml": true
+    }
+  },
+  {
+    "id": "case_ecg_viewer_standards_01",
+    "corpus_version": "eval-1",
+    "split": "dev",
+    "stratification": "standards",
+    "intended_use": "The software is intended to display, annotate, and archive previously acquired electrocardiogram waveforms for clinician review in professional healthcare environments. It is not intended to control acquisition hardware.",
+    "device_description": "This standalone review application runs on a general-purpose workstation and provides waveform visualization, interval measurement tools, and export functions. Software planning and maintenance activities were performed under IEC 62304, risk controls were documented per ISO 14971, and usability considerations were documented with IEC 62366-1.",
+    "expect": {
+      "expect_software_mentioned": true,
+      "expect_standards_extracted": true
+    }
+  },
+  {
+    "id": "case_embedded_ventilator_control_01",
+    "corpus_version": "eval-1",
+    "split": "dev",
+    "stratification": "software",
+    "intended_use": "The device is intended to provide ventilatory support to patients requiring controlled or assisted breathing in acute care settings. Therapy parameters are selected by trained operators.",
+    "device_description": "The ventilator contains embedded control software that manages breath delivery timing, alarm handling, display rendering, and self-test routines. The software also stores device logs and configuration settings in local memory. The system is not dependent on a cloud connection for therapy delivery.",
+    "expect": {
+      "expect_software_mentioned": true
+    }
+  },
+  {
+    "id": "case_negative_orthopedic_drill_01",
+    "corpus_version": "eval-1",
+    "split": "dev",
+    "stratification": "negative_absence",
+    "intended_use": "The device is intended for drilling and reaming of bone during orthopedic procedures performed by trained surgeons. It is used with compatible sterile accessories in the operating room.",
+    "device_description": "The device is a powered surgical handpiece with mechanical trigger actuation and detachable chuck. Labeling focuses on sterilization, torque, and accessory compatibility. The description does not reference software, artificial intelligence, wireless connectivity, or cited development standards.",
+    "expect": {}
+  },
+  {
+    "id": "case_remote_spirometry_api_01",
+    "corpus_version": "eval-1",
+    "split": "dev",
+    "stratification": "network_cloud",
+    "intended_use": "The system is intended to measure spirometry parameters and support remote review of pulmonary function data collected outside the clinic. It is intended for use under the direction of healthcare professionals.",
+    "device_description": "The system includes a handheld spirometer, mobile software, and a web-based management console. Test results are synced to a cloud repository and can be retrieved through documented application programming interfaces for reporting workflows. Wireless pairing and internet-based data transfer are part of normal operation.",
+    "expect": {
+      "expect_network_signals": true,
+      "expect_software_mentioned": true
+    }
+  },
+  {
+    "id": "case_pathology_qc_classifier_01",
+    "corpus_version": "eval-1",
+    "split": "dev",
+    "stratification": "ai_ml",
+    "intended_use": "The software is intended to assess digital pathology images for quality concerns that may interfere with downstream review, such as blur or incomplete tissue capture. It is intended as a pre-analytic workflow aid.",
+    "device_description": "The application uses a supervised machine learning model to score image quality and route slides for repeat scanning when thresholds are exceeded. It runs as software on a laboratory server and may exchange status information with other systems over the local network. The model does not establish a diagnosis.",
+    "expect": {
+      "expect_network_signals": true,
+      "expect_software_mentioned": true,
+      "expect_ai_ml": true
+    }
+  },
+  {
+    "id": "case_standards_mobile_cardiac_app_01",
+    "corpus_version": "eval-1",
+    "split": "dev",
+    "stratification": "standards",
+    "intended_use": "The mobile software is intended to receive physiologic data from a compatible cardiac sensor and display rhythm information for review by clinicians and prescribed users. It supports documentation and communication of recorded events.",
+    "device_description": "The device software runs on a mobile platform and includes acquisition management, data visualization, and event history functions. The development file cites IEC 62304 for software lifecycle processes, ISO 14971 for hazard analysis and control, and IEC 62366 for user interface evaluation. Data may be stored locally and later synchronized wirelessly to a cloud service.",
+    "expect": {
+      "expect_network_signals": true,
+      "expect_software_mentioned": true,
+      "expect_standards_extracted": true
+    }
+  },
+  {
+    "id": "case_messy_drug_library_pump_01",
+    "corpus_version": "eval-1",
+    "split": "dev",
+    "stratification": "messy_text",
+    "intended_use": "The infusion system is intended to deliver configured medications and fluids using programmable dose limits in hospital care areas. It helps users select and apply approved library parameters during setup.",
+    "device_description": "programmable pump w/ onboard software, dose calc, alerting, lockouts, event logs. drug library can be updated from central station over hospital network, though pump keeps running localy if link drops. docs mention IEC 62304 + ISO 14971 but prose in source is mixed-format and full of abbrev.",
+    "expect": {
+      "expect_network_signals": true,
+      "expect_software_mentioned": true,
+      "expect_standards_extracted": true
+    }
+  },
+  {
+    "id": "case_standalone_sleep_scoring_software_01",
+    "corpus_version": "eval-1",
+    "split": "dev",
+    "stratification": "software",
+    "intended_use": "The software is intended to organize polysomnography signal files, display waveforms, and support review of sleep study sessions by qualified personnel. It assists workflow but does not control the recording hardware.",
+    "device_description": "The application is a desktop software package that imports signal data, allows annotation of events, and exports review summaries. Functions include user accounts, local database storage, configurable views, and software update handling. The description does not rely on machine learning terminology.",
+    "expect": {
+      "expect_software_mentioned": true
+    }
+  },
+  {
+    "id": "case_negative_surgical_retractor_01",
+    "corpus_version": "eval-1",
+    "split": "dev",
+    "stratification": "negative_absence",
+    "intended_use": "The device is intended to retract soft tissue during open surgical procedures to improve access and visualization for the operator. It is reusable following validated reprocessing instructions.",
+    "device_description": "The product is a stainless steel manual retractor available in multiple blade geometries. It has no programmable components, no sensors, and no electronic or networked features. The labeling focuses on dimensions, material, cleaning, and intended procedural use.",
+    "expect": {}
+  },
+  {
+    "id": "case_cloud_derm_followup_ml_01",
+    "corpus_version": "eval-1",
+    "split": "dev",
+    "stratification": "ai_ml",
+    "intended_use": "The software is intended to assist longitudinal follow-up of photographed skin lesions by highlighting visual change over time for clinician assessment. It is not intended to provide a definitive diagnosis of malignancy.",
+    "device_description": "The system combines a mobile capture interface, cloud storage, and analytic software that applies image analysis and machine learning techniques to compare current and prior lesion images. Results are presented in a clinician portal together with measurement overlays and change indicators. Data synchronization and remote access are core workflow elements.",
+    "expect": {
+      "expect_network_signals": true,
+      "expect_software_mentioned": true,
+      "expect_ai_ml": true
+    }
+  },
+  {
+    "id": "case_standards_cgm_receiver_01",
+    "corpus_version": "eval-1",
+    "split": "dev",
+    "stratification": "standards",
+    "intended_use": "The receiver is intended to display glucose measurements transmitted from a compatible continuous glucose monitoring sensor and to provide trend information and alerts to the user. It supports ongoing diabetes management under applicable labeling.",
+    "device_description": "The receiver includes embedded software for data decoding, visualization, alarm prioritization, and historical review. Design controls reference IEC 62304 for software lifecycle documentation and ISO 14971 for risk management. Usability validation activities are documented with IEC 62366-1 references.",
+    "expect": {
+      "expect_software_mentioned": true,
+      "expect_standards_extracted": true
+    }
+  },
+  {
+    "id": "case_messy_remote_temp_patch_01",
+    "corpus_version": "eval-1",
+    "split": "dev",
+    "stratification": "messy_text",
+    "intended_use": "The patch system is intended for intermittent or continuous collection of body temperature data and review of trends by care teams in lower-acuity settings. It is used to support observation and escalation decisions.",
+    "device_description": "small wearable patch sends temp data by bt to phone, then uploads to cloud dash when internet exists. sw has alerts, trend charts, and admin settings. source text may say 'wireles', 'synching', or 'remote portal' in the same paragraph, but meaning is still that networked software functions are present.",
+    "expect": {
+      "expect_network_signals": true,
+      "expect_software_mentioned": true
+    }
   }
 ]
