@@ -1,0 +1,1284 @@
+{
+  "rules_version": "1.1.0",
+  "case_count": 23,
+  "cases": [
+    {
+      "case_id": "case_network_no_cyber_mention",
+      "baseline_gap_ids": [
+        "L4-HF-001",
+        "L4-NET-CYBER-001",
+        "L4-PRED-001",
+        "L4-STD-001",
+        "L4-SWVER-001"
+      ],
+      "ablations": [
+        {
+          "omitted_rule_key": "rule_network_cyber_testing",
+          "lost_gap_ids": [
+            "L4-NET-CYBER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_ai_ml_documentation",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_standards_consideration",
+          "lost_gap_ids": [
+            "L4-STD-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_software_verification_when_software",
+          "lost_gap_ids": [
+            "L4-SWVER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_human_factors_if_ui",
+          "lost_gap_ids": [
+            "L4-HF-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_clinical_when_claimed",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_predicate_comparison_signal",
+          "lost_gap_ids": [
+            "L4-PRED-001"
+          ],
+          "gained_gap_ids": []
+        }
+      ]
+    },
+    {
+      "case_id": "case_standards_iec62304",
+      "baseline_gap_ids": [
+        "L4-HF-001",
+        "L4-PRED-001",
+        "L4-SWVER-001"
+      ],
+      "ablations": [
+        {
+          "omitted_rule_key": "rule_network_cyber_testing",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_ai_ml_documentation",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_standards_consideration",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_software_verification_when_software",
+          "lost_gap_ids": [
+            "L4-SWVER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_human_factors_if_ui",
+          "lost_gap_ids": [
+            "L4-HF-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_clinical_when_claimed",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_predicate_comparison_signal",
+          "lost_gap_ids": [
+            "L4-PRED-001"
+          ],
+          "gained_gap_ids": []
+        }
+      ]
+    },
+    {
+      "case_id": "case_ai_ml_phrasing",
+      "baseline_gap_ids": [
+        "L4-AIML-001",
+        "L4-HF-001",
+        "L4-PRED-001",
+        "L4-STD-001",
+        "L4-SWVER-001"
+      ],
+      "ablations": [
+        {
+          "omitted_rule_key": "rule_network_cyber_testing",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_ai_ml_documentation",
+          "lost_gap_ids": [
+            "L4-AIML-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_standards_consideration",
+          "lost_gap_ids": [
+            "L4-STD-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_software_verification_when_software",
+          "lost_gap_ids": [
+            "L4-SWVER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_human_factors_if_ui",
+          "lost_gap_ids": [
+            "L4-HF-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_clinical_when_claimed",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_predicate_comparison_signal",
+          "lost_gap_ids": [
+            "L4-PRED-001"
+          ],
+          "gained_gap_ids": []
+        }
+      ]
+    },
+    {
+      "case_id": "case_remote_ecg_patch_01",
+      "baseline_gap_ids": [
+        "L4-HF-001",
+        "L4-NET-CYBER-001",
+        "L4-PRED-001",
+        "L4-STD-001",
+        "L4-SWVER-001"
+      ],
+      "ablations": [
+        {
+          "omitted_rule_key": "rule_network_cyber_testing",
+          "lost_gap_ids": [
+            "L4-NET-CYBER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_ai_ml_documentation",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_standards_consideration",
+          "lost_gap_ids": [
+            "L4-STD-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_software_verification_when_software",
+          "lost_gap_ids": [
+            "L4-SWVER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_human_factors_if_ui",
+          "lost_gap_ids": [
+            "L4-HF-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_clinical_when_claimed",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_predicate_comparison_signal",
+          "lost_gap_ids": [
+            "L4-PRED-001"
+          ],
+          "gained_gap_ids": []
+        }
+      ]
+    },
+    {
+      "case_id": "case_insulin_dose_advisor_ml_01",
+      "baseline_gap_ids": [
+        "L4-AIML-001",
+        "L4-CLIN-001",
+        "L4-HF-001",
+        "L4-PRED-001",
+        "L4-STD-001",
+        "L4-SWVER-001"
+      ],
+      "ablations": [
+        {
+          "omitted_rule_key": "rule_network_cyber_testing",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_ai_ml_documentation",
+          "lost_gap_ids": [
+            "L4-AIML-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_standards_consideration",
+          "lost_gap_ids": [
+            "L4-STD-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_software_verification_when_software",
+          "lost_gap_ids": [
+            "L4-SWVER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_human_factors_if_ui",
+          "lost_gap_ids": [
+            "L4-HF-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_clinical_when_claimed",
+          "lost_gap_ids": [
+            "L4-CLIN-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_predicate_comparison_signal",
+          "lost_gap_ids": [
+            "L4-PRED-001"
+          ],
+          "gained_gap_ids": []
+        }
+      ]
+    },
+    {
+      "case_id": "case_infusion_pump_firmware_software_01",
+      "baseline_gap_ids": [
+        "L4-HF-001",
+        "L4-NET-CYBER-001",
+        "L4-PRED-001",
+        "L4-STD-001",
+        "L4-SWVER-001"
+      ],
+      "ablations": [
+        {
+          "omitted_rule_key": "rule_network_cyber_testing",
+          "lost_gap_ids": [
+            "L4-NET-CYBER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_ai_ml_documentation",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_standards_consideration",
+          "lost_gap_ids": [
+            "L4-STD-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_software_verification_when_software",
+          "lost_gap_ids": [
+            "L4-SWVER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_human_factors_if_ui",
+          "lost_gap_ids": [
+            "L4-HF-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_clinical_when_claimed",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_predicate_comparison_signal",
+          "lost_gap_ids": [
+            "L4-PRED-001"
+          ],
+          "gained_gap_ids": []
+        }
+      ]
+    },
+    {
+      "case_id": "case_ivd_qc_analyzer_standards_01",
+      "baseline_gap_ids": [
+        "L4-CLIN-001",
+        "L4-PRED-001",
+        "L4-SWVER-001"
+      ],
+      "ablations": [
+        {
+          "omitted_rule_key": "rule_network_cyber_testing",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_ai_ml_documentation",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_standards_consideration",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_software_verification_when_software",
+          "lost_gap_ids": [
+            "L4-SWVER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_human_factors_if_ui",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_clinical_when_claimed",
+          "lost_gap_ids": [
+            "L4-CLIN-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_predicate_comparison_signal",
+          "lost_gap_ids": [
+            "L4-PRED-001"
+          ],
+          "gained_gap_ids": []
+        }
+      ]
+    },
+    {
+      "case_id": "case_negative_manual_bp_cuff_01",
+      "baseline_gap_ids": [
+        "L4-HF-001",
+        "L4-PRED-001",
+        "L4-STD-001",
+        "L4-SWVER-001"
+      ],
+      "ablations": [
+        {
+          "omitted_rule_key": "rule_network_cyber_testing",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_ai_ml_documentation",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_standards_consideration",
+          "lost_gap_ids": [
+            "L4-STD-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_software_verification_when_software",
+          "lost_gap_ids": [
+            "L4-SWVER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_human_factors_if_ui",
+          "lost_gap_ids": [
+            "L4-HF-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_clinical_when_claimed",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_predicate_comparison_signal",
+          "lost_gap_ids": [
+            "L4-PRED-001"
+          ],
+          "gained_gap_ids": []
+        }
+      ]
+    },
+    {
+      "case_id": "case_messy_wound_app_01",
+      "baseline_gap_ids": [
+        "L4-HF-001",
+        "L4-NET-CYBER-001",
+        "L4-PRED-001",
+        "L4-STD-001",
+        "L4-SWVER-001"
+      ],
+      "ablations": [
+        {
+          "omitted_rule_key": "rule_network_cyber_testing",
+          "lost_gap_ids": [
+            "L4-NET-CYBER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_ai_ml_documentation",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_standards_consideration",
+          "lost_gap_ids": [
+            "L4-STD-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_software_verification_when_software",
+          "lost_gap_ids": [
+            "L4-SWVER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_human_factors_if_ui",
+          "lost_gap_ids": [
+            "L4-HF-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_clinical_when_claimed",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_predicate_comparison_signal",
+          "lost_gap_ids": [
+            "L4-PRED-001"
+          ],
+          "gained_gap_ids": []
+        }
+      ]
+    },
+    {
+      "case_id": "case_cloud_pulse_ox_home_01",
+      "baseline_gap_ids": [
+        "L4-HF-001",
+        "L4-NET-CYBER-001",
+        "L4-PRED-001",
+        "L4-STD-001",
+        "L4-SWVER-001"
+      ],
+      "ablations": [
+        {
+          "omitted_rule_key": "rule_network_cyber_testing",
+          "lost_gap_ids": [
+            "L4-NET-CYBER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_ai_ml_documentation",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_standards_consideration",
+          "lost_gap_ids": [
+            "L4-STD-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_software_verification_when_software",
+          "lost_gap_ids": [
+            "L4-SWVER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_human_factors_if_ui",
+          "lost_gap_ids": [
+            "L4-HF-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_clinical_when_claimed",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_predicate_comparison_signal",
+          "lost_gap_ids": [
+            "L4-PRED-001"
+          ],
+          "gained_gap_ids": []
+        }
+      ]
+    },
+    {
+      "case_id": "case_radiology_triage_ml_01",
+      "baseline_gap_ids": [
+        "L4-AIML-001",
+        "L4-HF-001",
+        "L4-NET-CYBER-001",
+        "L4-PRED-001",
+        "L4-STD-001",
+        "L4-SWVER-001"
+      ],
+      "ablations": [
+        {
+          "omitted_rule_key": "rule_network_cyber_testing",
+          "lost_gap_ids": [
+            "L4-NET-CYBER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_ai_ml_documentation",
+          "lost_gap_ids": [
+            "L4-AIML-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_standards_consideration",
+          "lost_gap_ids": [
+            "L4-STD-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_software_verification_when_software",
+          "lost_gap_ids": [
+            "L4-SWVER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_human_factors_if_ui",
+          "lost_gap_ids": [
+            "L4-HF-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_clinical_when_claimed",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_predicate_comparison_signal",
+          "lost_gap_ids": [
+            "L4-PRED-001"
+          ],
+          "gained_gap_ids": []
+        }
+      ]
+    },
+    {
+      "case_id": "case_ecg_viewer_standards_01",
+      "baseline_gap_ids": [
+        "L4-PRED-001",
+        "L4-SWVER-001"
+      ],
+      "ablations": [
+        {
+          "omitted_rule_key": "rule_network_cyber_testing",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_ai_ml_documentation",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_standards_consideration",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_software_verification_when_software",
+          "lost_gap_ids": [
+            "L4-SWVER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_human_factors_if_ui",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_clinical_when_claimed",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_predicate_comparison_signal",
+          "lost_gap_ids": [
+            "L4-PRED-001"
+          ],
+          "gained_gap_ids": []
+        }
+      ]
+    },
+    {
+      "case_id": "case_embedded_ventilator_control_01",
+      "baseline_gap_ids": [
+        "L4-HF-001",
+        "L4-NET-CYBER-001",
+        "L4-PRED-001",
+        "L4-STD-001",
+        "L4-SWVER-001"
+      ],
+      "ablations": [
+        {
+          "omitted_rule_key": "rule_network_cyber_testing",
+          "lost_gap_ids": [
+            "L4-NET-CYBER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_ai_ml_documentation",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_standards_consideration",
+          "lost_gap_ids": [
+            "L4-STD-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_software_verification_when_software",
+          "lost_gap_ids": [
+            "L4-SWVER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_human_factors_if_ui",
+          "lost_gap_ids": [
+            "L4-HF-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_clinical_when_claimed",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_predicate_comparison_signal",
+          "lost_gap_ids": [
+            "L4-PRED-001"
+          ],
+          "gained_gap_ids": []
+        }
+      ]
+    },
+    {
+      "case_id": "case_negative_orthopedic_drill_01",
+      "baseline_gap_ids": [
+        "L4-AIML-001",
+        "L4-HF-001",
+        "L4-NET-CYBER-001",
+        "L4-PRED-001",
+        "L4-STD-001",
+        "L4-SWVER-001"
+      ],
+      "ablations": [
+        {
+          "omitted_rule_key": "rule_network_cyber_testing",
+          "lost_gap_ids": [
+            "L4-NET-CYBER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_ai_ml_documentation",
+          "lost_gap_ids": [
+            "L4-AIML-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_standards_consideration",
+          "lost_gap_ids": [
+            "L4-STD-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_software_verification_when_software",
+          "lost_gap_ids": [
+            "L4-SWVER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_human_factors_if_ui",
+          "lost_gap_ids": [
+            "L4-HF-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_clinical_when_claimed",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_predicate_comparison_signal",
+          "lost_gap_ids": [
+            "L4-PRED-001"
+          ],
+          "gained_gap_ids": []
+        }
+      ]
+    },
+    {
+      "case_id": "case_remote_spirometry_api_01",
+      "baseline_gap_ids": [
+        "L4-HF-001",
+        "L4-NET-CYBER-001",
+        "L4-PRED-001",
+        "L4-STD-001",
+        "L4-SWVER-001"
+      ],
+      "ablations": [
+        {
+          "omitted_rule_key": "rule_network_cyber_testing",
+          "lost_gap_ids": [
+            "L4-NET-CYBER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_ai_ml_documentation",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_standards_consideration",
+          "lost_gap_ids": [
+            "L4-STD-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_software_verification_when_software",
+          "lost_gap_ids": [
+            "L4-SWVER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_human_factors_if_ui",
+          "lost_gap_ids": [
+            "L4-HF-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_clinical_when_claimed",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_predicate_comparison_signal",
+          "lost_gap_ids": [
+            "L4-PRED-001"
+          ],
+          "gained_gap_ids": []
+        }
+      ]
+    },
+    {
+      "case_id": "case_pathology_qc_classifier_01",
+      "baseline_gap_ids": [
+        "L4-AIML-001",
+        "L4-HF-001",
+        "L4-NET-CYBER-001",
+        "L4-PRED-001",
+        "L4-STD-001",
+        "L4-SWVER-001"
+      ],
+      "ablations": [
+        {
+          "omitted_rule_key": "rule_network_cyber_testing",
+          "lost_gap_ids": [
+            "L4-NET-CYBER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_ai_ml_documentation",
+          "lost_gap_ids": [
+            "L4-AIML-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_standards_consideration",
+          "lost_gap_ids": [
+            "L4-STD-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_software_verification_when_software",
+          "lost_gap_ids": [
+            "L4-SWVER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_human_factors_if_ui",
+          "lost_gap_ids": [
+            "L4-HF-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_clinical_when_claimed",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_predicate_comparison_signal",
+          "lost_gap_ids": [
+            "L4-PRED-001"
+          ],
+          "gained_gap_ids": []
+        }
+      ]
+    },
+    {
+      "case_id": "case_standards_mobile_cardiac_app_01",
+      "baseline_gap_ids": [
+        "L4-NET-CYBER-001",
+        "L4-PRED-001",
+        "L4-SWVER-001"
+      ],
+      "ablations": [
+        {
+          "omitted_rule_key": "rule_network_cyber_testing",
+          "lost_gap_ids": [
+            "L4-NET-CYBER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_ai_ml_documentation",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_standards_consideration",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_software_verification_when_software",
+          "lost_gap_ids": [
+            "L4-SWVER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_human_factors_if_ui",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_clinical_when_claimed",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_predicate_comparison_signal",
+          "lost_gap_ids": [
+            "L4-PRED-001"
+          ],
+          "gained_gap_ids": []
+        }
+      ]
+    },
+    {
+      "case_id": "case_messy_drug_library_pump_01",
+      "baseline_gap_ids": [
+        "L4-HF-001",
+        "L4-NET-CYBER-001",
+        "L4-PRED-001",
+        "L4-SWVER-001"
+      ],
+      "ablations": [
+        {
+          "omitted_rule_key": "rule_network_cyber_testing",
+          "lost_gap_ids": [
+            "L4-NET-CYBER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_ai_ml_documentation",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_standards_consideration",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_software_verification_when_software",
+          "lost_gap_ids": [
+            "L4-SWVER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_human_factors_if_ui",
+          "lost_gap_ids": [
+            "L4-HF-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_clinical_when_claimed",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_predicate_comparison_signal",
+          "lost_gap_ids": [
+            "L4-PRED-001"
+          ],
+          "gained_gap_ids": []
+        }
+      ]
+    },
+    {
+      "case_id": "case_standalone_sleep_scoring_software_01",
+      "baseline_gap_ids": [
+        "L4-AIML-001",
+        "L4-HF-001",
+        "L4-PRED-001",
+        "L4-STD-001",
+        "L4-SWVER-001"
+      ],
+      "ablations": [
+        {
+          "omitted_rule_key": "rule_network_cyber_testing",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_ai_ml_documentation",
+          "lost_gap_ids": [
+            "L4-AIML-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_standards_consideration",
+          "lost_gap_ids": [
+            "L4-STD-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_software_verification_when_software",
+          "lost_gap_ids": [
+            "L4-SWVER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_human_factors_if_ui",
+          "lost_gap_ids": [
+            "L4-HF-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_clinical_when_claimed",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_predicate_comparison_signal",
+          "lost_gap_ids": [
+            "L4-PRED-001"
+          ],
+          "gained_gap_ids": []
+        }
+      ]
+    },
+    {
+      "case_id": "case_negative_surgical_retractor_01",
+      "baseline_gap_ids": [
+        "L4-NET-CYBER-001",
+        "L4-PRED-001",
+        "L4-STD-001"
+      ],
+      "ablations": [
+        {
+          "omitted_rule_key": "rule_network_cyber_testing",
+          "lost_gap_ids": [
+            "L4-NET-CYBER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_ai_ml_documentation",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_standards_consideration",
+          "lost_gap_ids": [
+            "L4-STD-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_software_verification_when_software",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_human_factors_if_ui",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_clinical_when_claimed",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_predicate_comparison_signal",
+          "lost_gap_ids": [
+            "L4-PRED-001"
+          ],
+          "gained_gap_ids": []
+        }
+      ]
+    },
+    {
+      "case_id": "case_cloud_derm_followup_ml_01",
+      "baseline_gap_ids": [
+        "L4-AIML-001",
+        "L4-HF-001",
+        "L4-NET-CYBER-001",
+        "L4-PRED-001",
+        "L4-STD-001",
+        "L4-SWVER-001"
+      ],
+      "ablations": [
+        {
+          "omitted_rule_key": "rule_network_cyber_testing",
+          "lost_gap_ids": [
+            "L4-NET-CYBER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_ai_ml_documentation",
+          "lost_gap_ids": [
+            "L4-AIML-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_standards_consideration",
+          "lost_gap_ids": [
+            "L4-STD-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_software_verification_when_software",
+          "lost_gap_ids": [
+            "L4-SWVER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_human_factors_if_ui",
+          "lost_gap_ids": [
+            "L4-HF-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_clinical_when_claimed",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_predicate_comparison_signal",
+          "lost_gap_ids": [
+            "L4-PRED-001"
+          ],
+          "gained_gap_ids": []
+        }
+      ]
+    },
+    {
+      "case_id": "case_standards_cgm_receiver_01",
+      "baseline_gap_ids": [
+        "L4-PRED-001",
+        "L4-SWVER-001"
+      ],
+      "ablations": [
+        {
+          "omitted_rule_key": "rule_network_cyber_testing",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_ai_ml_documentation",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_standards_consideration",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_software_verification_when_software",
+          "lost_gap_ids": [
+            "L4-SWVER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_human_factors_if_ui",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_clinical_when_claimed",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_predicate_comparison_signal",
+          "lost_gap_ids": [
+            "L4-PRED-001"
+          ],
+          "gained_gap_ids": []
+        }
+      ]
+    },
+    {
+      "case_id": "case_messy_remote_temp_patch_01",
+      "baseline_gap_ids": [
+        "L4-HF-001",
+        "L4-NET-CYBER-001",
+        "L4-PRED-001",
+        "L4-STD-001",
+        "L4-SWVER-001"
+      ],
+      "ablations": [
+        {
+          "omitted_rule_key": "rule_network_cyber_testing",
+          "lost_gap_ids": [
+            "L4-NET-CYBER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_ai_ml_documentation",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_standards_consideration",
+          "lost_gap_ids": [
+            "L4-STD-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_software_verification_when_software",
+          "lost_gap_ids": [
+            "L4-SWVER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_human_factors_if_ui",
+          "lost_gap_ids": [
+            "L4-HF-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_clinical_when_claimed",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_predicate_comparison_signal",
+          "lost_gap_ids": [
+            "L4-PRED-001"
+          ],
+          "gained_gap_ids": []
+        }
+      ]
+    }
+  ]
+}

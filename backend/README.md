@@ -166,6 +166,7 @@ pytest tests/test_eval_sample_cases.py tests/test_predicate_assessment.py tests/
 |--------|---------|
 | `python scripts/generate_vetting_template.py` | Writes `../docs/eval/vetting_batch_template.xlsx` (human vetting workbook). |
 | `python scripts/l4_marginal_ablation.py` | Leave-one-out L4 rule report (requires `DATABASE_URL` + migrated Postgres). |
+| `python scripts/export_l4_eval_artifacts.py` | Anchor baseline markdown, frozen evidence-gap JSON snapshots, `batch_meta_*.json`, and `vetting_batch_prep.csv` under `docs/eval/artifacts/` (requires `DATABASE_URL` + migrated Postgres). |
 
 See **[../docs/LIMITS_AND_POSITIONING.md](../docs/LIMITS_AND_POSITIONING.md)** for public-facing positioning and layer semantics.
 
