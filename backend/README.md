@@ -4,7 +4,7 @@ PostgreSQL + FastAPI + Alembic + S3-compatible storage. Layer 2 includes **openF
 
 ## Product roadmap
 
-**North star, layer-by-layer status, Neo4j vs Postgres, Airflow vs cron, AI approaches, and founder checklist questions** are documented in the repo (version-controlled):
+**North star, layer-by-layer status, trust gates, and the long-term path from a 510(k) wedge to a trust-first FDA regulatory agent** are documented in the repo (version-controlled):
 
 **[../docs/PRODUCT_ROADMAP.md](../docs/PRODUCT_ROADMAP.md)**
 
@@ -167,13 +167,14 @@ pytest tests/test_eval_sample_cases.py tests/test_predicate_assessment.py tests/
 | `python scripts/generate_vetting_template.py` | Writes `../docs/eval/vetting_batch_template.xlsx` (human vetting workbook). |
 | `python scripts/l4_marginal_ablation.py` | Leave-one-out L4 rule report (requires `DATABASE_URL` + migrated Postgres). |
 | `python scripts/export_l4_eval_artifacts.py` | Anchor baseline markdown, frozen evidence-gap JSON snapshots, `batch_meta_*.json`, and `vetting_batch_prep.csv` under `docs/eval/artifacts/` (requires `DATABASE_URL` + migrated Postgres). |
+| `./scripts/freeze_eval_batch.sh` | Runs export + `l4_marginal_ablation.py` with the same corpus; verifies `rules_version` match. See `../docs/eval/EVAL_BATCH_WORKFLOW.md`. |
 
 See **[../docs/LIMITS_AND_POSITIONING.md](../docs/LIMITS_AND_POSITIONING.md)** for public-facing positioning and layer semantics.
 
 ## What remains (product / ops)
 
 - Hardening FDA HTML selectors when site templates change (mitigate with tests + narrow seeds).
-- Richer pilot UI beyond `/pilot`; LLM reasoning layers; approval prediction (out of scope for Layer 2).
+- Richer pilot UI beyond `/pilot`; LLM reasoning layers; approval prediction (out of scope for current FDA regulatory agent scope).
 - MAUDE, recalls, De Novo, PMA, QMS (out of product scope).
 
 **L3 indexes:** `k510_records.device_name` and `guidance_documents.title` already have GIN `pg_trgm` indexes from the initial migration; `003_pc_trgm` adds GIN indexes on `product_classifications.device_name` and `generic_name` for faster product-code retrieval at scale.

@@ -2,6 +2,12 @@
 
 This document states **what RegBuddy claims and what it does not**, so partners and customers can evaluate the product honestly.
 
+## Long-term vision vs current claims
+
+- Long-term, RegBuddy aims to become a **trustworthy FDA regulatory agent** for med-device regulatory workflows.
+- Today, claims remain intentionally narrower: **pre-submission readiness and triage support** with transparent evidence and human review.
+- Expansion of scope is gated by demonstrated trust (evaluation thresholds, citation quality, reviewer agreement), not by marketing language.
+
 ## Not predictions
 
 - The product does **not** predict **FDA approval**, **clearance probability**, or **reviewer decisions**.

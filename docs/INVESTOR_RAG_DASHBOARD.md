@@ -2,6 +2,8 @@
 
 One-page operating dashboard for fundraising readiness across **Trust (A)**, **Data (B)**, and **Money (C)** gates.
 
+**Product end-state context:** RegBuddy’s long-term target is a **trustworthy FDA regulatory agent** for device teams. This dashboard tracks whether the trust/data/commercial prerequisites are strong enough to expand from today’s 510(k) readiness wedge toward that broader scope.
+
 Legend:
 
 - **Green**: done and verified (or automated checks in place with documented methodology)

@@ -22,8 +22,16 @@ Regenerate ablation, snapshots, CSV, and the anchor baseline markdown with:
 ```bash
 cd backend && source .venv/bin/activate
 export DATABASE_URL=postgresql://regbuddy:regbuddy@127.0.0.1:5432/regbuddy
-python scripts/l4_marginal_ablation.py --cases ../docs/eval/sample_cases.json --out ../docs/eval/artifacts/l4_ablation_latest.json
+./scripts/freeze_eval_batch.sh
+```
+
+(`freeze_eval_batch.sh` runs export + ablation with the same `--cases` file and checks matching `rules_version`.) Full checklist: [`EVAL_BATCH_WORKFLOW.md`](EVAL_BATCH_WORKFLOW.md).
+
+Manual one-offs:
+
+```bash
 python scripts/export_l4_eval_artifacts.py
+python scripts/l4_marginal_ablation.py --cases ../docs/eval/sample_cases.json --out ../docs/eval/artifacts/l4_ablation_latest.json
 ```
 
 ## Files

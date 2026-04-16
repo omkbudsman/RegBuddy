@@ -6,11 +6,11 @@ This document is the **version-controlled** product plan for RegBuddy (also summ
 
 ## North star
 
-**Vision:** A **digital twin of the FDA approvals process** (starting **510(k) SaMD**) that helps med device companies **reduce time and cost** spent in loops with **consultants and FDA**—by surfacing **missing evidence, weak predicates, and likely reviewer focus** *before* submission.
+**Vision:** A **trust-first FDA regulatory agent** for med-device teams, starting with **510(k) SaMD** pre-submission readiness and expanding scope as trust is earned. In near-term terms, this models key review dynamics: helping teams reduce time and cost in consultant/FDA loops by surfacing **missing evidence, weak predicates, and likely reviewer focus** *before* submission.
 
 **Explicit non-goals:** We do **not** position the product as “predict FDA approval.” Prefer **readiness, gaps, and likely questions.** **Drugs / pharma** are a **much later** expansion (only after a mature device business); they are **not** the near-term engineering path.
 
-**Architecture implication:** The “twin” is a **model of evidence + similarity to priors + structured signals**, not a literal guarantee of regulatory outcomes. Trust comes from **citations, provenance, and evaluation**—not from opaque scores.
+**Architecture implication:** The agent is a **model of evidence + similarity to priors + structured signals**, not a literal guarantee of regulatory outcomes. Trust comes from **citations, provenance, evaluation, and human review controls**—not from opaque scores.
 
 ---
 
@@ -43,7 +43,7 @@ All three directions agree on the **wedge**: **SaMD + 510(k)**, **evidence gaps 
 | **Intake + user artifacts** | Uploads, combined text, tenant-scoped intakes | **MVP implemented** (`POST /intakes`, PDF/DOCX → S3; **auth** still **planned**—see root README). **Wizard UI** + **export report** still **thin / planned** |
 | **Explainability + eval** | Citations, reproducibility, falsifiable claims | **Partial** — structured L3/L4 APIs; **curated eval set** and **public limits doc** still needed for full **trust** gate |
 
-**Bottom line:** The repo is past “filing cabinet” on **L1–L2** with a **functional L3 + L4 API** wedge and **intake**. The **updated vision** (see root README: **core bet**, **gates**, **product goals**) is to deepen **trust** (eval, citations, predicate narrative), then **customer data** (auth, audit, lifecycle), then **money** (UI, export, pilots)—not to chase “more layers” for their own sake.
+**Bottom line:** The repo is past “filing cabinet” on **L1–L2** with a **functional L3 + L4 API** wedge and **intake**. The **updated vision** (see root README: **core bet**, **gates**, **product goals**) is to turn this wedge into an FDA regulatory agent **in stages**: deepen **trust** (eval, citations, predicate narrative), then **customer data** (auth, audit, lifecycle), then **money** (UI, export, pilots)—not to chase “more layers” for their own sake.
 
 ### Sequencing gates (trust → data → money) vs layers
 
@@ -68,7 +68,7 @@ All three directions agree on the **wedge**: **SaMD + 510(k)**, **evidence gaps 
 
 Stable ingestion, quality metrics, structured explainability in APIs, extractor versioning.
 
-### Horizon B — Workflow copilot
+### Horizon B — Regulatory workflow agent
 
 Auth, orgs, saved submissions, comparison workflows, human review of extracted signals.
 
@@ -138,7 +138,7 @@ These are the three common patterns; you can mix them over time.
 
 **Cons:** More **engineering glue**. Still need **evals** and **UX** for review.
 
-**Best when:** You want a **credible MVP** that matches “**digital twin**” without promising magic.
+**Best when:** You want a **credible MVP** for an FDA regulatory agent without promising magic.
 
 **Recommendation for RegBuddy:** The codebase already aligns with **deterministic-first**. The natural order is **hybrid (3)** first, add **classical ML (1)** when AI-request labels exist, expand **LLM (2)** only with **guardrails**.
 

@@ -2,6 +2,8 @@
 
 Backend and tooling for **SaMD-focused FDA 510(k) regulatory intelligence**: ingest public FDA-related data, extract structured regulatory signals, and support retrieval / matching workflows.
 
+RegBuddy is being built as a **trust-first foundation** that can evolve into an **FDA regulatory agent** over time: starting with pre-submission 510(k) readiness (predicate + evidence gaps), then expanding into broader regulatory workflows only as citations, evaluation, and human-review controls are proven.
+
 ## Product roadmap (canonical)
 
 **Vision, sequencing, technology choices (Neo4j, Airflow, AI approaches), and funding timeline notes** live in:
@@ -30,7 +32,7 @@ That document is the long-lived reference for what we are building and why.
 - **Ship three jobs, citation-backed** — (1) **likely product codes / predicate candidates**, (2) **software- and risk-relevant evidence gaps**, (3) **likely reviewer concern areas** before submit—each tied to **sources** (510(k), guidance, structured signals), not opaque scores.
 - **Sell outcomes buyers pay for** — Fewer **avoidable** blind spots, **faster** readiness triage, **less** wasted first-pass consultant time—backed by evals pilots can feel, not slideware.
 - **Meet the indispensable bar** — Generic scores, vague guidance blurbs, or obvious tips **without** source-backed rationale keep us a **nice tool**, not a must-use. Target: *answer faster and more consistently than junior first-pass triage, with citations.*
-- **Explicit non-positioning** — Do **not** sell **approval likelihood** or a black-box “FDA twin” that promises outcomes we cannot prove. Readiness, gaps, and predicate **strength of argument** only.
+- **Explicit non-positioning** — Do **not** sell **approval likelihood** or a black-box regulatory system that promises outcomes we cannot prove. Readiness, gaps, and predicate **strength of argument** only.
 
 **Goals for the company (same story, execution)**
 
@@ -75,7 +77,7 @@ The capabilities in **Product goals** below are how we **grow** after the core b
 
 ## Product goals (what the wedge becomes)
 
-These are the **goals of the project** as the product matures—from the first credible wedge to a fuller regulatory copilot. They are **sequenced ambitions**, not a promise to ship everything at once; implementation order follows **[docs/PRODUCT_ROADMAP.md](docs/PRODUCT_ROADMAP.md)** and **[backend/README.md](backend/README.md)**.
+These are the **goals of the project** as the product matures—from the first credible wedge to a fuller FDA regulatory agent. The **end-state vision** is an FDA regulatory agent for device teams, but only by extending this trust-first core in stages. They are **sequenced ambitions**, not a promise to ship everything at once; implementation order follows **[docs/PRODUCT_ROADMAP.md](docs/PRODUCT_ROADMAP.md)** and **[backend/README.md](backend/README.md)**.
 
 - **Predicate matching** — Similar devices, product codes, and guidance grounded in public FDA data and structured signals.
 - **Evidence-gap analysis** — Deterministic, citation-backed gap suggestions (Layer 4), not opaque scores.
@@ -86,6 +88,7 @@ These are the **goals of the project** as the product matures—from the first c
 - **Submission drafting support** — Assisted drafting **with** citations and human review—not unsupervised generative filings.
 - **Internal collaboration / review workflow** — Comments, approvals, and audit-friendly handoffs inside the product surface.
 - **Eventually integrations** — e.g. eQMS, PLM, document stores, and consultant tooling—**after** the core wedge is proven.
+- **Long-term product end-state** — A trustworthy FDA regulatory agent for med-device workflows, grounded in citations, explicit limits, and human sign-off (not autonomous regulatory decision-making).
 
 ## Retrieval: pg_trgm now, semantic search later (recorded decision)
 
