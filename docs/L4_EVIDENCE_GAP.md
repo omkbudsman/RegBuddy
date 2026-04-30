@@ -4,6 +4,8 @@
 
 L4 is a **deterministic rule pack** (grounding / rule-maker): it turns **Layer 2** structured features and optional **Layer 3** retrieval context into **evidence-gap suggestions** with **stable `gap_id` values**, a **`rules_version`**, and **citations**. It does **not** predict FDA approval.
 
+In the broader **product vision** ([`PRODUCT_ROADMAP.md`](PRODUCT_ROADMAP.md) — **Version A / B**), L4 is the core engine behind **Evidence Planning / Gap analysis** for Version A demos and Version B workflows: outputs stay **schema-shaped and citation-backed** so readiness memos and (later) traceability graphs can reference rule ids and anchors—not loose prose.
+
 ## L4 + L3 coupling (decision)
 
 **The server always runs an internal L3 pass** (`match_device` with configurable `match_top_k`) when handling `POST /device/evidence-gaps`.

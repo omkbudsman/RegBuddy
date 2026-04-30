@@ -265,5 +265,41 @@
       "expect_network_signals": true,
       "expect_software_mentioned": true
     }
+  },
+  {
+    "id": "case_messy_typos_sleep_apnea_app_01",
+    "corpus_version": "eval-1",
+    "split": "dev",
+    "stratification": "messy_text",
+    "intended_use": "Mobile software intended to collect overnight breathing-related signals from consumer peripherals for adult users who want to share summaries with thier clinician.",
+    "device_description": "Ap connects via bluetooth to wrist sensor and sometimes WIFI backhaul to clinic dashbord. algorthm flags noisy segments; user can snooze alerts. cloud backup optional.",
+    "expect": {
+      "expect_network_signals": true,
+      "expect_software_mentioned": true
+    }
+  },
+  {
+    "id": "case_terse_sa_md_single_paragraph_01",
+    "corpus_version": "eval-1",
+    "split": "dev",
+    "stratification": "messy_text",
+    "intended_use": "",
+    "device_description": "Standalone SaMD mobile software app for documenting glucose readings with IEC 62304 cited SDLC and ISO 14971 risk file.",
+    "expect": {
+      "expect_software_mentioned": true,
+      "expect_standards_extracted": true
+    }
+  },
+  {
+    "id": "case_cyber_buzzwords_sbom_cve_01",
+    "corpus_version": "eval-1",
+    "split": "dev",
+    "stratification": "network_cyber",
+    "intended_use": "Hospital dashboard software intended to aggregate infusion pump alarm telemetry for nurse supervisors.",
+    "device_description": "Web portal pulls TLS 1.2 REST feeds over the internet from ward gateways; hosted on a cloud dashboard service; SBOM maintained in spreadsheet; CVE monitoring quarterly; pen test report referenced but threat model attachment missing.",
+    "expect": {
+      "expect_network_signals": true,
+      "expect_software_mentioned": true
+    }
   }
 ]

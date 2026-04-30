@@ -1,6 +1,6 @@
 # Evaluation and trust gate (RegBuddy)
 
-This folder holds the **curated eval corpus**, **human vetting** artifacts, and methodology for moving the **Trust gate** toward investor-grade, falsifiable claims.
+This folder holds the **curated eval corpus**, **human vetting** artifacts, and methodology for moving the **Trust gate** toward investor-grade, falsifiable claims—supporting **both** **[Version A (barebones demo) and Version B (platform MVP)](../PRODUCT_ROADMAP.md#two-product-versions)**: citation quality and rule behavior must remain defensible as demos and workflows expand.
 
 ## Internal pilot (Hour-1 scope)
 
@@ -24,6 +24,8 @@ cd backend && source .venv/bin/activate
 export DATABASE_URL=postgresql://regbuddy:regbuddy@127.0.0.1:5432/regbuddy
 ./scripts/freeze_eval_batch.sh
 ```
+
+**Five-minute pilot demo:** [`DEMO_RUNBOOK.md`](DEMO_RUNBOOK.md).
 
 (`freeze_eval_batch.sh` runs export + ablation with the same `--cases` file and checks matching `rules_version`.) Full checklist: [`EVAL_BATCH_WORKFLOW.md`](EVAL_BATCH_WORKFLOW.md).
 

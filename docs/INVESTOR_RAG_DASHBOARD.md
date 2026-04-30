@@ -2,7 +2,19 @@
 
 One-page operating dashboard for fundraising readiness across **Trust (A)**, **Data (B)**, and **Money (C)** gates.
 
-**Product end-state context:** RegBuddy’s long-term target is a **trustworthy FDA regulatory agent** for device teams. This dashboard tracks whether the trust/data/commercial prerequisites are strong enough to expand from today’s 510(k) readiness wedge toward that broader scope.
+**Product end-state context:** RegBuddy’s long-term target is a **human-supervised, agentic FDA 510(k) evidence and submission-readiness platform** (SaMD-first): orchestrated workflows for intake, pathway hypotheses, predicate strategy, evidence planning, gap/readiness analysis, and **eSTAR-oriented packaging**—with a **living evidence graph** for traceability. **No autonomous FDA filing or clearance promises.**
+
+We ship this vision as **two versions**—see **[PRODUCT_ROADMAP.md](PRODUCT_ROADMAP.md) § Two product versions**: **Version A (barebones Readiness Demo)** for fast credible demos; **Version B (Agentic Platform MVP)** for workflow + persisted traceability. This dashboard tracks trust/data/commercial prerequisites as **both** versions mature.
+
+---
+
+## Fundraising narrative (not investment advice)
+
+- **Version A is demo-able:** Useful for showing **working engines**, citations, and seriousness—it supports **seed/pre-seed** style conversations where investors bet on **founder + problem + wedge**, especially alongside domain advisors or LOIs.
+- **Large raises (e.g. ~\$10M) historically correlate with more than a barebones UI:** Typically **traction** (paid pilots, revenue, marquee logos), a **strong team**, clear **GTM**, and sometimes **prior exits**. A demo alone is usually **not** sufficient—you pair Version A with **evidence of demand** and a credible path to Version B.
+- Always pitch honestly: Version A proves **technical credibility**; Version B is the **scalable product + moat** story.
+
+---
 
 Legend:
 
@@ -10,7 +22,7 @@ Legend:
 - **Amber**: partially done; credible but not robust yet
 - **Red**: not yet adequate for investor-grade claims
 
-Last updated: **2026-03-31** — aligned with repo (trust eval harness, L4 `meta.anchor_fidelity`, vetting artifacts, CI).
+Last updated: **2026-04-29** — aligned with **Version A / Version B** framing ([`PRODUCT_ROADMAP.md`](PRODUCT_ROADMAP.md), root [`README.md`](../README.md)).
 
 **Evidence links (do not claim “validated” without these):**
 
@@ -70,8 +82,8 @@ Until the rows above move, Trust stays **Amber** in the table below—even thoug
 
 | Item | Status | Evidence | Next action |
 |---|---|---|---|
-| End-to-end demo flow | Green | `/pilot` + intake upload + L3/L4 + export path | Script a repeatable investor demo runbook |
-| Exported trust artifact | Green | ZIP export includes versions and anchor coverage metadata | Add polished narrative summary file in export |
+| End-to-end demo flow | Green | `/pilot` + intake upload + L3/L4 + export path | Script a repeatable investor demo runbook; **upgrade narrative** to **project workflow** (profile → pathway → predicate strategy → eSTAR map → memo) as MVP ships |
+| Exported trust artifact | Green | ZIP export includes versions, anchor coverage metadata, **`readiness_memo.md`**, **`estar_checklist_static.md`** | Pilot KPI collector; see [`eval/DEMO_RUNBOOK.md`](eval/DEMO_RUNBOOK.md) |
 | KPI instrumentation | Amber | Initial meta fields present in export | Add pilot KPI collector (time saved / actionable gaps accepted) |
 | Pricing/value narrative | Amber | Strategy docs define wedge and value proposition | Build 3 pilot case studies with baseline comparisons |
 

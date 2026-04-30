@@ -3221,5 +3221,413 @@
         "enabled_rule_keys": null
       }
     }
+  },
+  {
+    "case_id": "case_messy_typos_sleep_apnea_app_01",
+    "corpus_version": "eval-1",
+    "intended_use": "Mobile software intended to collect overnight breathing-related signals from consumer peripherals for adult users who want to share summaries with thier clinician.",
+    "device_description": "Ap connects via bluetooth to wrist sensor and sometimes WIFI backhaul to clinic dashbord. algorthm flags noisy segments; user can snooze alerts. cloud backup optional.",
+    "response": {
+      "gaps": [
+        {
+          "gap_id": "L4-NET-CYBER-001",
+          "category": "cybersecurity",
+          "severity": "recommended",
+          "title": "Cybersecurity evidence may be expected",
+          "rationale": "The device narrative indicates network, cloud, or wireless exposure, but no cybersecurity testing signal was detected in the extracted features.",
+          "citations": [
+            {
+              "source_type": "static",
+              "source_id": null,
+              "title": "FDA cybersecurity and software documentation expectations",
+              "snippet": "Network-connected or cloud SaMD typically requires cybersecurity documentation and verification evidence in the submission.",
+              "rule_id": "L4-NET-CYBER-001",
+              "source_document_id": null,
+              "chunk_id": null,
+              "start_char": null,
+              "end_char": null,
+              "anchor_text": null,
+              "anchor_confidence": 0.2,
+              "anchor_mode": "rule_static"
+            },
+            {
+              "source_type": "guidance",
+              "source_id": "3c48afc890039d5999d7b080729d68a63442d439",
+              "title": "Search General and Cross-Cutting Topics Guidance Documents",
+              "snippet": "Vulnerability Disclosure Policy\nFOIA\nHHS.gov\nUSA.gov\nContact FDA\nFollow FDA on Facebook\nFollow FDA on X\nFollow FDA on Instagram\nFollow FDA on LinkedIn\nView FDA videos on YouTube\nSu",
+              "rule_id": "L4-NET-CYBER-001",
+              "source_document_id": 20,
+              "chunk_id": "beeefb90-beda-42b3-870a-d2591c82e7db",
+              "start_char": 3722,
+              "end_char": 4589,
+              "anchor_text": "ays\nLast 30 days\nLast 60 days\nLast 90 days\nDraft or Final\nOpen for Comment\nDocument Type\nComment Closing Date on Draft*\nLast 7 days\nLast 30 days\nLast 60 days\nLast 90 days\nNext 7 days\nNext 30 days\nNext 60 days\nNext 90 days\nClear Filters\nSummary\nDocument hidden\nIssue Date\nFDA Organization\nregulated product taxonomy hidden\nTopic old hidden\nTopic\nGuidance Status\nOpen for Comment\nComment Closing Date on Draft\nDocket Number\nGuidance Type hidden\ncenter taxonomy hidden\nContent current as of:\n11/06/2025\n",
+              "anchor_confidence": 0.95,
+              "anchor_mode": "exact_phrase"
+            }
+          ]
+        },
+        {
+          "gap_id": "L4-STD-001",
+          "category": "software_lifecycle",
+          "severity": "informational",
+          "title": "Recognized standards not detected in text",
+          "rationale": "No consensus standards (e.g. IEC 62304, ISO 14971) were extracted from the provided text. Many SaMD 510(k)s reference recognized standards in software risk and lifecycle documentation.",
+          "citations": [
+            {
+              "source_type": "static",
+              "source_id": null,
+              "title": "Consensus standards",
+              "snippet": "Consider documenting alignment with recognized standards appropriate to software lifecycle and risk management.",
+              "rule_id": "L4-STD-001",
+              "source_document_id": null,
+              "chunk_id": null,
+              "start_char": null,
+              "end_char": null,
+              "anchor_text": null,
+              "anchor_confidence": 0.2,
+              "anchor_mode": "rule_static"
+            }
+          ]
+        },
+        {
+          "gap_id": "L4-SWVER-001",
+          "category": "software_lifecycle",
+          "severity": "informational",
+          "title": "Software verification evidence",
+          "rationale": "Software-related wording was detected, but no explicit software verification or unit-test signal was extracted from the text. Submissions typically describe verification activities appropriate to risk class.",
+          "citations": [
+            {
+              "source_type": "static",
+              "source_id": null,
+              "title": "Software verification and validation",
+              "snippet": "Ensure software verification and validation (including testing) are described consistently with IEC 62304 expectations and risk controls.",
+              "rule_id": "L4-SWVER-001",
+              "source_document_id": null,
+              "chunk_id": null,
+              "start_char": null,
+              "end_char": null,
+              "anchor_text": null,
+              "anchor_confidence": 0.2,
+              "anchor_mode": "rule_static"
+            }
+          ]
+        },
+        {
+          "gap_id": "L4-HF-001",
+          "category": "human_factors",
+          "severity": "informational",
+          "title": "Human factors / usability evidence",
+          "rationale": "Software or AI/ML-related function types were noted; if the device has a user interface, human factors validation may be expected in the submission.",
+          "citations": [
+            {
+              "source_type": "static",
+              "source_id": null,
+              "title": "Human factors guidance",
+              "snippet": "Compare against FDA human factors guidance for the intended use and use environment.",
+              "rule_id": "L4-HF-001",
+              "source_document_id": null,
+              "chunk_id": null,
+              "start_char": null,
+              "end_char": null,
+              "anchor_text": null,
+              "anchor_confidence": 0.2,
+              "anchor_mode": "rule_static"
+            }
+          ]
+        },
+        {
+          "gap_id": "L4-PRED-001",
+          "category": "predicate",
+          "severity": "recommended",
+          "title": "Predicate comparison narrative may need strengthening",
+          "rationale": "Similar 510(k) candidates were retrieved, but the provided text did not clearly signal a predicate comparison rationale. Consider explicitly documenting substantial equivalence framing.",
+          "citations": [
+            {
+              "source_type": "static",
+              "source_id": null,
+              "title": "Predicate comparison framing",
+              "snippet": "Explicitly describe key similarities and controlled differences to candidate predicates.",
+              "rule_id": "L4-PRED-001",
+              "source_document_id": null,
+              "chunk_id": null,
+              "start_char": null,
+              "end_char": null,
+              "anchor_text": null,
+              "anchor_confidence": 0.2,
+              "anchor_mode": "rule_static"
+            }
+          ]
+        }
+      ],
+      "rules_version": "1.1.0",
+      "meta": {
+        "extractor_version": "1.0.0",
+        "intake_id": null,
+        "l3_internal": true,
+        "anchor_fidelity": {
+          "total_citations": 6,
+          "anchored_citations": 1,
+          "non_static_anchored_citations": 1,
+          "triggered_gaps": 5,
+          "gaps_with_non_static_anchor": 1,
+          "anchor_coverage": 0.166667,
+          "non_static_anchor_ratio": 0.166667,
+          "gap_non_static_anchor_rate": 0.2
+        },
+        "enabled_rule_keys": null
+      }
+    }
+  },
+  {
+    "case_id": "case_terse_sa_md_single_paragraph_01",
+    "corpus_version": "eval-1",
+    "intended_use": "",
+    "device_description": "Standalone SaMD mobile software app for documenting glucose readings with IEC 62304 cited SDLC and ISO 14971 risk file.",
+    "response": {
+      "gaps": [
+        {
+          "gap_id": "L4-SWVER-001",
+          "category": "software_lifecycle",
+          "severity": "informational",
+          "title": "Software verification evidence",
+          "rationale": "Software-related wording was detected, but no explicit software verification or unit-test signal was extracted from the text. Submissions typically describe verification activities appropriate to risk class.",
+          "citations": [
+            {
+              "source_type": "static",
+              "source_id": null,
+              "title": "Software verification and validation",
+              "snippet": "Ensure software verification and validation (including testing) are described consistently with IEC 62304 expectations and risk controls.",
+              "rule_id": "L4-SWVER-001",
+              "source_document_id": null,
+              "chunk_id": null,
+              "start_char": null,
+              "end_char": null,
+              "anchor_text": null,
+              "anchor_confidence": 0.2,
+              "anchor_mode": "rule_static"
+            }
+          ]
+        },
+        {
+          "gap_id": "L4-HF-001",
+          "category": "human_factors",
+          "severity": "informational",
+          "title": "Human factors / usability evidence",
+          "rationale": "Software or AI/ML-related function types were noted; if the device has a user interface, human factors validation may be expected in the submission.",
+          "citations": [
+            {
+              "source_type": "static",
+              "source_id": null,
+              "title": "Human factors guidance",
+              "snippet": "Compare against FDA human factors guidance for the intended use and use environment.",
+              "rule_id": "L4-HF-001",
+              "source_document_id": null,
+              "chunk_id": null,
+              "start_char": null,
+              "end_char": null,
+              "anchor_text": null,
+              "anchor_confidence": 0.2,
+              "anchor_mode": "rule_static"
+            }
+          ]
+        },
+        {
+          "gap_id": "L4-PRED-001",
+          "category": "predicate",
+          "severity": "recommended",
+          "title": "Predicate comparison narrative may need strengthening",
+          "rationale": "Similar 510(k) candidates were retrieved, but the provided text did not clearly signal a predicate comparison rationale. Consider explicitly documenting substantial equivalence framing.",
+          "citations": [
+            {
+              "source_type": "static",
+              "source_id": null,
+              "title": "Predicate comparison framing",
+              "snippet": "Explicitly describe key similarities and controlled differences to candidate predicates.",
+              "rule_id": "L4-PRED-001",
+              "source_document_id": null,
+              "chunk_id": null,
+              "start_char": null,
+              "end_char": null,
+              "anchor_text": null,
+              "anchor_confidence": 0.2,
+              "anchor_mode": "rule_static"
+            }
+          ]
+        }
+      ],
+      "rules_version": "1.1.0",
+      "meta": {
+        "extractor_version": "1.0.0",
+        "intake_id": null,
+        "l3_internal": true,
+        "anchor_fidelity": {
+          "total_citations": 3,
+          "anchored_citations": 0,
+          "non_static_anchored_citations": 0,
+          "triggered_gaps": 3,
+          "gaps_with_non_static_anchor": 0,
+          "anchor_coverage": 0.0,
+          "non_static_anchor_ratio": 0.0,
+          "gap_non_static_anchor_rate": 0.0
+        },
+        "enabled_rule_keys": null
+      }
+    }
+  },
+  {
+    "case_id": "case_cyber_buzzwords_sbom_cve_01",
+    "corpus_version": "eval-1",
+    "intended_use": "Hospital dashboard software intended to aggregate infusion pump alarm telemetry for nurse supervisors.",
+    "device_description": "Web portal pulls TLS 1.2 REST feeds over the internet from ward gateways; hosted on a cloud dashboard service; SBOM maintained in spreadsheet; CVE monitoring quarterly; pen test report referenced but threat model attachment missing.",
+    "response": {
+      "gaps": [
+        {
+          "gap_id": "L4-NET-CYBER-001",
+          "category": "cybersecurity",
+          "severity": "recommended",
+          "title": "Cybersecurity evidence may be expected",
+          "rationale": "The device narrative indicates network, cloud, or wireless exposure, but no cybersecurity testing signal was detected in the extracted features.",
+          "citations": [
+            {
+              "source_type": "static",
+              "source_id": null,
+              "title": "FDA cybersecurity and software documentation expectations",
+              "snippet": "Network-connected or cloud SaMD typically requires cybersecurity documentation and verification evidence in the submission.",
+              "rule_id": "L4-NET-CYBER-001",
+              "source_document_id": null,
+              "chunk_id": null,
+              "start_char": null,
+              "end_char": null,
+              "anchor_text": null,
+              "anchor_confidence": 0.2,
+              "anchor_mode": "rule_static"
+            },
+            {
+              "source_type": "guidance",
+              "source_id": "e31f758c0c916fa7a680df9a252112e485191fac",
+              "title": "Guidance Documents (Medical Devices and Radiation-Emitting Products)",
+              "snippet": "Vulnerability Disclosure Policy\nFOIA\nHHS.gov\nUSA.gov\nContact FDA\nFollow FDA on Facebook\nFollow FDA on X\nFollow FDA on Instagram\nFollow FDA on LinkedIn\nView FDA videos on YouTube\nSu",
+              "rule_id": "L4-NET-CYBER-001",
+              "source_document_id": 13,
+              "chunk_id": "a0d9cea5-0767-4fa9-9bde-933afd0cafac",
+              "start_char": 4944,
+              "end_char": 6076,
+              "anchor_text": "t\nPremarket Approval (PMA)\nRadiological Health\nRadiology\nRare Diseases\nReal World Data / Real World Evidence (RWD/RWE)\nRecalls\nRecords\nRegistration\nSafety - Issues, Errors, and Problems\nSanitation\nTechnology & Discipline\nTransportation\nUDI\nUser fees\nOpen for Comment\nDraft or Final\nComment Closing Date on Draft*\nLast 7 days\nLast 30 days\nLast 60 days\nLast 90 days\nNext 7 days\nNext 30 days\nNext 60 days\nNext 90 days\nDocument Type\nClear Filters\nSummary\nDocument\nIssue Date\nFDA Organization\nregulated pr",
+              "anchor_confidence": 0.95,
+              "anchor_mode": "exact_phrase"
+            }
+          ]
+        },
+        {
+          "gap_id": "L4-STD-001",
+          "category": "software_lifecycle",
+          "severity": "informational",
+          "title": "Recognized standards not detected in text",
+          "rationale": "No consensus standards (e.g. IEC 62304, ISO 14971) were extracted from the provided text. Many SaMD 510(k)s reference recognized standards in software risk and lifecycle documentation.",
+          "citations": [
+            {
+              "source_type": "static",
+              "source_id": null,
+              "title": "Consensus standards",
+              "snippet": "Consider documenting alignment with recognized standards appropriate to software lifecycle and risk management.",
+              "rule_id": "L4-STD-001",
+              "source_document_id": null,
+              "chunk_id": null,
+              "start_char": null,
+              "end_char": null,
+              "anchor_text": null,
+              "anchor_confidence": 0.2,
+              "anchor_mode": "rule_static"
+            }
+          ]
+        },
+        {
+          "gap_id": "L4-SWVER-001",
+          "category": "software_lifecycle",
+          "severity": "informational",
+          "title": "Software verification evidence",
+          "rationale": "Software-related wording was detected, but no explicit software verification or unit-test signal was extracted from the text. Submissions typically describe verification activities appropriate to risk class.",
+          "citations": [
+            {
+              "source_type": "static",
+              "source_id": null,
+              "title": "Software verification and validation",
+              "snippet": "Ensure software verification and validation (including testing) are described consistently with IEC 62304 expectations and risk controls.",
+              "rule_id": "L4-SWVER-001",
+              "source_document_id": null,
+              "chunk_id": null,
+              "start_char": null,
+              "end_char": null,
+              "anchor_text": null,
+              "anchor_confidence": 0.2,
+              "anchor_mode": "rule_static"
+            }
+          ]
+        },
+        {
+          "gap_id": "L4-HF-001",
+          "category": "human_factors",
+          "severity": "informational",
+          "title": "Human factors / usability evidence",
+          "rationale": "Software or AI/ML-related function types were noted; if the device has a user interface, human factors validation may be expected in the submission.",
+          "citations": [
+            {
+              "source_type": "static",
+              "source_id": null,
+              "title": "Human factors guidance",
+              "snippet": "Compare against FDA human factors guidance for the intended use and use environment.",
+              "rule_id": "L4-HF-001",
+              "source_document_id": null,
+              "chunk_id": null,
+              "start_char": null,
+              "end_char": null,
+              "anchor_text": null,
+              "anchor_confidence": 0.2,
+              "anchor_mode": "rule_static"
+            }
+          ]
+        },
+        {
+          "gap_id": "L4-PRED-001",
+          "category": "predicate",
+          "severity": "recommended",
+          "title": "Predicate comparison narrative may need strengthening",
+          "rationale": "Similar 510(k) candidates were retrieved, but the provided text did not clearly signal a predicate comparison rationale. Consider explicitly documenting substantial equivalence framing.",
+          "citations": [
+            {
+              "source_type": "static",
+              "source_id": null,
+              "title": "Predicate comparison framing",
+              "snippet": "Explicitly describe key similarities and controlled differences to candidate predicates.",
+              "rule_id": "L4-PRED-001",
+              "source_document_id": null,
+              "chunk_id": null,
+              "start_char": null,
+              "end_char": null,
+              "anchor_text": null,
+              "anchor_confidence": 0.2,
+              "anchor_mode": "rule_static"
+            }
+          ]
+        }
+      ],
+      "rules_version": "1.1.0",
+      "meta": {
+        "extractor_version": "1.0.0",
+        "intake_id": null,
+        "l3_internal": true,
+        "anchor_fidelity": {
+          "total_citations": 6,
+          "anchored_citations": 1,
+          "non_static_anchored_citations": 1,
+          "triggered_gaps": 5,
+          "gaps_with_non_static_anchor": 1,
+          "anchor_coverage": 0.166667,
+          "non_static_anchor_ratio": 0.166667,
+          "gap_non_static_anchor_rate": 0.2
+        },
+        "enabled_rule_keys": null
+      }
+    }
   }
 ]

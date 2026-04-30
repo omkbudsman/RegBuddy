@@ -1,10 +1,10 @@
 # RegBuddy Layer 2 — Backend
 
-PostgreSQL + FastAPI + Alembic + S3-compatible storage. Layer 2 includes **openFDA ingestion** (510(k) metadata + classifications), **510(k) summary PDF fetch/parse**, **seed-driven FDA guidance ingestion**, and **retrieval APIs** (including heuristic device match via `pg_trgm`).
+PostgreSQL + FastAPI + Alembic + S3-compatible storage serving a **human-supervised agentic 510(k) readiness** vision (see **[../docs/PRODUCT_ROADMAP.md](../docs/PRODUCT_ROADMAP.md)**): **Version A** = engines + intake + ZIP export (includes **`readiness_memo.md`** + **`estar_checklist_static.md`**); **Version B** = full workflow MVP on top. Today’s backend emphasizes **openFDA ingestion** (510(k) metadata + classifications), **510(k) summary PDF fetch/parse**, **seed-driven FDA guidance ingestion**, and **retrieval + rule APIs** (device match via `pg_trgm`, Layer 2 features, Layer 4 evidence gaps). **Project orchestration and evidence-graph persistence** target Version B.
 
 ## Product roadmap
 
-**North star, layer-by-layer status, trust gates, and the long-term path from a 510(k) wedge to a trust-first FDA regulatory agent** are documented in the repo (version-controlled):
+**Product vision, agentic MVP sequencing, layer status, trust gates, and technology choices** are documented in the repo (version-controlled):
 
 **[../docs/PRODUCT_ROADMAP.md](../docs/PRODUCT_ROADMAP.md)**
 
@@ -46,7 +46,7 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 - `POST /device/features` — extract features from user text (optional `persist`; optional `submission_entity_id` for `regulatory_features.entity_id`, e.g. intake UUID)
 - `POST /device-match/from-intake` — same as `/device-match` using **`combined_text`** from **`POST /intakes`** uploads (`tenant_id`, `intake_id`); optional `persist_query_features` stores features with `entity_id=intake_id`. With **`AUTH_MODE=jwt`**, omit `tenant_id` in JSON; tenant comes from the JWT `tenant_id` claim.
 - `POST /device/evidence-gaps` — **L4** deterministic gap suggestions (`rules_version`, citations); `meta.anchor_fidelity` reports internal anchor coverage ratios; citations include anchor fields when chunk data exists (`chunk_id`, offsets, `anchor_mode`, `anchor_confidence`) with explicit static fallback. Runs internal L3 for context (see **[../docs/L4_EVIDENCE_GAP.md](../docs/L4_EVIDENCE_GAP.md)**). With intake + JWT, send `intake_id` only (tenant from token). Internal `analyze_evidence_gaps(..., enabled_rule_keys=...)` supports leave-one-out rule ablation (see scripts below).
-- `POST /intakes` — create intake (form: `tenant_id` when **`AUTH_MODE=disabled`**; with JWT, no `tenant_id` in form). `POST /intakes/{id}/documents` — upload PDF/DOCX (**requires `S3_*`**). `GET /intakes/{id}` — status (`?tenant_id=` when auth disabled). `GET /intakes/{id}/export` — **ZIP** bundle (L3 + L4 + versions + optional stored features). `DELETE /intakes/{id}` — **purge** intake rows, `regulatory_features` for that submission, and **S3 objects** under the intake prefix (does not touch FDA ETL keys). Mutating intake actions write audit rows to **`api_audit_events`** (after migration `005`).
+- `POST /intakes` — create intake (form: `tenant_id` when **`AUTH_MODE=disabled`**; with JWT, no `tenant_id` in form). `POST /intakes/{id}/documents` — upload PDF/DOCX (**requires `S3_*`**). `GET /intakes/{id}` — status (`?tenant_id=` when auth disabled). `GET /intakes/{id}/export` — **ZIP** bundle (L3 + L4 + versions + **`readiness_memo.md`** + **`estar_checklist_static.md`** + optional stored features). `DELETE /intakes/{id}` — **purge** intake rows, `regulatory_features` for that submission, and **S3 objects** under the intake prefix (does not touch FDA ETL keys). Mutating intake actions write audit rows to **`api_audit_events`** (after migration `005`).
 - **Pilot UI** — static app at **`/pilot`** (create intake → upload → match / gaps / export). **CORS** is wide-open for dev (`*`); tighten for production.
 - OpenAPI: `http://127.0.0.1:8000/docs`
 
@@ -174,7 +174,7 @@ See **[../docs/LIMITS_AND_POSITIONING.md](../docs/LIMITS_AND_POSITIONING.md)** f
 ## What remains (product / ops)
 
 - Hardening FDA HTML selectors when site templates change (mitigate with tests + narrow seeds).
-- Richer pilot UI beyond `/pilot`; LLM reasoning layers; approval prediction (out of scope for current FDA regulatory agent scope).
+- Richer workflow UI beyond `/pilot`; optional guarded LLM layers; approval prediction (out of scope—see **[../docs/LIMITS_AND_POSITIONING.md](../docs/LIMITS_AND_POSITIONING.md)**).
 - MAUDE, recalls, De Novo, PMA, QMS (out of product scope).
 
 **L3 indexes:** `k510_records.device_name` and `guidance_documents.title` already have GIN `pg_trgm` indexes from the initial migration; `003_pc_trgm` adds GIN indexes on `product_classifications.device_name` and `generic_name` for faster product-code retrieval at scale.

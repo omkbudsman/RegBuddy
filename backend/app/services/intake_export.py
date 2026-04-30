@@ -16,6 +16,10 @@ from app.services.device_match import match_device
 from app.services.evidence_gap import analyze_evidence_gaps
 from app.services.feature_extractors.pipeline import extract_from_text
 from app.services.intake_service import get_combined_text
+from app.services.readiness_export_memo import (
+    render_estar_checklist_static_md,
+    render_readiness_memo_md,
+)
 from app.services.regulatory_feature_service import get_latest_features
 
 
@@ -86,12 +90,19 @@ def build_intake_export_zip(db: Session, *, tenant_id: str, intake_id: str) -> b
         "anchor_coverage": anchor_coverage,
     }
 
+    match_dump = match.model_dump(mode="json")
+    gaps_dump = gaps.model_dump(mode="json")
+    memo_md = render_readiness_memo_md(meta=meta, match_dump=match_dump, gaps_dump=gaps_dump)
+    estar_md = render_estar_checklist_static_md()
+
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
         zf.writestr("meta.json", json.dumps(meta, indent=2))
-        zf.writestr("device_match.json", json.dumps(match.model_dump(), indent=2, default=str))
-        zf.writestr("evidence_gaps.json", json.dumps(gaps.model_dump(), indent=2, default=str))
+        zf.writestr("device_match.json", json.dumps(match_dump, indent=2, default=str))
+        zf.writestr("evidence_gaps.json", json.dumps(gaps_dump, indent=2, default=str))
         zf.writestr("layer2_fresh_extract_summary.json", json.dumps(l2_on_the_fly, indent=2))
+        zf.writestr("readiness_memo.md", memo_md)
+        zf.writestr("estar_checklist_static.md", estar_md)
         if stored_payload is not None:
             zf.writestr("regulatory_features_stored.json", json.dumps(stored_payload, indent=2, default=str))
     buf.seek(0)

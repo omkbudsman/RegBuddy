@@ -2,9 +2,17 @@
 
 This document states **what RegBuddy claims and what it does not**, so partners and customers can evaluate the product honestly.
 
+## Two product versions (claims discipline)
+
+- **Version A — Readiness Demo (barebones):** Position as **triage + export**: predicate **candidates**, rule-based **gap suggestions**, citations where available—not an exhaustive FDA checklist or pathway verdict.
+- **Version B — Agentic Platform MVP:** Adds structured intake, pathway **hypotheses**, persisted selections, and readiness workflow—all still **human-reviewed** for conclusions that resemble regulatory judgment.
+
+Regardless of version, the rest of this document applies—especially **Not predictions** and the Layer sections (no approval prediction; predicates are candidates unless you establish them independently).
+
 ## Long-term vision vs current claims
 
-- Long-term, RegBuddy aims to become a **trustworthy FDA regulatory agent** for med-device regulatory workflows.
+- Long-term, RegBuddy aims to become a **human-supervised, agentic FDA 510(k) evidence and submission-readiness platform** for med-device teams (SaMD-first): specialized workflow agents (intake, pathway hypotheses, predicate strategy, evidence planning, gaps/traceability, eSTAR-oriented readiness, exports) backed by citation-grounded logic—not a generic chatbot.
+- **Agent outputs** (especially pathway classification and predicate suitability) are **decision support** until an authorized human records review/sign-off; the product must never imply FDA or the software has made a final regulatory determination.
 - Today, claims remain intentionally narrower: **pre-submission readiness and triage support** with transparent evidence and human review.
 - Expansion of scope is gated by demonstrated trust (evaluation thresholds, citation quality, reviewer agreement), not by marketing language.
 

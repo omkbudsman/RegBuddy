@@ -1,6 +1,6 @@
 {
   "rules_version": "1.1.0",
-  "case_count": 23,
+  "case_count": 26,
   "cases": [
     {
       "case_id": "case_network_no_cyber_mention",
@@ -1225,6 +1225,171 @@
     },
     {
       "case_id": "case_messy_remote_temp_patch_01",
+      "baseline_gap_ids": [
+        "L4-HF-001",
+        "L4-NET-CYBER-001",
+        "L4-PRED-001",
+        "L4-STD-001",
+        "L4-SWVER-001"
+      ],
+      "ablations": [
+        {
+          "omitted_rule_key": "rule_network_cyber_testing",
+          "lost_gap_ids": [
+            "L4-NET-CYBER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_ai_ml_documentation",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_standards_consideration",
+          "lost_gap_ids": [
+            "L4-STD-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_software_verification_when_software",
+          "lost_gap_ids": [
+            "L4-SWVER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_human_factors_if_ui",
+          "lost_gap_ids": [
+            "L4-HF-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_clinical_when_claimed",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_predicate_comparison_signal",
+          "lost_gap_ids": [
+            "L4-PRED-001"
+          ],
+          "gained_gap_ids": []
+        }
+      ]
+    },
+    {
+      "case_id": "case_messy_typos_sleep_apnea_app_01",
+      "baseline_gap_ids": [
+        "L4-HF-001",
+        "L4-NET-CYBER-001",
+        "L4-PRED-001",
+        "L4-STD-001",
+        "L4-SWVER-001"
+      ],
+      "ablations": [
+        {
+          "omitted_rule_key": "rule_network_cyber_testing",
+          "lost_gap_ids": [
+            "L4-NET-CYBER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_ai_ml_documentation",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_standards_consideration",
+          "lost_gap_ids": [
+            "L4-STD-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_software_verification_when_software",
+          "lost_gap_ids": [
+            "L4-SWVER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_human_factors_if_ui",
+          "lost_gap_ids": [
+            "L4-HF-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_clinical_when_claimed",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_predicate_comparison_signal",
+          "lost_gap_ids": [
+            "L4-PRED-001"
+          ],
+          "gained_gap_ids": []
+        }
+      ]
+    },
+    {
+      "case_id": "case_terse_sa_md_single_paragraph_01",
+      "baseline_gap_ids": [
+        "L4-HF-001",
+        "L4-PRED-001",
+        "L4-SWVER-001"
+      ],
+      "ablations": [
+        {
+          "omitted_rule_key": "rule_network_cyber_testing",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_ai_ml_documentation",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_standards_consideration",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_software_verification_when_software",
+          "lost_gap_ids": [
+            "L4-SWVER-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_human_factors_if_ui",
+          "lost_gap_ids": [
+            "L4-HF-001"
+          ],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_clinical_when_claimed",
+          "lost_gap_ids": [],
+          "gained_gap_ids": []
+        },
+        {
+          "omitted_rule_key": "rule_predicate_comparison_signal",
+          "lost_gap_ids": [
+            "L4-PRED-001"
+          ],
+          "gained_gap_ids": []
+        }
+      ]
+    },
+    {
+      "case_id": "case_cyber_buzzwords_sbom_cve_01",
       "baseline_gap_ids": [
         "L4-HF-001",
         "L4-NET-CYBER-001",

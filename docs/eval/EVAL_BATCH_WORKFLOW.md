@@ -4,6 +4,8 @@ End-to-end checklist for a **reproducible** eval batch aligned with [`artifacts/
 
 ## 1) Freeze this batch (snapshots + CSV + meta)
 
+**Corpus drift:** If [`sample_cases.json`](sample_cases.json) changes (new case ids), **regenerate** artifacts so `vetting_batch_prep.csv` / snapshots / ablation stay aligned—commit the updated `docs/eval/artifacts/` set together.
+
 **Goal:** Same engine run produces `vetting_batch_prep.csv`, `evidence_gap_snapshots_<corpus>.json`, `anchor_baseline_<corpus>.md`, and `batch_meta_<suffix>.json` — together they reproduce “what fired.”
 
 From `backend/` with Postgres available:

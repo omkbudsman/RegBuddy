@@ -1,8 +1,12 @@
 # RegBuddy
 
-Backend and tooling for **SaMD-focused FDA 510(k) regulatory intelligence**: ingest public FDA-related data, extract structured regulatory signals, and support retrieval / matching workflows.
+Backend and tooling for **human-supervised, agentic FDA 510(k) evidence and submission-readiness**—starting **SaMD-first**, with room to broaden across software-heavy 510(k)s as the wedge proves out.
 
-RegBuddy is being built as a **trust-first foundation** that can evolve into an **FDA regulatory agent** over time: starting with pre-submission 510(k) readiness (predicate + evidence gaps), then expanding into broader regulatory workflows only as citations, evaluation, and human-review controls are proven.
+**What we ingest and reason over:** public FDA-related data (510(k) metadata and summaries, classifications, guidance), plus **customer intake** (text and uploads). **What we ship toward:** not a chatbot—a **structured workflow** where specialized agents support intake normalization, pathway hypotheses, predicate strategy, evidence planning, gap analysis, traceability checks, eSTAR-oriented readiness mapping, and exports. **Final regulatory conclusions and any FDA filing actions stay human-owned**; we do **not** promise clearance or automate FDA submission.
+
+The **core differentiator over time** is a **living evidence graph**: traceable links among device narrative, claims, software functions, hazards/controls, requirements, verification/validation evidence, predicate devices, product codes, guidance citations, and submission sections—so the system maintains **structured traceability**, not only prose.
+
+RegBuddy remains **trust-first**: deterministic rules and citation-backed retrieval stay the spine; optional LLM steps are **narrow, schema-bound, and reviewed**, never a substitute for RA judgment.
 
 ## Product roadmap (canonical)
 
@@ -19,6 +23,30 @@ Investor-facing readiness snapshot:
 **Trust gate (Phase A) — what is *not* complete yet, and why:** The repo has the **instrumentation** (L4 `meta.anchor_fidelity`, tests, vetting workbook + study rules, leave-one-out ablation script, CI) and **methodology** docs, but **investor-grade “Green”** on the [Trust dashboard](docs/INVESTOR_RAG_DASHBOARD.md) still depends on work that is **not** finished in code alone: (1) a **sized or locked eval corpus** (including messy/edge text) to measure anchor behavior and rules at scale; (2) **numeric thresholds** in [`docs/eval/trust_thresholds.json`](docs/eval/trust_thresholds.json), which require **baseline profiling** on that corpus (values cannot be invented credibly); (3) **human labels** for sufficiency / attribution (ESR, P@k, FAR) and **inter-rater agreement** (kappa)—this is **rater time**, not a missing endpoint; (4) a **policy** on per-rule marginal value (what counts as regression) applied to a **frozen** batch; (5) small **doc polish** (e.g. external-facing L3 explanation examples). See **[docs/INVESTOR_RAG_DASHBOARD.md](docs/INVESTOR_RAG_DASHBOARD.md)** for the live status table.
 
 That document is the long-lived reference for what we are building and why.
+
+## Two product versions
+
+RegBuddy is intentionally described as **two shippable products** under one vision—see **[docs/PRODUCT_ROADMAP.md](docs/PRODUCT_ROADMAP.md) § Two product versions** for the full table.
+
+- **Version A — Readiness Demo (barebones):** intake → match → evidence gaps → export + templated **memo / static eSTAR checklist**; fastest path to a **real demo** (most engines already exist).
+- **Version B — Agentic Platform MVP:** saved **projects**, structured **device profile**, **pathway** hypotheses, **predicate selection**, evidence plan, **eSTAR map** UX, **human-review** records, and orchestration toward the **evidence graph**.
+
+Pitch **Version A** as the **proof** of engine + trust; **Version B** as the **repeatable workflow + moat**.
+
+## Agentic product map (vision; phased)
+
+These capabilities are **targets**, sequenced in **[docs/PRODUCT_ROADMAP.md](docs/PRODUCT_ROADMAP.md)**—the codebase today implements **pieces** (especially L1–L4 engines + intake); orchestration, rich profiles, and graph persistence align with **Version B**.
+
+1. **Device Intake Agent** — Collect structured fields (intended use, indications, description, claims, software functions, populations, setting, risk/cyber context) and uploads; output a **canonical device profile** object with provenance (asserted vs extracted).
+2. **Regulatory Pathway Agent** — Hypotheses for regulation, SaMD/device software likelihood, and pathway suggestions (510(k), De Novo, PMA, exempt, enforcement discretion, non-device/CDS-style exclusions) with rationale, confidence, and open questions—**human review required** before treating any conclusion as final.
+3. **Predicate Discovery Agent** — Search 510(k) records and classifications; rank **predicate candidates** using explicit dimensions (e.g. intended use, indications, technology, claims/workflow, product code, precedent signals)—outputs a **predicate strategy table**, not a legal predicate determination.
+4. **Evidence Planning Agent** — From profile + predicate strategy, produce evidence categories (software documentation, risk management, V&V, cybersecurity, HF/usability, labeling, clinical/performance, predicate comparison) with **required / partial / missing** status and links to guidance or rationale.
+5. **Document Generation Agents (later)** — Draft **structured** artifacts (SRS/SDS/trace matrices, cyber summaries, labeling drafts, etc.) tied to IDs in the graph—not unconstrained generic prose.
+6. **Traceability & Consistency Agent** — Check claim, predicate, requirement, risk-control-V&V, cyber, and evidence sufficiency consistency; severity-tiered gaps; **eSTAR readiness** checks as structured outputs.
+7. **eSTAR Packaging / Readiness Agent** — Map evidence and drafts to **eSTAR-style** section expectations; attachment checklist; readiness report—**no claim of submitting to FDA**; human sign-off on exports.
+8. **Evidence / regulatory knowledge graph** — Persisted relationships backing traceability above (implementation may stay Postgres + JSONB for a long time before any dedicated graph DB). Primary focus of **Version B+**.
+
+**Version mapping:** **A** = engines today (`/device-match`, `/device/evidence-gaps`, intake, export) plus memo/checklist glue. **B** = full agent map below as **saved workflow + data model**.
 
 ## Core bet: one expensive moment (not “AI for FDA”)
 
@@ -77,18 +105,18 @@ The capabilities in **Product goals** below are how we **grow** after the core b
 
 ## Product goals (what the wedge becomes)
 
-These are the **goals of the project** as the product matures—from the first credible wedge to a fuller FDA regulatory agent. The **end-state vision** is an FDA regulatory agent for device teams, but only by extending this trust-first core in stages. They are **sequenced ambitions**, not a promise to ship everything at once; implementation order follows **[docs/PRODUCT_ROADMAP.md](docs/PRODUCT_ROADMAP.md)** and **[backend/README.md](backend/README.md)**.
+These are **sequenced ambitions**—from today’s engines to the **human-supervised agentic platform** and **living evidence graph** described above—not a promise to ship everything at once. Order follows **[docs/PRODUCT_ROADMAP.md](docs/PRODUCT_ROADMAP.md)** and **[backend/README.md](backend/README.md)**.
 
-- **Predicate matching** — Similar devices, product codes, and guidance grounded in public FDA data and structured signals.
-- **Evidence-gap analysis** — Deterministic, citation-backed gap suggestions (Layer 4), not opaque scores.
-- **Submission work-product acceleration** — Faster assembly of the **artifacts** RA teams need (memos, gap lists, exports), without claiming to replace judgment.
-- **Regulatory team workflow replacement** — For **specific pre-submission tasks** only (e.g. predicate shortlist, gap review, intake), not full QMS or “the whole submission.”
+- **Predicate strategy** — Similar devices, product codes, and guidance grounded in public FDA data and structured signals; evolve toward an explicit **predicate strategy table** with human-selected candidates.
+- **Evidence-gap analysis** — Deterministic, citation-backed gap suggestions (Layer 4), feeding the **Evidence Planning / Gap** agents—not opaque scores.
+- **Submission readiness acceleration** — Memos, gap lists, **eSTAR-oriented readiness maps**, and exports; human sign-off on anything filing-facing.
+- **Workflow depth (not QMS replacement)** — Orchestrated pre-submission tasks (intake → match → gaps → readiness) inside the product; **not** full QMS or unsupervised filing.
 - **Predicate intelligence** — Deeper comparators, provenance, and explainability around predicate choice over time.
-- **Reusable evidence maps** — Structured links between device narrative, standards, guidance, and prior art that teams can reuse across projects.
-- **Submission drafting support** — Assisted drafting **with** citations and human review—not unsupervised generative filings.
-- **Internal collaboration / review workflow** — Comments, approvals, and audit-friendly handoffs inside the product surface.
-- **Eventually integrations** — e.g. eQMS, PLM, document stores, and consultant tooling—**after** the core wedge is proven.
-- **Long-term product end-state** — A trustworthy FDA regulatory agent for med-device workflows, grounded in citations, explicit limits, and human sign-off (not autonomous regulatory decision-making).
+- **Living evidence graph** — Structured links among narrative, claims, standards, guidance, predicates, requirements/tests (phased); reuse across projects.
+- **Structured document support (later)** — Assisted drafting **with** citations, schema-bound outputs, and human review—not unconstrained generative filings.
+- **Internal collaboration / review workflow** — Comments, approvals, audit-friendly handoffs; mandatory review gates for pathway and readiness conclusions.
+- **Eventually integrations** — e.g. eQMS, PLM, document stores, consultant tooling—**after** the core wedge is proven.
+- **Long-term end-state** — The full **agent map** (see above): intake through eSTAR readiness packaging, **traceability-first**, citations explicit, **no autonomous FDA submission or clearance claims**.
 
 ## Retrieval: pg_trgm now, semantic search later (recorded decision)
 
@@ -100,7 +128,7 @@ These are the **goals of the project** as the product matures—from the first c
 
 ## North-star product: execution and differentiation (reference)
 
-This section records what a **mature, defensible RegBuddy** should look like—not a commitment to build everything at once, but a checklist for **execution** and **differentiation** as the product hardens. Implementation still follows **[docs/PRODUCT_ROADMAP.md](docs/PRODUCT_ROADMAP.md)** and the phased backend work in **[backend/README.md](backend/README.md)**.
+This section records what a **mature, defensible** human-supervised **agentic readiness platform** should look like—not a commitment to build everything at once, but a checklist for **execution** and **differentiation** as the product hardens. Implementation still follows **[docs/PRODUCT_ROADMAP.md](docs/PRODUCT_ROADMAP.md)** and **[backend/README.md](backend/README.md)**.
 
 **Wedge and proof**
 
@@ -142,30 +170,21 @@ This section records what a **mature, defensible RegBuddy** should look like—n
 - **Export** — A **PDF or structured document** the RA lead can attach to a review or filing package is often what makes the product feel “real”; plan it as part of the wedge, not an afterthought.
 - **Who touches what** — **Pilot users:** mostly **app + export**. **Engineering and integrations:** **API**. **Consultant channel:** often starts like pilots; some later want **API or bulk** workflows.
 
-## Document upload intake (MVP; planned—not implemented yet)
+## Document upload intake (implemented; deepen over time)
 
-Regulatory teams rarely keep everything in two paste boxes. The product should accept **uploaded files** (e.g. PDF, DOCX) as part of the **MVP wedge**, not only as a later enterprise feature.
+**Today:** `POST /intakes` and document upload (`PDF`/`DOCX`) feed **`combined_text`** and the same **L2 → L3 → L4** pipelines as paste/API text (see **[backend/README.md](backend/README.md)** and **`/pilot`**).
 
 **Which “layer” is this?**
 
 - **Not L1.** L1 is **FDA-side reference data** (510(k) metadata, guidance, public corpora you ingest operationally).
-- **Intake (user submission capture)** — the same bucket the roadmap calls **“Intake + report”**: how the **customer’s** device narrative enters the system. Upload is an **intake** capability that **feeds** existing **L2** feature extraction and **L3** match (and later **L4** gap/report), after files are turned into **normalized text**.
-- Architecturally: **parse → text → same `extract_from_text` / device-match pipeline** as today, so scoring and explainability stay one code path.
+- **Intake (user submission capture)** — how the **customer’s** device narrative enters the system; uploads are normalized to text for **feature extraction**, **match**, and **evidence gaps**.
+- **Next for agentic MVP:** structured **device profile** fields (not only one blob), per-document typing, clearer **provenance**, and optional **OCR** policy for scan-only PDFs.
 
-**When to build it (inside MVP)**
+**Hardening still matters:** file limits, MIME allowlists, malware scanning in production, tenant isolation, retention/deletion—see **[docs/S3_DATA_LIFECYCLE.md](docs/S3_DATA_LIFECYCLE.md)**.
 
-- **Include in MVP scope**, but **sequence** it so you do not fork business logic:
-  1. **Text path** (paste + API) is stable and trusted enough to demo.
-  2. **Upload path** reuses that path: extract text from PDF/DOCX, optional simple section tags, then call the **same** backend flow.
-  3. **Hardening**: file size limits, allowed MIME types, **scanned PDF / OCR** policy (explicit “needs OCR” or deferred), **malware scanning** for production, retention and **tenant isolation** when auth exists, and **provenance** (filename, hash, storage URI) aligned with patterns already used for **source documents** in the backend ETL.
-- **Defer** fancy structure (auto-map DHF vs IFU vs risk file) until the plain “upload → extract → match/gap” loop works for pilots.
+- **Defer** rich auto-mapping (DHF vs IFU vs risk file classification) until the **structured profile + workflow** loop is stable for pilots.
 
-**API / product shape (for later implementation)**
-
-- **Multipart upload** or **pre-signed object upload** → server-side text extraction → **single combined text** (or ordered sections) passed to match/features endpoints (or a dedicated **`POST /submission/intake`** that returns an `intake_id` and normalized text for follow-on calls).
-- **UI:** upload alongside paste; show **which sources** were parsed and **extraction warnings** (empty PDF, encryption, scan-only).
-
-## Layer 4 — evidence gaps (planned; rule-based grounding)
+## Layer 4 — evidence gaps (v1 implemented; deepen over time)
 
 **L4** is the **grounding / rule-maker** layer: **deterministic rules** over structured **Layer 2** signals (and optional **Layer 3** context) produce **evidence-gap** findings with **stable rule ids**, a **versioned rule pack**, and **citations** to guidance or extracted evidence—not opaque scores and not “magic” generative answers. That matches **Trust as the product** above (auditable, human-in-the-loop review). A future **export** (PDF or structured report) should bundle **L3 match results + L4 gaps + versions** for the wedge. Product layer map and sequencing: **[docs/PRODUCT_ROADMAP.md](docs/PRODUCT_ROADMAP.md)**. L4 API, **L4+L3 coupling**, and citation expectations: **[docs/L4_EVIDENCE_GAP.md](docs/L4_EVIDENCE_GAP.md)**.
 

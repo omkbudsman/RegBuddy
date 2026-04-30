@@ -22,4 +22,4 @@ RegBuddy uses one **bucket** (see `S3_BUCKET`) with a **logical prefix** (`S3_KE
 - Backups: **Postgres** holds metadata; **S3** holds blobs—backup both for recovery.
 - Document **who** may call tenant delete (API auth + `AUTH_MODE=jwt`).
 
-See also [LIMITS_AND_POSITIONING.md](LIMITS_AND_POSITIONING.md) and [README.md](../README.md) **Gates** (customer data).
+See also [LIMITS_AND_POSITIONING.md](LIMITS_AND_POSITIONING.md) and [README.md](../README.md) **Gates** (customer data). **[Version A vs Version B](PRODUCT_ROADMAP.md#two-product-versions)** product framing lives in [PRODUCT_ROADMAP.md](PRODUCT_ROADMAP.md)—storage patterns must scale with **projects** and audit requirements as Version B ships.
