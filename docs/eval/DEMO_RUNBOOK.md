@@ -8,7 +8,7 @@ Repeatable **Readiness Demo** flow investors / pilots can see live—aligned wit
 
 ## What you say up front
 
-1. RegBuddy is **human-supervised**—no clearance predictions and **no FDA submission automation**.
+1. RegBuddy is **human-supervised**—no clearance predictions; **today’s artifact is triage/export** (human-owned filing actions). Roadmap explicitly includes **human-gated filing assistance** (**Version B**); no **unattended** software-initiated submits.
 2. Ranked 510(k)s are **candidates for RA review**, not the legal predicate.
 3. Gaps are **rule-based suggestions** with citations where available—not an exhaustive FDA checklist.
 

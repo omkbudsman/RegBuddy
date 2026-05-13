@@ -2,7 +2,7 @@
 
 One-page operating dashboard for fundraising readiness across **Trust (A)**, **Data (B)**, and **Money (C)** gates.
 
-**Product end-state context:** RegBuddy’s long-term target is a **human-supervised, agentic FDA 510(k) evidence and submission-readiness platform** (SaMD-first): orchestrated workflows for intake, pathway hypotheses, predicate strategy, evidence planning, gap/readiness analysis, and **eSTAR-oriented packaging**—with a **living evidence graph** for traceability. **No autonomous FDA filing or clearance promises.**
+**Product end-state context:** RegBuddy’s long-term target is a **human-supervised, agentic FDA 510(k) evidence and submission-readiness platform** (SaMD-first): orchestrated workflows for intake, pathway hypotheses, predicate strategy, evidence planning—including **structured RA/QA V&V study expectations** (Version A scaffold)—gap/readiness analysis, **eSTAR-oriented packaging**, coached flow, persisted **traceability**, and eventually **human-gated filing assistance** (**Version B**). **Never** unattended machine submission; **no** autonomous-clearance promises. Detail: **`docs/PRODUCT_ROADMAP.md`**.
 
 We ship this vision as **two versions**—see **[PRODUCT_ROADMAP.md](PRODUCT_ROADMAP.md) § Two product versions**: **Version A (barebones Readiness Demo)** for fast credible demos; **Version B (Agentic Platform MVP)** for workflow + persisted traceability. This dashboard tracks trust/data/commercial prerequisites as **both** versions mature.
 

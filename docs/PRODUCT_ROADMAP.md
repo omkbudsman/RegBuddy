@@ -6,7 +6,7 @@ This document is the **version-controlled** product plan for RegBuddy (also summ
 
 ## North star
 
-**Vision:** A **human-supervised, agentic FDA 510(k) evidence and submission-readiness platform**, **SaMD-first**, expanding to broader software-heavy 510(k)s as the wedge proves out. The product is **not** a generic regulatory chatbot: it is a **workflow** composed of **specialized agents** (intake → pathway hypotheses → predicate strategy → evidence planning → gaps/traceability → eSTAR-oriented readiness → exports), backed by **deterministic rules and citation-grounded retrieval**. **Humans remain accountable** for final regulatory conclusions and filing decisions; we **do not** promise FDA clearance or unsupervised submission to FDA systems.
+**Vision:** A **human-supervised, agentic FDA 510(k) evidence and submission-readiness platform**, **SaMD-first**, expanding to broader software-heavy 510(k)s as the wedge proves out. The product is **not** a generic regulatory chatbot: it is a **workflow** composed of **specialized agents** (intake → pathway hypotheses → predicate strategy → evidence planning → gaps/traceability → eSTAR-oriented readiness → exports → coached packaging toward submit), backed by **deterministic rules and citation-grounded retrieval**. **Humans remain accountable** at every gate: final regulatory conclusions, **explicit approval to file**, and any FDA-facing action are human-owned—we **do not** promise clearance or **unsupervised** machine submission (**no unattended “press go” to FDA**). **Human-gated filing assistance**—bundle validation, completeness prompts, eSTAR-aligned packaging, checklist-driven handoff—is **in scope** as orchestration improves (see Version A / B below).
 
 **Core differentiator:** A **living evidence graph**—persistent structured relationships among device profile elements, claims, software functions, hazards/controls, requirements, V&V evidence, predicate **candidates**, product codes, guidance citations, and submission/readiness sections—so outputs emphasize **traceability**, not loose prose.
 
@@ -22,11 +22,11 @@ We ship **one north-star vision** (human-supervised agentic readiness + evidence
 
 | | **Version A — Readiness Demo (barebones)** | **Version B — Agentic Platform MVP** |
 |---|-------------------------------------------|----------------------------------------|
-| **Goal** | Credible **artifact + demo** fast: predicate candidates, citation-backed gaps, memo/checklist export | **Workflow product**: saved projects, structured profile, pathway hypotheses, predicate selection, evidence plan, eSTAR map UX, human-review records |
-| **Typical surfaces** | `/pilot`, APIs, ZIP + templated **`readiness_memo.md`**, static eSTAR prompts | Multi-step UI + **persisted state**, orchestration over engines |
-| **What exists today** | Most of this already (L3/L4 + intake + export); memo/checklist glue optional | To build: projects/profiles, assessments, review/sign-off, richer UI |
-| **Buyer story** | “See gaps and predicate candidates with sources—here’s your memo.” | “Run the readiness workflow end-to-end inside the product.” |
-| **Moat claim** | Honest **trust** story + eval on engines; narrow workflow claim | Adds **data model + traceability** toward evidence graph |
+| **Goal** | Credible **artifact + demo** fast: predicate candidates, citation-backed gaps, memo/checklist export, plus a first **structured RA/QA evidence-study ledger** (V&V / testing expectations) atop the same spine | **Workflow product**: saved projects, structured profile, pathway hypotheses, predicate selection, evidence plan, **full trace UX**, coached journey through packaging, human-review/sign-off—including **human-gated** filing assistance (never unattended submit) |
+| **Typical surfaces** | `/pilot`, APIs, ZIP + templated **`readiness_memo.md`**, static eSTAR prompts, companion **study-ledger** export | Multi-step UI + **persisted state**, orchestration over engines |
+| **What exists today** | Most engines (L3/L4 + intake + export); memo/checklist; **study ledger** = to build | To build: projects/profiles, graph/trace UX, coached submit path, richer UI |
+| **Buyer story** | “See gaps, predicates with sources—and a draft list of QA/RA V&V / study expectations you can reconcile.” | “Walk the submission in the product—with trace links, sign-offs, and human-owned last mile to FDA.” |
+| **Moat claim** | Honest **trust** story + eval on engines; actionable RA/QA-shaped exports | Adds **persisted traceability**, workflow depth, repeatable coached filing prep |
 
 Version A is **not** a downgrade—it is the **fast wedge** that proves engine value. Version B is where **repeatable revenue and the graph** compound.
 
@@ -46,10 +46,24 @@ Version A is **not** a downgrade—it is the **fast wedge** that proves engine v
 6. Generate **evidence plan / checklist** (mapped to guidance where possible)
 7. Surface **missing/partial evidence** (deterministic rules + citations)
 8. Produce **reviewer-style readiness concerns** (retrieval + rules first; optional narrow LLM phrasing later—always citation-bound)
-9. **eSTAR readiness map** (section expectations + attachment checklist; **no claim of filing for the user**)
-10. **Export** regulatory memo / bundle for RA sign-off
+9. **eSTAR readiness map** (section expectations + attachment checklist; human-reviewed completeness)
+10. **Export** regulatory memo / bundle + trace-aware artifacts for RA/QA **sign-off**
+11. **End-to-end submission coach** — Guided steps from intake through packaging (prompts, section mapping, regressions blocked until review gates clear); citations and versions preserved throughout
+12. **Human-gated filing assist** — Optional tooling to validate bundles, prompt for missing attestations, and prepare handoff for authorized users to execute FDA portal workflows; **never** unattended or software-initiated submit without explicit human triggers and audit trail
 
-**Engineering reality:** Today’s repo delivers **strong building blocks** (L1–L4 + intake + ZIP export); Version B requires **projects/profiles**, **orchestration**, **persisted assessments**, **eSTAR mapping layer**, and **human-review records**—see root README **Agentic product map**.
+### Full traceability UX (sellable bar; explicitly Version B)
+
+Regulatory buyers expect **traceability and reliability**, not prose-only gap lists. Version B targets a **persisted** (Postgres-first) **evidence/trace layer**—the “living evidence graph” in narrow form for the wedge:
+
+| Ideal | Meaning |
+|-------|--------|
+| **Structural links** | Narrative/device profile ↔ **requirements / design inputs** (as modeled) ↔ **risk & hazard controls** ↔ **V&V and evidence records** ↔ **predicate strategy context** ↔ **eSTAR-oriented sections** |
+| **Human sign-off** | Pathway, evidence completeness, pre-file checklist, and export actions recorded with **who / when / what version** |
+| **Reliability posture** | Repro outputs via `rules_version` / extractor versioning; audited changes; regressions surfaced against frozen eval where applicable |
+
+**Gap vs codebase today:** Strong footing on **explainable L3/L4**, **citation anchors**, **version stamping**, **audit hooks** on intakes—not yet **submission-wide trace matrices**, interactive trace UI, or full requirement–risk–test graph persistence. That delta is deliberate **Version B** work, not optional polish.
+
+**Engineering reality:** Today’s repo delivers **strong building blocks** (L1–L4 + intake + ZIP export). Version B adds **projects/canonical profiles**, **orchestrated coached flow**, persisted **trace graph** data model, richer **assessments** and **human-review/sign-off** records, and **human-gated filing assist**—see root **`README`** **Agentic product map**.
 
 ---
 
@@ -61,15 +75,17 @@ Same as the historical **“Ultra-thin MVP”** label: use when you need a **cre
 
 - Existing **`/pilot`** or scripted calls: create intake → upload/paste → **`/device-match`** → **`/device/evidence-gaps`**.
 - One **export** that bundles: match JSON, gaps JSON, versions—and a generated **`readiness_memo.md`** (or PDF) filled from those payloads **plus** a **static** list of eSTAR-relevant sections / attachment prompts (no interactive map UI required).
+- **Structured RA/QA evidence-study ledger** (first slice)—a **single, exportable companion artifact** (e.g. Markdown + machine-readable JSON/tabular sibling) scoped for **SaMD-heavy 510(k) readiness**, not exhaustive legal doctrine. Intended to read closer to RA/QA expectations than ad hoc gap bullets alone: **line-oriented** expectations such as IQ/OQ/PQ-*or-equivalent* where applicable, SOUP/software verification–validation cues, clinical vs non-clinical verification framing, CSA / cybersecurity verification posture where triggered, IEC 62366-1-aligned **usability validation** cues, labeling / IFU verification expectations—**templated and ranked** from **product code**, **Layer 2/4 signals**, **predicate-informed** context (with citations to guidance/policy where feasible). Ships **above** current Layer 4 as structured synthesis + templates—**deterministic-first**; optional narrow LLM phrasing only schema-bound and reviewable later.
 - Copy and disclaimers aligned with **[LIMITS_AND_POSITIONING.md](LIMITS_AND_POSITIONING.md)**.
 
-**Out of scope (explicitly deferred to Version B)**
+**Out of scope for Version A (deferred)**
 
-- Regulatory pathway classifier, human-review persistence, graph database, structured canonical profile beyond today’s text/features, document-generation agents.
+- Persisted pathway **locking** workflows, interactive **trace graph** UI, and **coach-orchestration** through filing handoff (**Version B**).
+- Fully autonomous drafting of SRS/SDH/trace matrices and **unattended** FDA submissions (**later**—always human-gated for filing).
 
 **Time order-of-magnitude (solo)**
 
-- **~15–30 focused hours** often suffices for a **first memo-from-JSON + checklist** pipeline—roughly **2–6 calendar weeks** at **6–8 hrs/week**.
+- **~15–30 focused hours** often suffices for a **first memo-from-JSON + checklist** pipeline; add time for the first **study-ledger** export—roughly **2–8 calendar weeks** at **6–8 hrs/week** depending on breadth.
 - A **weekend spike** (~8–12 hrs) can produce an **internal-only** demo using existing ZIP export + templated Markdown.
 
 ---
@@ -123,9 +139,9 @@ All three directions agree on the **wedge**: **SaMD + 510(k)**, **evidence gaps 
 ## Synthesized next steps (minimize wasted build)
 
 1. **Trust gate (first):** small **eval** set + **limits** doc; deepen **L4** (rules + citation shape) and **L3** (predicate strategy narrative)—see root README **Gates** and **Core bet**.
-2. **Agentic MVP spine:** **device project + canonical profile** persistence; thin orchestration over existing `device-match` / `evidence-gaps`; **eSTAR readiness map** + memo export; **human review** records for pathway/readiness—before broad doc-generation agents.
+2. **Agentic MVP spine (Version B):** **device project + canonical profile** persistence; **persisted trace layer** (requirement ↔ risk ↔ V&V ↔ eSTAR mapping); coached workflow over `device-match` / `evidence-gaps` / **study ledger**; **eSTAR readiness map** + exports; **human review/sign-off** records; **human-gated filing assist**—before broad unconstrained doc-generation agents.
 3. **Data gate:** **auth**, **tenancy**, **audit**, **S3 lifecycle** for user vs FDA objects—before treating customer uploads as production-grade.
-4. **Money gate:** **workflow UI** (dashboard → intake → pathway → predicates → checklist → gaps → eSTAR → export), pilot packaging tied to **measured** outcomes.
+4. **Money gate:** **workflow UI** (dashboard → intake → pathway → predicates → checklist → gaps → study ledger → eSTAR → coached packaging → pilot packaging), tied to **measured** outcomes.
 5. **AI request letters:** either **prioritize ingestion + labeling** or **defer** and use guidance + 510(k) text as a weaker proxy for reviewer-concern proxies.
 6. **Defer Neo4j / Airflow** until a **proven** need (see sections below); ship **evidence graph** edges in Postgres first.
 7. **Intake** exists; **expand** structured fields + provenance (sectioning, OCR policy) as the agentic workflow demands—not before project/profile exists.

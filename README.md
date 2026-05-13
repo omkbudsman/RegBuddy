@@ -2,7 +2,7 @@
 
 Backend and tooling for **human-supervised, agentic FDA 510(k) evidence and submission-readiness**—starting **SaMD-first**, with room to broaden across software-heavy 510(k)s as the wedge proves out.
 
-**What we ingest and reason over:** public FDA-related data (510(k) metadata and summaries, classifications, guidance), plus **customer intake** (text and uploads). **What we ship toward:** not a chatbot—a **structured workflow** where specialized agents support intake normalization, pathway hypotheses, predicate strategy, evidence planning, gap analysis, traceability checks, eSTAR-oriented readiness mapping, and exports. **Final regulatory conclusions and any FDA filing actions stay human-owned**; we do **not** promise clearance or automate FDA submission.
+**What we ingest and reason over:** public FDA-related data (510(k) metadata and summaries, classifications, guidance), plus **customer intake** (text and uploads). **What we ship toward:** not a chatbot—a **structured workflow** where specialized agents support intake normalization, pathway hypotheses, predicate strategy, evidence planning—including **structured RA/QA-aligned V&V / study-expectation outputs**—gap analysis, **traceability** checks, eSTAR-oriented readiness mapping, coached packaging, exports, and (on the **human-gated** path) **supervised filing assistance** (prep, validation prompts, bundle handoff). **Final regulatory conclusions and every FDA-facing action stay human-owned**; we do **not** promise clearance or **unsupervised/automated** FDA submission (**no unattended “software files for you”**). See **`docs/LIMITS_AND_POSITIONING.md`** and **`docs/PRODUCT_ROADMAP.md`** for Version A vs B sequencing.
 
 The **core differentiator over time** is a **living evidence graph**: traceable links among device narrative, claims, software functions, hazards/controls, requirements, verification/validation evidence, predicate devices, product codes, guidance citations, and submission sections—so the system maintains **structured traceability**, not only prose.
 
@@ -28,8 +28,8 @@ That document is the long-lived reference for what we are building and why.
 
 RegBuddy is intentionally described as **two shippable products** under one vision—see **[docs/PRODUCT_ROADMAP.md](docs/PRODUCT_ROADMAP.md) § Two product versions** for the full table.
 
-- **Version A — Readiness Demo (barebones):** intake → match → evidence gaps → export + templated **memo / static eSTAR checklist**; fastest path to a **real demo** (most engines already exist).
-- **Version B — Agentic Platform MVP:** saved **projects**, structured **device profile**, **pathway** hypotheses, **predicate selection**, evidence plan, **eSTAR map** UX, **human-review** records, and orchestration toward the **evidence graph**.
+- **Version A — Readiness Demo (barebones):** intake → match → evidence gaps → export + templated **memo / static eSTAR checklist** + **planned: structured RA/QA evidence-study ledger** (V&V/testing expectations scaffold); fastest path to a **real demo** (engines exist; ledger is roadmap—see roadmap).
+- **Version B — Agentic Platform MVP:** saved **projects**, structured **device profile**, persisted **trace UX** (narrative ↔ requirements ↔ risk ↔ V&V ↔ sections), **pathway** hypotheses, **predicate selection**, evidence plan, **eSTAR map** UX, **human-review/sign-off**, **submission coach**, and **human-gated filing assist**—still **never** unattended submit.
 
 Pitch **Version A** as the **proof** of engine + trust; **Version B** as the **repeatable workflow + moat**.
 
@@ -40,13 +40,14 @@ These capabilities are **targets**, sequenced in **[docs/PRODUCT_ROADMAP.md](doc
 1. **Device Intake Agent** — Collect structured fields (intended use, indications, description, claims, software functions, populations, setting, risk/cyber context) and uploads; output a **canonical device profile** object with provenance (asserted vs extracted).
 2. **Regulatory Pathway Agent** — Hypotheses for regulation, SaMD/device software likelihood, and pathway suggestions (510(k), De Novo, PMA, exempt, enforcement discretion, non-device/CDS-style exclusions) with rationale, confidence, and open questions—**human review required** before treating any conclusion as final.
 3. **Predicate Discovery Agent** — Search 510(k) records and classifications; rank **predicate candidates** using explicit dimensions (e.g. intended use, indications, technology, claims/workflow, product code, precedent signals)—outputs a **predicate strategy table**, not a legal predicate determination.
-4. **Evidence Planning Agent** — From profile + predicate strategy, produce evidence categories (software documentation, risk management, V&V, cybersecurity, HF/usability, labeling, clinical/performance, predicate comparison) with **required / partial / missing** status and links to guidance or rationale.
+4. **Evidence Planning Agent** — From profile + predicate strategy, produce evidence categories (software documentation, risk management, V&V, cybersecurity, HF/usability, labeling, clinical/performance, predicate comparison) with **required / partial / missing** status and links to guidance or rationale. Surfaces **Version A** outputs as a structured **study-ledger artifact** line-oriented toward RA/QA (IQ/OQ/PQ-equivalents where applicable, SOUP, CSA, usability validation, labeling V&V, clinical vs non-clinical verification)—templated/deterministic-first.
 5. **Document Generation Agents (later)** — Draft **structured** artifacts (SRS/SDS/trace matrices, cyber summaries, labeling drafts, etc.) tied to IDs in the graph—not unconstrained generic prose.
 6. **Traceability & Consistency Agent** — Check claim, predicate, requirement, risk-control-V&V, cyber, and evidence sufficiency consistency; severity-tiered gaps; **eSTAR readiness** checks as structured outputs.
-7. **eSTAR Packaging / Readiness Agent** — Map evidence and drafts to **eSTAR-style** section expectations; attachment checklist; readiness report—**no claim of submitting to FDA**; human sign-off on exports.
-8. **Evidence / regulatory knowledge graph** — Persisted relationships backing traceability above (implementation may stay Postgres + JSONB for a long time before any dedicated graph DB). Primary focus of **Version B+**.
+7. **eSTAR Packaging / Submission Coach Agent** — Map evidence and drafts to **eSTAR-style** section expectations; attachment checklist; readiness report; stepwise coach through packaging; **human sign-off on exports**.
+8. **Human-gated Filing Assist** — Optional completeness and bundle-validation tooling and handoffs for authorized users interacting with FDA systems—**explicit human triggers only** (see **`LIMITS_AND_POSITIONING.md`**).
+9. **Evidence / regulatory knowledge graph** — Persisted relationships backing traceability above (implementation may stay Postgres + JSONB for a long time before any dedicated graph DB). Primary focus of **Version B** trace UX.
 
-**Version mapping:** **A** = engines today (`/device-match`, `/device/evidence-gaps`, intake, export) plus memo/checklist glue. **B** = full agent map below as **saved workflow + data model**.
+**Version mapping:** **A** = engines today (`/device-match`, `/device/evidence-gaps`, intake, export) plus memo/checklist glue plus **planned study ledger**. **B** = full coached workflow + persisted trace/submit-assist posture summarized **above**.
 
 ## Core bet: one expensive moment (not “AI for FDA”)
 
@@ -110,13 +111,13 @@ These are **sequenced ambitions**—from today’s engines to the **human-superv
 - **Predicate strategy** — Similar devices, product codes, and guidance grounded in public FDA data and structured signals; evolve toward an explicit **predicate strategy table** with human-selected candidates.
 - **Evidence-gap analysis** — Deterministic, citation-backed gap suggestions (Layer 4), feeding the **Evidence Planning / Gap** agents—not opaque scores.
 - **Submission readiness acceleration** — Memos, gap lists, **eSTAR-oriented readiness maps**, and exports; human sign-off on anything filing-facing.
-- **Workflow depth (not QMS replacement)** — Orchestrated pre-submission tasks (intake → match → gaps → readiness) inside the product; **not** full QMS or unsupervised filing.
+- **Workflow depth (not QMS replacement)** — Orchestrated pre-submission tasks (intake → match → gaps → **study ledger** → readiness → coached packaging → **human-gated filing prep**) inside the product; **not** full QMS or **unattended** filing.
 - **Predicate intelligence** — Deeper comparators, provenance, and explainability around predicate choice over time.
 - **Living evidence graph** — Structured links among narrative, claims, standards, guidance, predicates, requirements/tests (phased); reuse across projects.
 - **Structured document support (later)** — Assisted drafting **with** citations, schema-bound outputs, and human review—not unconstrained generative filings.
 - **Internal collaboration / review workflow** — Comments, approvals, audit-friendly handoffs; mandatory review gates for pathway and readiness conclusions.
 - **Eventually integrations** — e.g. eQMS, PLM, document stores, consultant tooling—**after** the core wedge is proven.
-- **Long-term end-state** — The full **agent map** (see above): intake through eSTAR readiness packaging, **traceability-first**, citations explicit, **no autonomous FDA submission or clearance claims**.
+- **Long-term end-state** — The full **agent map** (see above): intake through coached packaging and **human-gated filing assist**, **traceability-first**, citations explicit—**never** unattended submit or autonomous clearance promises.
 
 ## Retrieval: pg_trgm now, semantic search later (recorded decision)
 

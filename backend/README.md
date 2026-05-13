@@ -1,6 +1,6 @@
 # RegBuddy Layer 2 — Backend
 
-PostgreSQL + FastAPI + Alembic + S3-compatible storage serving a **human-supervised agentic 510(k) readiness** vision (see **[../docs/PRODUCT_ROADMAP.md](../docs/PRODUCT_ROADMAP.md)**): **Version A** = engines + intake + ZIP export (includes **`readiness_memo.md`** + **`estar_checklist_static.md`**); **Version B** = full workflow MVP on top. Today’s backend emphasizes **openFDA ingestion** (510(k) metadata + classifications), **510(k) summary PDF fetch/parse**, **seed-driven FDA guidance ingestion**, and **retrieval + rule APIs** (device match via `pg_trgm`, Layer 2 features, Layer 4 evidence gaps). **Project orchestration and evidence-graph persistence** target Version B.
+PostgreSQL + FastAPI + Alembic + S3-compatible storage serving a **human-supervised agentic 510(k) readiness** vision (see **[../docs/PRODUCT_ROADMAP.md](../docs/PRODUCT_ROADMAP.md)**): **Version A** = engines + intake + ZIP export (includes **`readiness_memo.md`** + **`estar_checklist_static.md`**); **planned** companion **study ledger** artifact (RA/QA V&V expectations scaffold). **Version B** = coached workflow MVP, persisted **trace UX**, human-gated filing assist—not unattended submit. Today’s backend emphasizes **openFDA ingestion** (510(k) metadata + classifications), **510(k) summary PDF fetch/parse**, **seed-driven FDA guidance ingestion**, and **retrieval + rule APIs** (device match via `pg_trgm`, Layer 2 features, Layer 4 evidence gaps). **Project orchestration and evidence-graph persistence** target Version B.
 
 ## Product roadmap
 
