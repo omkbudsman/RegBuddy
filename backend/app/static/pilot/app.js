@@ -190,4 +190,112 @@
       logErr(e);
     }
   };
+
+  $("btnCreateProject").onclick = async () => {
+    try {
+      const body = { name: $("projectName").value, ...tenantField() };
+      const r = await fetch(`${apiBase()}/v2/projects`, {
+        method: "POST",
+        headers: { ...headers(), "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.detail || r.statusText);
+      $("projectId").value = j.id;
+      $("btnV2Intake").disabled = false;
+      setOut(j);
+    } catch (e) {
+      logErr(e);
+    }
+  };
+
+  $("btnV2Intake").onclick = async () => {
+    const pid = $("projectId").value.trim();
+    if (!pid) return;
+    try {
+      const body = {
+        ...tenantField(),
+        paste_text: [$("intendedUse").value, $("deviceDesc").value].filter(Boolean).join("\n"),
+        fields: {
+          intended_use: $("intendedUse").value,
+          device_description: $("deviceDesc").value,
+        },
+      };
+      const r = await fetch(`${apiBase()}/v2/projects/${encodeURIComponent(pid)}/intake`, {
+        method: "POST",
+        headers: { ...headers(), "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.detail || r.statusText);
+      $("btnV2Run").disabled = false;
+      setOut(j);
+    } catch (e) {
+      logErr(e);
+    }
+  };
+
+  $("btnV2Run").onclick = async () => {
+    const pid = $("projectId").value.trim();
+    if (!pid) return;
+    try {
+      const q = new URLSearchParams(tenantField());
+      const r = await fetch(`${apiBase()}/v2/projects/${encodeURIComponent(pid)}/run?${q}`, {
+        method: "POST",
+        headers: headers(),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.detail || r.statusText);
+      $("btnV2Review").disabled = false;
+      setOut(j);
+    } catch (e) {
+      logErr(e);
+    }
+  };
+
+  $("btnV2Review").onclick = async () => {
+    const pid = $("projectId").value.trim();
+    if (!pid) return;
+    try {
+      const sections = ["executive_summary", "predicate_strategy", "evidence_gaps"];
+      const results = [];
+      for (const section_key of sections) {
+        const r = await fetch(`${apiBase()}/v2/projects/${encodeURIComponent(pid)}/review`, {
+          method: "POST",
+          headers: { ...headers(), "Content-Type": "application/json" },
+          body: JSON.stringify({ section_key, action: "accept", ...tenantField() }),
+        });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(j.detail || r.statusText);
+        results.push(j);
+      }
+      $("btnV2Export").disabled = false;
+      setOut(results);
+    } catch (e) {
+      logErr(e);
+    }
+  };
+
+  $("btnV2Export").onclick = async () => {
+    const pid = $("projectId").value.trim();
+    if (!pid) return;
+    try {
+      const q = new URLSearchParams(tenantField());
+      const url = `${apiBase()}/v2/projects/${encodeURIComponent(pid)}/export?${q}`;
+      const r = await fetch(url, { method: "GET", headers: headers() });
+      if (!r.ok) {
+        const j = await r.json().catch(() => ({}));
+        throw new Error(j.detail || r.statusText);
+      }
+      const blob = await r.blob();
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `regbuddy-v2-packet-${pid.slice(0, 8)}.zip`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      setOut({ ok: true, exported_bytes: blob.size });
+    } catch (e) {
+      logErr(e);
+    }
+  };
 })();

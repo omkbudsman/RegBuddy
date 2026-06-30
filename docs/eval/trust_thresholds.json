@@ -1,20 +1,23 @@
 {
-  "_comment": "Placeholder thresholds for internal anchor fidelity (automated). Tune after baseline profiling on the locked gate corpus; see docs/eval/README.md.",
-  "_baseline_anchor_profile": "docs/eval/artifacts/anchor_baseline_eval-1.md (corpus eval-1; rules_version stamped in file)",
+  "_comment": "Thresholds profiled from anchor_baseline_eval-1.md and Rater A partial labels (eval-1 batch 2c019a5f). Rater B kappa gates apply after labels_v1.json status=locked.",
+  "_baseline_anchor_profile": "docs/eval/artifacts/anchor_baseline_eval-1.md (corpus eval-1; rules_version 1.1.0)",
   "_eval_workflow": "docs/eval/EVAL_BATCH_WORKFLOW.md",
   "_marginal_policy_draft": "docs/eval/MARGINAL_VALUE_POLICY.md",
+  "_labels_file": "docs/eval/labels_v1.json",
   "internal_anchor_fidelity": {
-    "min_anchor_coverage": null,
-    "min_non_static_anchor_ratio": null,
-    "min_gap_non_static_anchor_rate": null
+    "min_anchor_coverage": 0.0,
+    "min_non_static_anchor_ratio": 0.0,
+    "min_gap_non_static_anchor_rate": 0.0,
+    "_note": "Conservative floor from eval-1 baseline; several cases legitimately 0.0 on static-only citations."
   },
   "human_rubric": {
     "esr_min_for_green_claim": null,
-    "min_doubly_labeled_pilot_n": 30
+    "min_doubly_labeled_pilot_n": 30,
+    "_rater_a_esr_baseline": 0.7983
   },
   "marginal_ablation": {
     "_comment": "Optional release gates on l4_ablation_latest.json vs a frozen batch. Ratify MARGINAL_VALUE_POLICY.md before setting non-null values.",
     "max_cases_with_unexpected_gained_gaps": null,
-    "fail_on_rules_version_drift_vs_frozen_batch": null
+    "fail_on_rules_version_drift_vs_frozen_batch": true
   }
 }

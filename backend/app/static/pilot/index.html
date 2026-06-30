@@ -61,6 +61,22 @@
   </section>
 
   <section class="card">
+    <h2>V2 — Predicate + gap packet</h2>
+    <p class="muted">Project workflow: intake → run → review → export</p>
+    <label>Project name</label>
+    <input type="text" id="projectName" value="Pilot SaMD project" />
+    <div class="row">
+      <button type="button" id="btnCreateProject">1. Create project</button>
+      <button type="button" id="btnV2Intake" disabled>2. Submit intake</button>
+      <button type="button" id="btnV2Run" disabled>3. Run packet</button>
+      <button type="button" id="btnV2Review" disabled>4. Accept sections</button>
+      <button type="button" id="btnV2Export" disabled>5. Export ZIP</button>
+    </div>
+    <label>Project ID</label>
+    <input type="text" id="projectId" readonly placeholder="Create a project first" />
+  </section>
+
+  <section class="card">
     <h2>Output</h2>
     <pre id="out"></pre>
   </section>

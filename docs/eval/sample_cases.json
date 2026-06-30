@@ -291,15 +291,49 @@
     }
   },
   {
-    "id": "case_cyber_buzzwords_sbom_cve_01",
+    "id": "case_dental_imaging_viewer_01",
     "corpus_version": "eval-1",
     "split": "dev",
-    "stratification": "network_cyber",
-    "intended_use": "Hospital dashboard software intended to aggregate infusion pump alarm telemetry for nurse supervisors.",
-    "device_description": "Web portal pulls TLS 1.2 REST feeds over the internet from ward gateways; hosted on a cloud dashboard service; SBOM maintained in spreadsheet; CVE monitoring quarterly; pen test report referenced but threat model attachment missing.",
+    "stratification": "software_heavy",
+    "intended_use": "Display and annotate dental radiographs for licensed dentists.",
+    "device_description": "Desktop viewer software with DICOM import, measurement tools, and IEC 62304 lifecycle documentation.",
+    "expect": {
+      "expect_software_mentioned": true,
+      "expect_standards_extracted": true
+    }
+  },
+  {
+    "id": "case_wearable_fall_detection_01",
+    "corpus_version": "eval-1",
+    "split": "challenge",
+    "stratification": "ai_ml",
+    "intended_use": "Detect falls in elderly home care patients.",
+    "device_description": "Wearable accelerometer streams to phone app; on-device ML classifier alerts caregivers via cloud API.",
     "expect": {
       "expect_network_signals": true,
+      "expect_ai_ml": true
+    }
+  },
+  {
+    "id": "case_ehr_cdss_alert_01",
+    "corpus_version": "eval-1",
+    "split": "dev",
+    "stratification": "ai_ml",
+    "intended_use": "Provide clinical decision support alerts within hospital EHR workflow.",
+    "device_description": "Rules engine and software module rank drug interaction severity; integrates via HL7 FHIR.",
+    "expect": {
       "expect_software_mentioned": true
+    }
+  },
+  {
+    "id": "case_negative_stainless_forceps_01",
+    "corpus_version": "eval-1",
+    "split": "locked_gate",
+    "stratification": "negative_hardware",
+    "intended_use": "Grasp tissue during surgical procedures.",
+    "device_description": "Reusable stainless steel forceps, non-software device.",
+    "expect": {
+      "expect_software_mentioned": false
     }
   }
 ]

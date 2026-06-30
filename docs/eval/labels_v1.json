@@ -1,0 +1,1337 @@
+{
+  "version": 1,
+  "locked_at": "2026-06-30T07:01:18.664646+00:00",
+  "batch_id": "batch_20260430T030735Z_2c019a5f",
+  "corpus_id": "eval-1",
+  "rules_version": "1.1.0",
+  "extractor_version": "1.0.0",
+  "rater_a_id": "rater_a",
+  "rater_b_id": null,
+  "status": "rater_a_partial",
+  "counts": {
+    "total_rows": 119,
+    "rater_a_labeled": 119,
+    "rater_b_labeled": 0,
+    "doubly_labeled": 0,
+    "needs_reconciliation": 0,
+    "pending_rater_a": 26
+  },
+  "metrics": {
+    "cohen_kappa_sufficient": null,
+    "esr_rater_a": 0.7983,
+    "far_rater_a": null,
+    "esr_final": null
+  },
+  "labels": [
+    {
+      "review_id": "case_ai_ml_phrasing__L4-AIML-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_ai_ml_phrasing",
+        "gap_id": "L4-AIML-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_ai_ml_phrasing__L4-HF-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_ai_ml_phrasing",
+        "gap_id": "L4-HF-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_ai_ml_phrasing__L4-PRED-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_ai_ml_phrasing",
+        "gap_id": "L4-PRED-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_ai_ml_phrasing__L4-STD-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_ai_ml_phrasing",
+        "gap_id": "L4-STD-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_ai_ml_phrasing__L4-SWVER-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_ai_ml_phrasing",
+        "gap_id": "L4-SWVER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_cloud_derm_followup_ml_01__L4-AIML-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_cloud_derm_followup_ml_01",
+        "gap_id": "L4-AIML-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_cloud_derm_followup_ml_01__L4-HF-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_cloud_derm_followup_ml_01",
+        "gap_id": "L4-HF-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_cloud_derm_followup_ml_01__L4-NET-CYBER-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_cloud_derm_followup_ml_01",
+        "gap_id": "L4-NET-CYBER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_cloud_derm_followup_ml_01__L4-NET-CYBER-001__1",
+      "rater_a": {
+        "sufficient_ynu": "no",
+        "case_id": "case_cloud_derm_followup_ml_01",
+        "gap_id": "L4-NET-CYBER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "no"
+    },
+    {
+      "review_id": "case_cloud_derm_followup_ml_01__L4-PRED-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_cloud_derm_followup_ml_01",
+        "gap_id": "L4-PRED-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_cloud_derm_followup_ml_01__L4-STD-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_cloud_derm_followup_ml_01",
+        "gap_id": "L4-STD-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_cloud_derm_followup_ml_01__L4-SWVER-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_cloud_derm_followup_ml_01",
+        "gap_id": "L4-SWVER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_cloud_pulse_ox_home_01__L4-HF-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_cloud_pulse_ox_home_01",
+        "gap_id": "L4-HF-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_cloud_pulse_ox_home_01__L4-NET-CYBER-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_cloud_pulse_ox_home_01",
+        "gap_id": "L4-NET-CYBER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_cloud_pulse_ox_home_01__L4-NET-CYBER-001__1",
+      "rater_a": {
+        "sufficient_ynu": "no",
+        "case_id": "case_cloud_pulse_ox_home_01",
+        "gap_id": "L4-NET-CYBER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "no"
+    },
+    {
+      "review_id": "case_cloud_pulse_ox_home_01__L4-PRED-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_cloud_pulse_ox_home_01",
+        "gap_id": "L4-PRED-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_cloud_pulse_ox_home_01__L4-STD-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_cloud_pulse_ox_home_01",
+        "gap_id": "L4-STD-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_cloud_pulse_ox_home_01__L4-SWVER-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_cloud_pulse_ox_home_01",
+        "gap_id": "L4-SWVER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_ecg_viewer_standards_01__L4-PRED-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_ecg_viewer_standards_01",
+        "gap_id": "L4-PRED-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_ecg_viewer_standards_01__L4-SWVER-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_ecg_viewer_standards_01",
+        "gap_id": "L4-SWVER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_embedded_ventilator_control_01__L4-HF-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_embedded_ventilator_control_01",
+        "gap_id": "L4-HF-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_embedded_ventilator_control_01__L4-NET-CYBER-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_embedded_ventilator_control_01",
+        "gap_id": "L4-NET-CYBER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_embedded_ventilator_control_01__L4-NET-CYBER-001__1",
+      "rater_a": {
+        "sufficient_ynu": "no",
+        "case_id": "case_embedded_ventilator_control_01",
+        "gap_id": "L4-NET-CYBER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "no"
+    },
+    {
+      "review_id": "case_embedded_ventilator_control_01__L4-PRED-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_embedded_ventilator_control_01",
+        "gap_id": "L4-PRED-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_embedded_ventilator_control_01__L4-STD-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_embedded_ventilator_control_01",
+        "gap_id": "L4-STD-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_embedded_ventilator_control_01__L4-SWVER-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_embedded_ventilator_control_01",
+        "gap_id": "L4-SWVER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_infusion_pump_firmware_software_01__L4-HF-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_infusion_pump_firmware_software_01",
+        "gap_id": "L4-HF-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_infusion_pump_firmware_software_01__L4-NET-CYBER-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_infusion_pump_firmware_software_01",
+        "gap_id": "L4-NET-CYBER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_infusion_pump_firmware_software_01__L4-NET-CYBER-001__1",
+      "rater_a": {
+        "sufficient_ynu": "no",
+        "case_id": "case_infusion_pump_firmware_software_01",
+        "gap_id": "L4-NET-CYBER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "no"
+    },
+    {
+      "review_id": "case_infusion_pump_firmware_software_01__L4-PRED-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_infusion_pump_firmware_software_01",
+        "gap_id": "L4-PRED-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_infusion_pump_firmware_software_01__L4-STD-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_infusion_pump_firmware_software_01",
+        "gap_id": "L4-STD-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_infusion_pump_firmware_software_01__L4-SWVER-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_infusion_pump_firmware_software_01",
+        "gap_id": "L4-SWVER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_insulin_dose_advisor_ml_01__L4-AIML-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_insulin_dose_advisor_ml_01",
+        "gap_id": "L4-AIML-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_insulin_dose_advisor_ml_01__L4-CLIN-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_insulin_dose_advisor_ml_01",
+        "gap_id": "L4-CLIN-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_insulin_dose_advisor_ml_01__L4-HF-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_insulin_dose_advisor_ml_01",
+        "gap_id": "L4-HF-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_insulin_dose_advisor_ml_01__L4-PRED-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_insulin_dose_advisor_ml_01",
+        "gap_id": "L4-PRED-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_insulin_dose_advisor_ml_01__L4-STD-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_insulin_dose_advisor_ml_01",
+        "gap_id": "L4-STD-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_insulin_dose_advisor_ml_01__L4-SWVER-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_insulin_dose_advisor_ml_01",
+        "gap_id": "L4-SWVER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_ivd_qc_analyzer_standards_01__L4-CLIN-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_ivd_qc_analyzer_standards_01",
+        "gap_id": "L4-CLIN-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_ivd_qc_analyzer_standards_01__L4-PRED-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_ivd_qc_analyzer_standards_01",
+        "gap_id": "L4-PRED-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_ivd_qc_analyzer_standards_01__L4-SWVER-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_ivd_qc_analyzer_standards_01",
+        "gap_id": "L4-SWVER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_messy_drug_library_pump_01__L4-HF-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_messy_drug_library_pump_01",
+        "gap_id": "L4-HF-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_messy_drug_library_pump_01__L4-NET-CYBER-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_messy_drug_library_pump_01",
+        "gap_id": "L4-NET-CYBER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_messy_drug_library_pump_01__L4-NET-CYBER-001__1",
+      "rater_a": {
+        "sufficient_ynu": "no",
+        "case_id": "case_messy_drug_library_pump_01",
+        "gap_id": "L4-NET-CYBER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "no"
+    },
+    {
+      "review_id": "case_messy_drug_library_pump_01__L4-PRED-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_messy_drug_library_pump_01",
+        "gap_id": "L4-PRED-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_messy_drug_library_pump_01__L4-SWVER-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_messy_drug_library_pump_01",
+        "gap_id": "L4-SWVER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_messy_remote_temp_patch_01__L4-HF-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_messy_remote_temp_patch_01",
+        "gap_id": "L4-HF-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_messy_remote_temp_patch_01__L4-NET-CYBER-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_messy_remote_temp_patch_01",
+        "gap_id": "L4-NET-CYBER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_messy_remote_temp_patch_01__L4-NET-CYBER-001__1",
+      "rater_a": {
+        "sufficient_ynu": "no",
+        "case_id": "case_messy_remote_temp_patch_01",
+        "gap_id": "L4-NET-CYBER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "no"
+    },
+    {
+      "review_id": "case_messy_remote_temp_patch_01__L4-PRED-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_messy_remote_temp_patch_01",
+        "gap_id": "L4-PRED-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_messy_remote_temp_patch_01__L4-STD-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_messy_remote_temp_patch_01",
+        "gap_id": "L4-STD-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_messy_remote_temp_patch_01__L4-SWVER-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_messy_remote_temp_patch_01",
+        "gap_id": "L4-SWVER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_messy_wound_app_01__L4-HF-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_messy_wound_app_01",
+        "gap_id": "L4-HF-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_messy_wound_app_01__L4-NET-CYBER-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_messy_wound_app_01",
+        "gap_id": "L4-NET-CYBER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_messy_wound_app_01__L4-NET-CYBER-001__1",
+      "rater_a": {
+        "sufficient_ynu": "no",
+        "case_id": "case_messy_wound_app_01",
+        "gap_id": "L4-NET-CYBER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "no"
+    },
+    {
+      "review_id": "case_messy_wound_app_01__L4-PRED-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_messy_wound_app_01",
+        "gap_id": "L4-PRED-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_messy_wound_app_01__L4-STD-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_messy_wound_app_01",
+        "gap_id": "L4-STD-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_messy_wound_app_01__L4-SWVER-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_messy_wound_app_01",
+        "gap_id": "L4-SWVER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_negative_manual_bp_cuff_01__L4-HF-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_negative_manual_bp_cuff_01",
+        "gap_id": "L4-HF-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_negative_manual_bp_cuff_01__L4-PRED-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_negative_manual_bp_cuff_01",
+        "gap_id": "L4-PRED-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_negative_manual_bp_cuff_01__L4-STD-001__0",
+      "rater_a": {
+        "sufficient_ynu": "no",
+        "case_id": "case_negative_manual_bp_cuff_01",
+        "gap_id": "L4-STD-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "no"
+    },
+    {
+      "review_id": "case_negative_manual_bp_cuff_01__L4-SWVER-001__0",
+      "rater_a": {
+        "sufficient_ynu": "no",
+        "case_id": "case_negative_manual_bp_cuff_01",
+        "gap_id": "L4-SWVER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "no"
+    },
+    {
+      "review_id": "case_negative_orthopedic_drill_01__L4-AIML-001__0",
+      "rater_a": {
+        "sufficient_ynu": "no",
+        "case_id": "case_negative_orthopedic_drill_01",
+        "gap_id": "L4-AIML-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "no"
+    },
+    {
+      "review_id": "case_negative_orthopedic_drill_01__L4-HF-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_negative_orthopedic_drill_01",
+        "gap_id": "L4-HF-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_negative_orthopedic_drill_01__L4-NET-CYBER-001__0",
+      "rater_a": {
+        "sufficient_ynu": "no",
+        "case_id": "case_negative_orthopedic_drill_01",
+        "gap_id": "L4-NET-CYBER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "no"
+    },
+    {
+      "review_id": "case_negative_orthopedic_drill_01__L4-NET-CYBER-001__1",
+      "rater_a": {
+        "sufficient_ynu": "no",
+        "case_id": "case_negative_orthopedic_drill_01",
+        "gap_id": "L4-NET-CYBER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "no"
+    },
+    {
+      "review_id": "case_negative_orthopedic_drill_01__L4-PRED-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_negative_orthopedic_drill_01",
+        "gap_id": "L4-PRED-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_negative_orthopedic_drill_01__L4-STD-001__0",
+      "rater_a": {
+        "sufficient_ynu": "no",
+        "case_id": "case_negative_orthopedic_drill_01",
+        "gap_id": "L4-STD-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "no"
+    },
+    {
+      "review_id": "case_negative_orthopedic_drill_01__L4-SWVER-001__0",
+      "rater_a": {
+        "sufficient_ynu": "no",
+        "case_id": "case_negative_orthopedic_drill_01",
+        "gap_id": "L4-SWVER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "no"
+    },
+    {
+      "review_id": "case_negative_surgical_retractor_01__L4-NET-CYBER-001__0",
+      "rater_a": {
+        "sufficient_ynu": "no",
+        "case_id": "case_negative_surgical_retractor_01",
+        "gap_id": "L4-NET-CYBER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "no"
+    },
+    {
+      "review_id": "case_negative_surgical_retractor_01__L4-NET-CYBER-001__1",
+      "rater_a": {
+        "sufficient_ynu": "no",
+        "case_id": "case_negative_surgical_retractor_01",
+        "gap_id": "L4-NET-CYBER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "no"
+    },
+    {
+      "review_id": "case_negative_surgical_retractor_01__L4-PRED-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_negative_surgical_retractor_01",
+        "gap_id": "L4-PRED-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_negative_surgical_retractor_01__L4-STD-001__0",
+      "rater_a": {
+        "sufficient_ynu": "no",
+        "case_id": "case_negative_surgical_retractor_01",
+        "gap_id": "L4-STD-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "no"
+    },
+    {
+      "review_id": "case_network_no_cyber_mention__L4-HF-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_network_no_cyber_mention",
+        "gap_id": "L4-HF-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_network_no_cyber_mention__L4-NET-CYBER-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_network_no_cyber_mention",
+        "gap_id": "L4-NET-CYBER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_network_no_cyber_mention__L4-NET-CYBER-001__1",
+      "rater_a": {
+        "sufficient_ynu": "no",
+        "case_id": "case_network_no_cyber_mention",
+        "gap_id": "L4-NET-CYBER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "no"
+    },
+    {
+      "review_id": "case_network_no_cyber_mention__L4-PRED-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_network_no_cyber_mention",
+        "gap_id": "L4-PRED-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_network_no_cyber_mention__L4-STD-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_network_no_cyber_mention",
+        "gap_id": "L4-STD-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_network_no_cyber_mention__L4-SWVER-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_network_no_cyber_mention",
+        "gap_id": "L4-SWVER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_pathology_qc_classifier_01__L4-AIML-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_pathology_qc_classifier_01",
+        "gap_id": "L4-AIML-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_pathology_qc_classifier_01__L4-HF-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_pathology_qc_classifier_01",
+        "gap_id": "L4-HF-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_pathology_qc_classifier_01__L4-NET-CYBER-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_pathology_qc_classifier_01",
+        "gap_id": "L4-NET-CYBER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_pathology_qc_classifier_01__L4-NET-CYBER-001__1",
+      "rater_a": {
+        "sufficient_ynu": "no",
+        "case_id": "case_pathology_qc_classifier_01",
+        "gap_id": "L4-NET-CYBER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "no"
+    },
+    {
+      "review_id": "case_pathology_qc_classifier_01__L4-PRED-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_pathology_qc_classifier_01",
+        "gap_id": "L4-PRED-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_pathology_qc_classifier_01__L4-STD-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_pathology_qc_classifier_01",
+        "gap_id": "L4-STD-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_pathology_qc_classifier_01__L4-SWVER-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_pathology_qc_classifier_01",
+        "gap_id": "L4-SWVER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_radiology_triage_ml_01__L4-AIML-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_radiology_triage_ml_01",
+        "gap_id": "L4-AIML-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_radiology_triage_ml_01__L4-HF-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_radiology_triage_ml_01",
+        "gap_id": "L4-HF-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_radiology_triage_ml_01__L4-NET-CYBER-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_radiology_triage_ml_01",
+        "gap_id": "L4-NET-CYBER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_radiology_triage_ml_01__L4-NET-CYBER-001__1",
+      "rater_a": {
+        "sufficient_ynu": "no",
+        "case_id": "case_radiology_triage_ml_01",
+        "gap_id": "L4-NET-CYBER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "no"
+    },
+    {
+      "review_id": "case_radiology_triage_ml_01__L4-PRED-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_radiology_triage_ml_01",
+        "gap_id": "L4-PRED-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_radiology_triage_ml_01__L4-STD-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_radiology_triage_ml_01",
+        "gap_id": "L4-STD-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_radiology_triage_ml_01__L4-SWVER-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_radiology_triage_ml_01",
+        "gap_id": "L4-SWVER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_remote_ecg_patch_01__L4-HF-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_remote_ecg_patch_01",
+        "gap_id": "L4-HF-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_remote_ecg_patch_01__L4-NET-CYBER-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_remote_ecg_patch_01",
+        "gap_id": "L4-NET-CYBER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_remote_ecg_patch_01__L4-NET-CYBER-001__1",
+      "rater_a": {
+        "sufficient_ynu": "no",
+        "case_id": "case_remote_ecg_patch_01",
+        "gap_id": "L4-NET-CYBER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "no"
+    },
+    {
+      "review_id": "case_remote_ecg_patch_01__L4-PRED-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_remote_ecg_patch_01",
+        "gap_id": "L4-PRED-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_remote_ecg_patch_01__L4-STD-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_remote_ecg_patch_01",
+        "gap_id": "L4-STD-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_remote_ecg_patch_01__L4-SWVER-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_remote_ecg_patch_01",
+        "gap_id": "L4-SWVER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_remote_spirometry_api_01__L4-HF-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_remote_spirometry_api_01",
+        "gap_id": "L4-HF-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_remote_spirometry_api_01__L4-NET-CYBER-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_remote_spirometry_api_01",
+        "gap_id": "L4-NET-CYBER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_remote_spirometry_api_01__L4-NET-CYBER-001__1",
+      "rater_a": {
+        "sufficient_ynu": "no",
+        "case_id": "case_remote_spirometry_api_01",
+        "gap_id": "L4-NET-CYBER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "no"
+    },
+    {
+      "review_id": "case_remote_spirometry_api_01__L4-PRED-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_remote_spirometry_api_01",
+        "gap_id": "L4-PRED-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_remote_spirometry_api_01__L4-STD-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_remote_spirometry_api_01",
+        "gap_id": "L4-STD-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_remote_spirometry_api_01__L4-SWVER-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_remote_spirometry_api_01",
+        "gap_id": "L4-SWVER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_standalone_sleep_scoring_software_01__L4-AIML-001__0",
+      "rater_a": {
+        "sufficient_ynu": "no",
+        "case_id": "case_standalone_sleep_scoring_software_01",
+        "gap_id": "L4-AIML-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "no"
+    },
+    {
+      "review_id": "case_standalone_sleep_scoring_software_01__L4-HF-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_standalone_sleep_scoring_software_01",
+        "gap_id": "L4-HF-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_standalone_sleep_scoring_software_01__L4-PRED-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_standalone_sleep_scoring_software_01",
+        "gap_id": "L4-PRED-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_standalone_sleep_scoring_software_01__L4-STD-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_standalone_sleep_scoring_software_01",
+        "gap_id": "L4-STD-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_standalone_sleep_scoring_software_01__L4-SWVER-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_standalone_sleep_scoring_software_01",
+        "gap_id": "L4-SWVER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_standards_cgm_receiver_01__L4-PRED-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_standards_cgm_receiver_01",
+        "gap_id": "L4-PRED-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_standards_cgm_receiver_01__L4-SWVER-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_standards_cgm_receiver_01",
+        "gap_id": "L4-SWVER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_standards_iec62304__L4-HF-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_standards_iec62304",
+        "gap_id": "L4-HF-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_standards_iec62304__L4-PRED-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_standards_iec62304",
+        "gap_id": "L4-PRED-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_standards_iec62304__L4-SWVER-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_standards_iec62304",
+        "gap_id": "L4-SWVER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_standards_mobile_cardiac_app_01__L4-NET-CYBER-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_standards_mobile_cardiac_app_01",
+        "gap_id": "L4-NET-CYBER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_standards_mobile_cardiac_app_01__L4-NET-CYBER-001__1",
+      "rater_a": {
+        "sufficient_ynu": "no",
+        "case_id": "case_standards_mobile_cardiac_app_01",
+        "gap_id": "L4-NET-CYBER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "no"
+    },
+    {
+      "review_id": "case_standards_mobile_cardiac_app_01__L4-PRED-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_standards_mobile_cardiac_app_01",
+        "gap_id": "L4-PRED-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    },
+    {
+      "review_id": "case_standards_mobile_cardiac_app_01__L4-SWVER-001__0",
+      "rater_a": {
+        "sufficient_ynu": "yes",
+        "case_id": "case_standards_mobile_cardiac_app_01",
+        "gap_id": "L4-SWVER-001",
+        "batch_id": "batch_20260430T030735Z_2c019a5f"
+      },
+      "rater_b": null,
+      "final_sufficient_ynu": "yes"
+    }
+  ],
+  "content_sha256": "65afb31a39bdc23e77816227fec442f30f051a048063ccf50d7b339ca2946287"
+}
